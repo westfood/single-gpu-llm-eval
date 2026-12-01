@@ -1,0 +1,4 @@
+schema: spec-driven
+context: |
+  Keep repository content anonymous. Omit organization names, correspondence,
+  hostnames, addresses, account details, and access credentials.
