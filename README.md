@@ -44,6 +44,6 @@ python3 scripts/package.py . ~/llm-eval/runs/evaluation ~/llm-eval/private/bundl
   ~/llm-eval/delivery ~/llm-eval/delivery/single-gpu-evaluation.tar.gz
 ```
 
-The archive contains the committed source, configuration, library versions and licenses, model provenance, scenarios, raw measurements, original full scorer outputs, and report. On extraction, run `sha256sum -c SHA256SUMS`, then `python3 source/scripts/results.py measurements regenerated` and compare the two recomputed JSON files. The archive and private inputs stay outside Git.
+The archive contains the committed source, configuration, library versions and licenses, model provenance, scenarios, raw measurements, original full scorer outputs, and report. On extraction, run `sha256sum -c SHA256SUMS`, then `python3 source/scripts/results.py measurements regenerated` and compare the two recomputed JSON files. To independently re-score the saved responses without inference, use the bundle environment: `BUNDLE/.venv/bin/python source/scripts/replay.py BUNDLE measurements/quality/*.json`. The archive and private inputs stay outside Git.
 
 [Acceptance criteria](openspec/changes/refine-evaluation-protocol/specs/inference-evaluation/spec.md) · [Experiment design](openspec/changes/refine-evaluation-protocol/design.md) · [Delivery checklist](openspec/changes/refine-evaluation-protocol/tasks.md)

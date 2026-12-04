@@ -1,4 +1,5 @@
 """Validate complete scorer files and compute the specified quality gate."""
+
 import json
 from pathlib import Path
 import statistics
@@ -21,18 +22,30 @@ def scores(path):
 
 
 def compare(references, candidate):
-    original = [json.loads(Path(p).read_text()) for p in [*references,candidate]]
+    original = [json.loads(Path(p).read_text()) for p in [*references, candidate]]
     reference = original[0]
     for run in original:
-        if (run["integrita"] != reference["integrita"] or run["model"] != reference["model"]
-                or run["parametry"]["concurrency"] != 1):
-            raise ValueError("Runs use different inputs, scorer, model or evaluator concurrency")
+        if (
+            run["integrita"] != reference["integrita"]
+            or run["model"] != reference["model"]
+            or run["parametry"]["concurrency"] != 1
+        ):
+            raise ValueError(
+                "Runs use different inputs, scorer, model or evaluator concurrency"
+            )
     baseline = [scores(p) for p in references]
     if len(baseline) != 3:
         raise ValueError("Three single-user references required")
     current = scores(candidate)
-    deltas = {key: round(current[key] - statistics.mean(r[key] for r in baseline), 6)
-              for key in SIZES}
+    deltas = {
+        key: round(current[key] - statistics.mean(r[key] for r in baseline), 6)
+        for key in SIZES
+    }
     mean_delta = round(statistics.mean(deltas.values()), 6)
-    return dict(scores=current, mean=statistics.mean(current.values()), delta=deltas,
-                mean_delta=mean_delta, accepted=mean_delta >= -4 and min(deltas.values()) >= -10)
+    return dict(
+        scores=current,
+        mean=statistics.mean(current.values()),
+        delta=deltas,
+        mean_delta=mean_delta,
+        accepted=mean_delta >= -4 and min(deltas.values()) >= -10,
+    )
