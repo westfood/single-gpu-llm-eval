@@ -1,14 +1,16 @@
 ## 1. Prepare the run
 
 - [ ] 1.1 Confirm latency and generation-rate targets, the chat inputs and model availability. Record open items with their effect on the verdict.
-- [ ] 1.2 Verify the supplied manifest and install the scorer offline in user space. Record the observed host resources, disk budget and package versions.
-- [ ] 1.3 Select the model, quantization and runtime. Calculate weights, KV cache at target length and concurrency, runtime overhead and headroom. Record a rejected alternative.
+- [x] 1.2 Verify the supplied manifest and install the scorer offline in user space. Record the observed host resources, disk budget and package versions.
+- [x] 1.3 Select the model, quantization and runtime. Calculate weights, KV cache at target length and concurrency, runtime overhead and headroom. Record a rejected alternative.
+
+The model and proxy chat inputs are identified in the README. Official chat inputs and service targets remain open.
 
 ## 2. Establish references
 
-- [ ] 2.1 Launch the local API, verify streaming usage and the two-turn tool-call example, measure VRAM and reconcile it with the budget.
+- [x] 2.1 Launch the local API, verify streaming usage and the two-turn tool-call example, measure VRAM and reconcile it with the budget.
 - [ ] 2.2 Save three full one-user quality results and compute the five suite references and overall mean.
-- [ ] 2.3 Implement and document the load generator and resource sampler. Verify isolated session histories, actual token lengths, expected recall and error recording.
+- [x] 2.3 Implement and document the load generator and resource sampler. Verify isolated session histories, actual token lengths, expected recall and error recording.
 
 ## 3. Measure capacity and trade-offs
 
@@ -21,6 +23,8 @@
 
 - [ ] 4.1 If undertaken, verify the supplied fixtures, implement the gateway and demonstrate user isolation under load.
 - [ ] 4.2 Record defensive test outcomes, secret handling, logging trade-offs and coverage limits. Mark the bonus omitted if it is skipped.
+
+The optional exercise is omitted for this delivery. Dedicated security fixtures were not present in the supplied bundle.
 
 ## 5. Package and review
 
