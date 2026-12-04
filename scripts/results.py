@@ -304,6 +304,34 @@ def render(out, dest):
         + "".join("<section>" + p + "</section>" for p in [page1, page2, page3])
     )
 
+    opening = [
+        (
+            "0:00–0:45 · Question",
+            "Can one GPU serve an interactive user and twenty long, stateful conversations? Separate the capacity of an individual request from aggregate throughput and from answer correctness.",
+        ),
+        (
+            "0:45–1:40 · Deployment",
+            f"Explain the choice of a small BF16 model and a full-precision KV cache. The weights occupy {w:.2f} GiB and each active token costs {inv['kv_bytes_per_token']:,} bytes of cache. Show the difference between reserved memory and live occupancy.",
+        ),
+        (
+            "1:40–2:50 · Capacity",
+            f"Walk through the 1, 5, 10 and 20-session rows. At twenty, {chosen} returned {fmt(r['aggregate_output_tps'], 1)} aggregate tokens/s with p95 TTFT {fmt(r['ttft_p95'])} s. Recall passed in {r['recall_pass']} of {r['sessions_attempted']} sessions. Count capped outputs separately.",
+        ),
+        (
+            "2:50–4:05 · Trade-offs",
+            f"Compare prefix reuse, the eight-sequence limit and the smaller prefill budget against the same seed histories. The full-load quality change was {q['loaded20']['mean_delta']:+.2f} percentage points. Show the weakest individual suite as well as the mean.",
+        ),
+        (
+            "4:05–5:00 · Decision",
+            f"{diagnosis} State the pending latency and speed targets, the provisional chat input and how the design would scale to 100 users.",
+        ),
+    ]
+    text = "# Five-minute review opening\n\n" + "\n\n".join(
+        f"**{section}**. {body}" for section, body in opening
+    )
+    text += "\n\nFor the discussion, doubling context doubles unshared KV bytes per session at fixed concurrency. Extra VRAM can buy cache capacity or a larger model. Re-measure queue delay and prefill time before predicting a new session count.\n"
+    (dest / "review.md").write_text(text)
+
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()

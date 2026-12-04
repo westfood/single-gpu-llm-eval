@@ -65,7 +65,7 @@ def package(repo, run, bundle, report, dest):
         )
     for name in ("SHA256SUMS", "agent_scenar.py", "vzor_request.json"):
         files.append((bundle / name, "scenarios/" + name))
-    for name in ("report.pdf", "report.html", "recomputed.json"):
+    for name in ("report.pdf", "report.html", "review.md", "recomputed.json"):
         files.append((report / name, name))
     # Completion marker is required by the same recomputation code inside the archive.
     files.append((run / "full-load.done", "measurements/full-load.done"))
