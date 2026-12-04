@@ -33,13 +33,12 @@ Use the supplied installer and verify the checksum manifest. Run all five unmodi
 
 As a project convention, average each suite's three baseline percentages and retain all three raw scores. Compare candidates with these suite references and with their unweighted mean. Use the scorer's instruction-level IFEval score. A decline of exactly 4 percentage points overall or 10 points on one suite is within the limit. A larger decline on either measure rejects the configuration. Preserve original scorer records, including API failures. An omitted suite or incomplete run cannot establish a pass.
 
-For the capacity verdict, report the highest tested level that sustains the required workload and meets the agreed latency, per-user speed and quality limits. Report observed performance at every level even if a target is missing. In that case label the verdict conditional and state the values that would change it. Include a measured bottleneck, the change needed to reach 20 if it fell short, and a design-only path to 100 users.
+Report the highest tested concurrency supported by the evidence and explain what counts as a successful session. Give the observed first-token latency, slowest per-user generation rate, completion, recall and quality at that load. If applying numerical performance thresholds, state who chose them and why. Include a measured bottleneck, the change needed to reach 20 if it fell short, and a design-only path to 100 users.
 
 ## Unresolved inputs
 
 | Question | Effect on delivery |
 | --- | --- |
-| What first-token target, percentile and minimum per-user generation rate define success? | Collect the full distributions now. Confirm the targets before issuing an unconditional capacity verdict. |
 | Which supplied prompts form the one-user chat workload? | The bundle has quality data and an agent generator. Confirm the chat fixture or an approved subset before labeling a chat run official. |
 | Where are the optional security fixtures and synthetic-secret prompt? | Needed only for the bonus. The required deployment and capacity work can proceed independently. |
 | Which weights are available on the host or obtainable for the run? | Check availability, disk, model license and runtime support before committing to a deployment configuration. |

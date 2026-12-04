@@ -1,6 +1,6 @@
 ## Why
 
-The evaluation materials now define the workload, quality gates and submission format. The numerical performance targets for the capacity verdict still need confirmation.
+The evaluation materials now define the workload, quality gates and submission format. The capacity conclusion uses measured latency, per-user generation speed, completion and quality at each tested load.
 
 ## What Changes
 

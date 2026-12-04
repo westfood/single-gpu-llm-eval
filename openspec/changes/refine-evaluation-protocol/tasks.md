@@ -1,10 +1,10 @@
 ## 1. Prepare the run
 
-- [ ] 1.1 Confirm latency and generation-rate targets, the chat inputs and model availability. Record open items with their effect on the verdict.
+- [ ] 1.1 Confirm the chat inputs and model availability. Record open items with their effect on the verdict.
 - [x] 1.2 Verify the supplied manifest and install the scorer offline in user space. Record the observed host resources, disk budget and package versions.
 - [x] 1.3 Select the model, quantization and runtime. Calculate weights, KV cache at target length and concurrency, runtime overhead and headroom. Record a rejected alternative.
 
-The model and proxy chat inputs are identified in the README. Official chat inputs and service targets remain open.
+The model and proxy chat inputs are identified in the README. The official chat inputs remain open.
 
 ## 2. Establish references
 

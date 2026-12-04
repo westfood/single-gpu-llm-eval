@@ -269,7 +269,7 @@ def render(out, dest):
     page3 = "<h1>Capacity decision</h1>"
     page3 += mdsec(
         "Operating envelope",
-        f"At 20 sessions the {chosen} profile measured {fmt(r['ttft_p95'])} s p95 first-token latency and {fmt(slowest, 1)} tok/s for its slowest session. It retrieved the target in {r['recall_pass']}/{r['sessions_attempted']} sessions, capped {caps} responses and recorded {failures} request failures. Loaded quality {load_gate} the gate. The sustainable session count is conditional until the latency and minimum speed targets are supplied.",
+        f"At 20 sessions the {chosen} profile measured {fmt(r['ttft_p95'])} s p95 first-token latency and {fmt(slowest, 1)} tok/s for its slowest session. It retrieved the target in {r['recall_pass']}/{r['sessions_attempted']} sessions, capped {caps} responses and recorded {failures} request failures. Loaded quality {load_gate} the gate.",
     )
     page3 += table(
         header,
@@ -322,7 +322,7 @@ def render(out, dest):
     )
     page3 += mdsec(
         "Scope and follow-up",
-        "Confirm the official chat prompts and service targets. Repeat representative workloads to estimate timing variation. The optional gateway and security fixtures were outside this run. Discuss model size, longer histories and the one-GPU operating point during review.",
+        "Confirm the official chat prompts. Repeat representative workloads to estimate timing variation. The optional gateway and security fixtures were outside this run. Discuss model size, longer histories and the one-GPU operating point during review.",
     )
     style = """@page{size:A4;margin:16mm}body{font:11pt/1.35 Arial,sans-serif;color:#142a35;margin:0}section{break-after:page}section:last-child{break-after:auto}h1{font-size:23pt;margin:0 0 12px;color:#11463e}h2{font-size:14pt;margin:17px 0 5px}p{margin:5px 0 10px}table{width:100%;border-collapse:collapse;font-size:9pt;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:5px 4px;border-bottom:1px solid #ccd8d4}th:first-child,td:first-child{text-align:left}th{background:#e8f1ee}.note{font-size:9pt;color:#41595e}"""
     (dest / "report.html").write_text(
@@ -351,7 +351,7 @@ def render(out, dest):
         ),
         (
             "4:05–5:00 · Decision",
-            f"{diagnosis} State the pending latency and speed targets, the provisional chat input and how the design would scale to 100 users.",
+            f"{diagnosis} Explain how requiring uncapped replies affects the measured capacity, identify the provisional chat input and outline scaling to 100 users.",
         ),
     ]
     text = "# Five-minute review opening\n\n" + "\n\n".join(

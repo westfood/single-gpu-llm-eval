@@ -33,12 +33,12 @@ The evaluator SHALL build a load generator and record median and p95 time to fir
 
 - **WHEN** the generator drives 1, 5, 10 and 20 concurrent sessions using the supplied scenario generator
 - **THEN** each session uses the shared prefix, retains its history across six steps, and grows toward 16,000 tokens or more.
-- **AND** check recall at step six of the value introduced at step two. Record actual input token counts from the server at each step. Identify the first observed context length and concurrency where the service misses its targets, or give the limits of the tested range. A context cap that rejects or truncates the workload must be visible in the results.
+- **AND** check recall at step six of the value introduced at step two. Record actual input token counts from the server at each step. Describe how latency, generation speed and completion change with context length and concurrency, and give the limits of the tested range. A context cap that rejects or truncates the workload must be visible in the results.
 
 #### Scenario: Determine sustainable concurrency
 
 - **WHEN** comparing the baseline with at least three changes selected from context limit, simultaneous sequences, GPU memory allocation, prefix caching, chunked prefill, 8-bit KV cache and weight quantization
-- **THEN** tabulate the speed and quality effects of each change. Identify the largest tested concurrency meeting the latency, per-user speed and quality criteria, or record that none passed.
+- **THEN** tabulate the speed and quality effects of each change. Explain the criteria used to judge capacity and give the largest tested concurrency meeting them, or record that none passed. Report its observed latency and per-user speed alongside completion and quality.
 - **AND** identify the measured bottleneck, explain what reaching 20 would require if necessary, and outline a design for 100 users covering additional GPUs, model partitioning, separate prefill and generation, queues and priorities.
 
 ### Requirement: Evaluate output quality

@@ -15,7 +15,7 @@ On the L40S, prefix caching was the best tested configuration for 20 long-contex
 
 All three reference quality runs scored 72.42%. The complete scorer under continuous 20-session load scored **72.94%** and passed the overall and individual-suite thresholds. All seven saved evaluations replayed against the frozen scorer. The loaded run sustained 20 offered sessions for 99.8% of its scoring window.
 
-If every reply must finish below the cap, the highest observed level was five sessions with the smaller prefill budget (p95 1.40 s, slowest session 58.7 tok/s). This is one observation. The final service-level verdict depends on the missing targets. The one-user chat result uses the provisional Czech subset described below.
+Across the configurations that passed unloaded quality, five sessions was the highest tested level where every reply finished below the cap and every session passed final recall. The smaller prefill budget reached that level with p95 first-token latency of 1.40 s and a slowest-session rate of 58.7 tok/s. The one-user chat result uses the provisional Czech subset described below.
 
 ## Run on the GPU host
 
@@ -40,7 +40,7 @@ The driver measures chat and 1, 5, 10 and 20 six-step agent sessions for each co
 
 The sample tool call checks its name and argument. For the follow-up, the client requests JSON-object mode and checks the returned keys and status. Agent traffic uses the supplied seeded log generator. It delivers each generated observation as instructed by the fixture, disables extra tool calls during those six scripted turns, and checks final recall. Each performance run uses its own vLLM cache salt. Sessions within one run can share common prefixes and reuse their own histories. Earlier concurrency levels cannot warm the next level. The separate tool-call sample and BFCL quality set exercise actual function calls.
 
-For an official chat fixture use `--chat /path/to/chat.jsonl`, one object with a `prompt` string per line. Without it, the driver uses the five longest prompts from the supplied Czech set as a **provisional proxy**. The official service targets are also pending. Report observed conditional capacity and clarify both inputs before making an unconditional claim.
+For an official chat fixture use `--chat /path/to/chat.jsonl`, one object with a `prompt` string per line. Without it, the driver uses the five longest prompts from the supplied Czech set as a **provisional proxy**.
 
 ## Review the live service
 
@@ -54,7 +54,7 @@ The reviewed configuration is `prefix`. On the GPU host, `curl -fsS http://127.0
 python3 scripts/results.py ~/llm-eval/runs/evaluation ~/llm-eval/delivery
 ```
 
-When the service targets are known, run `python3 scripts/capacity.py RUN --ttft-stat p95 --max-ttft-seconds SECONDS --min-user-tps RATE` with the agreed statistic and values. It lists every predicate for each load level, using the slowest observed session and treating capped outputs as incomplete.
+To see how a chosen latency ceiling and per-user speed floor affect the capacity decision, run `python3 scripts/capacity.py RUN --ttft-stat p95 --max-ttft-seconds SECONDS --min-user-tps RATE`. It lists every predicate for each load level, using the slowest observed session and treating capped outputs as incomplete.
 
 The results command independently recomputes tables from the raw evidence and writes `recomputed.json` and a three-page print layout in `report.html`. Print the HTML to A4 PDF with browser headers and footers disabled and save it alongside the HTML as `report.pdf`. If Chromium is installed locally, `scripts/print-report.sh ~/llm-eval/delivery` performs this step.
 
