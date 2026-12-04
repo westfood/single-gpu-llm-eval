@@ -188,6 +188,7 @@ def sampler(path, stop):
             for field in (
                 "kv_cache_usage_perc",
                 "gpu_cache_usage_perc",
+                "num_preemptions_total",
                 "num_requests_running",
                 "num_requests_waiting",
             ):

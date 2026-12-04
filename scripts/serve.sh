@@ -12,9 +12,12 @@ case "$profile" in
   prefill2k) prefill=2048 ;;
   *) echo "Unknown serving profile: $profile" >&2; exit 2 ;;
 esac
+if [[ -n ${EVAL_QUANTIZATION:-} ]]; then
+  extra+=(--quantization "$EVAL_QUANTIZATION")
+fi
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 VLLM_NO_USAGE_STATS=1
 export TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=2
-exec "$root/runtime/serving/bin/vllm" serve "$root/runtime/weights" \
+exec "$root/runtime/serving/bin/vllm" serve "${EVAL_WEIGHTS:-$root/runtime/weights}" \
   --served-model-name local-model --host 127.0.0.1 --port "${EVAL_PORT:-8141}" \
   --dtype bfloat16 --max-model-len 32768 --gpu-memory-utilization 0.88 \
   --max-num-seqs "$sequences" --max-num-batched-tokens "$prefill" \

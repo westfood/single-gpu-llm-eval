@@ -1,25 +1,39 @@
 """Generate shareable hardware, software and model provenance on the serving host."""
 
-from importlib import metadata
 import json
 import os
 import re
-import urllib.request
-from pathlib import Path
 import struct
 import subprocess
 import sys
+import urllib.request
+from importlib import metadata
+from pathlib import Path
 
 root = Path(os.environ.get("EVAL_ROOT", Path.home() / "llm-eval"))
-weights = root / "runtime/weights"
+weights = Path(os.environ.get("EVAL_WEIGHTS", root / "runtime/weights"))
 cfg = json.loads((weights / "config.json").read_text())
-with (weights / "model.safetensors").open("rb") as f:
-    header = json.loads(f.read(struct.unpack("<Q", f.read(8))[0]))
-weight_bytes = sum(
-    x["data_offsets"][1] - x["data_offsets"][0]
-    for k, x in header.items()
-    if k != "__metadata__"
-)
+
+
+def tensor_bytes():
+    index = weights / "model.safetensors.index.json"
+    files = (
+        sorted(set(json.loads(index.read_text())["weight_map"].values()))
+        if index.exists()
+        else ["model.safetensors"]
+    )
+    size = 0
+    for name in files:
+        with (weights / name).open("rb") as f:
+            header = json.loads(f.read(struct.unpack("<Q", f.read(8))[0]))
+        size += sum(
+            t["data_offsets"][1] - t["data_offsets"][0]
+            for k, t in header.items()
+            if k != "__metadata__"
+        )
+    return size
+
+
 kv_bytes = (
     2
     * cfg["num_hidden_layers"]
@@ -90,11 +104,13 @@ if __name__ == "__main__":
                 dict(
                     cache_block_tokens=int(cache["block_size"]),
                     cache_gpu_blocks=int(cache["num_gpu_blocks"]),
-                    model="Qwen/Qwen2.5-1.5B-Instruct",
-                    revision="989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+                    model=os.environ.get("EVAL_MODEL_ID", "Qwen/Qwen2.5-1.5B-Instruct"),
+                    revision=os.environ.get(
+                        "EVAL_REVISION", "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+                    ),
                     license="Apache-2.0",
                     model_config=cfg,
-                    weight_bytes=weight_bytes,
+                    weight_bytes=tensor_bytes(),
                     kv_bytes_per_token=kv_bytes,
                     gpu=gpu[0],
                     driver=gpu[1],

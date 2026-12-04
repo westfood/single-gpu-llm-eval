@@ -1,6 +1,6 @@
 # Comparing 1.5B BF16 with 14B AWQ on one L40S
 
-**Decision.** Does Qwen2.5-14B-Instruct at 4 bits improve tool use and Czech answers enough to justify the change in first-token latency, per-user speed and session capacity? The existing 1.5B BF16 results are measured. All other runs below are planned.
+**Decision.** Does Qwen2.5-14B-Instruct at 4 bits improve tool use and Czech answers enough to justify the change in first-token latency, per-user speed and session capacity? The saved 1.5B BF16 experiment supplies the reference. The comparison driver records each new workload and repeated scorer run under its own checkpoint and serving profile.
 
 ## Checkpoints and controls
 
@@ -26,3 +26,14 @@ Before runtime overhead, 14B AWQ leaves 30.30 GiB for KV and other allocations. 
 3. **Measure capacity.** Compare 1.5B BF16 and 14B AWQ first with prefix caching enabled, 32 sequence slots, 8,192 scheduled tokens, 32,768 context and the same 88% budget. Repeat with prefix caching disabled to measure its contribution. Drive chat and 1, 5, 10 and 20 six-step agent sessions with the existing scenario and 400-token response cap. Repeat the boundary loads three times, alternating model order. Report each run's p50/p95 first-token time, slowest user's decode rate, aggregate throughput, caps, errors, recall and resource counters. Preserve the first failure if a larger checkpoint cannot sustain a level.
 4. **Measure quality and variation.** For the precision comparison, match the saved reference serving settings, including disabled prefix caching. Use three full single-worker scorer runs per checkpoint at temperature 0 and seed 42. Score the operating configuration separately with prefix caching enabled. Record per-suite scores and the mean of the five suites. The saved 1.5B BF16 reference scored 90% on tool calls (BFCL) and 50% on Czech in each of three runs. Compare matched item outcomes and report each suite's repeat range alongside the BF16-to-AWQ difference. Zero observed spread across three runs is limited evidence. If the difference is comparable to the spread, report it as unresolved. Run the full scorer once alongside 20 continuously offered agent sessions on the candidate and measure overlap and failures.
 5. **Choose the operating point.** Calculate M at p95 first-token latency ≤ 2.0 s and ≥ 15.0 output tok/s for every user. Show the largest qualifying load, six-step coverage, recall and output caps, plus the largest load where every response finished uncapped. Apply the existing quality limits of 4 percentage points overall and 10 per suite against the three-run reference. Report both the replacement's change from 1.5B BF16 and the same-size precision deltas. If the larger model improves quality while reducing M, give both operating points and the measured cost per additional gain in tool or Czech accuracy. Keep raw runs, launch settings and scorer outputs together for replay.
+
+## Reproduce the comparison
+
+Use the serving and scorer environments from the original run on the L40S. From the repository directory, download the pinned checkpoints to the comparison directory and keep the original run at `~/llm-eval/runs/evaluation`. The downloader checks each tensor shard against its published SHA-256. With the GPU free, run the comparison driver on a separate loopback port. The driver writes progress under `~/llm-eval/comparison/runs` and skips finished phases when restarted.
+
+```bash
+python3 scripts/comparison_weights.py ~/llm-eval/comparison/models 14b-awq 14b-bf16 1.5b-awq
+EVAL_PORT=8142 python3 -u scripts/compare_models.py
+python3 scripts/comparison_results.py ~/llm-eval/comparison/runs ~/llm-eval/runs/evaluation \
+  --report ~/llm-eval/comparison/model-comparison.md > ~/llm-eval/comparison/comparison-results.json
+```
