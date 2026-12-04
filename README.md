@@ -42,6 +42,10 @@ The sample tool call checks its name and argument. For the follow-up, the client
 
 For an official chat fixture use `--chat /path/to/chat.jsonl`, one object with a `prompt` string per line. Without it, the driver uses the five longest prompts from the supplied Czech set as a **provisional proxy**. The official service targets are also pending. Report observed conditional capacity and clarify both inputs before making an unconditional claim.
 
+## Review the live service
+
+The reviewed configuration is `prefix`. On the GPU host, `curl -fsS http://127.0.0.1:8141/v1/models` lists the served model as `local-model`. The review instance runs in the assigned user account and keeps its PID in `~/llm-eval/runtime/demo.pid`. Stop that instance before repeating the benchmark.
+
 ## Inspect and reproduce the results
 
 `requests.jsonl` contains per-request wall and monotonic timing-derived durations, session and step IDs, actual API token usage, terminal status and final recall. Continuous usage gives the number of generated tokens already present at the first timed content or tool-argument event. Queue time counts toward first-token latency. Per-session generation speed uses tokens and time after that first event. `length` means the output hit the 400-token cap. It is counted explicitly even when the history continued. `sessions.jsonl` contains offered session boundaries. `resources.jsonl` contains one-second GPU, KV-cache and scheduler samples. Quality results retain item-level outputs and errors in the private run directory.

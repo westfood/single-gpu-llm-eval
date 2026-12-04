@@ -32,5 +32,5 @@ The optional exercise is omitted for this delivery. Dedicated security fixtures 
 
 - [x] 5.1 Supply reproducible startup, measurement and scoring instructions, source and configuration, scenarios, all full scorer outputs, raw measurement files and licenses.
 - [x] 5.2 Write the report within three pages. Cross-check each table, quality decision and capacity claim against its underlying runs.
-- [ ] 5.3 Build one archive, inspect its contents for credentials and unrelated data, and verify independent recomputation from the packaged evidence.
+- [x] 5.3 Build one archive, inspect its contents for credentials and unrelated data, and verify independent recomputation from the packaged evidence.
 - [x] 5.4 Prepare the five-minute overview and evidence for the 20-minute review.
