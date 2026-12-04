@@ -20,6 +20,7 @@ for file in LICENSE config.json tokenizer_config.json generation_config.json mer
     mv "weights/$file.part" "weights/$file"
   fi
 done
+printf '%s  %s\n' dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee weights/model.safetensors | sha256sum -c -
 "$uv" python install 3.13.7
 py=$("$uv" python find --managed-python 3.13.7)
 cd "$root/private/bundle"

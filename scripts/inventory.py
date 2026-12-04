@@ -23,7 +23,13 @@ def packages():
         license_name = m.get("License-Expression") or m.get("License")
         if not license_name:
             license_name = ", ".join(x.split(" :: ")[-1] for x in m.get_all("Classifier",[]) if x.startswith("License ::"))
-        rows.append(dict(name=m["Name"],version=m["Version"],license=license_name or "See installed distribution license files"))
+        if not license_name:
+            declared = set(m.get_all("License-File", []))
+            texts = [dist.locate_file(f).read_text(errors="replace") for f in dist.files or []
+                     if ".dist-info/licenses/" in str(f) and f.name in declared]
+            license_name = "\n".join(texts)
+        rows.append(dict(name=m["Name"], version=m["Version"],
+                         license=license_name or "Undeclared by distribution"))
     return sorted(rows,key=lambda x:x["name"].lower())
 
 

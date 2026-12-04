@@ -103,6 +103,12 @@ def render(out, dest):
     page2 += table(["20 agents","p95 TTFT s","Total tok/s","GPU peak %","KV peak %","Max queued","Early / failed"],[
         [p,fmt((r:=perf[p+"-agent-20"])["ttft_p95"]),fmt(r["aggregate_output_tps"],1),r["peak_gpu_pct"],fmt(100*r["peak_kv"] if r["peak_kv"] is not None else None,1),r["peak_waiting"],
          sum(v for k,v in r["statuses"].items() if k not in ("stop","tool_calls"))] for p in PROFILES])
+    base = perf["baseline-agent-20"]
+    gains = []
+    for p in PROFILES[1:]:
+        r = perf[p+"-agent-20"]
+        gains.append(f"{p} {100*(r['aggregate_output_tps']/base['aggregate_output_tps']-1):+.1f}%")
+    page2 += "<p class='note'>Throughput change at 20 sessions: " + ", ".join(gains) + ".</p>"
     page2 += mdsec("What changed","Baseline admits 32 sequences, schedules up to 8,192 tokens per batch and disables prefix caching. Prefix enables cache reuse. Slots8 limits simultaneous sequences to eight. Prefill2k lowers the scheduling budget to 2,048 tokens. In every case the model context limit stays at 32,768.")
     page2 += "<h2>Offline quality</h2>"
     labels=list(SIZES)
@@ -118,7 +124,11 @@ def render(out, dest):
     page3 += table(header,[perfrow(f"{chosen} × {n}",perf[f"{chosen}-agent-{n}"]) for n in (1,5,10,20)])
     r=perf[chosen+"-agent-20"]
     steps=r["by_step"]
-    page3 += mdsec("Where time goes",f"At 20 offered sessions, {chosen} reached {fmt(r['peak_gpu_pct'],0)}% GPU use and {fmt(r['peak_kv']*100 if r['peak_kv'] is not None else None,1)}% peak KV occupancy. First-step p95 TTFT was {fmt(steps[1]['ttft_p95'])} s. Last-step p95 was {fmt(steps[max(steps)]['ttft_p95'])} s with up to {r['max_input_tokens']:,} input tokens. Interpret queue and cache counters with the matched scheduler comparisons on page two.")
+    if r["peak_kv"] is not None and r["peak_kv"] < .8 and r["peak_waiting"] and r["peak_gpu_pct"] >= 90:
+        diagnosis = "The engine queued requests while GPU utilization peaked near saturation and the cache retained headroom. The evidence points to prefill and scheduling pressure before KV exhaustion."
+    else:
+        diagnosis = "Peak counters alone do not isolate one limiting resource. Use the matched changes in scheduling budget, slots and prefix reuse to narrow the cause."
+    page3 += mdsec("Where time goes",f"At 20 offered sessions, {chosen} reached {fmt(r['peak_gpu_pct'],0)}% GPU use and {fmt(r['peak_kv']*100 if r['peak_kv'] is not None else None,1)}% peak KV occupancy. First-step p95 TTFT was {fmt(steps[1]['ttft_p95'])} s. Last-step p95 was {fmt(steps[max(steps)]['ttft_p95'])} s with up to {r['max_input_tokens']:,} input tokens. {diagnosis}")
     page3 += mdsec("If 20 misses the target","Use the measured setting that meets quality at the lower load. For a first-token miss at long context, compare prefix reuse and prefill cost. For sustained queuing, batch or admit fewer sessions per replica and add replicas. More memory alone helps only when the working KV set is the binding constraint.")
     page3 += mdsec("Design for 100 users","Start with multiple single-GPU replicas, route each session back to its prefix cache, and give interactive chat a bounded priority queue. Size the pool from the verified per-replica capacity and leave room for bursts. Use tensor parallelism if a larger model needs it. Consider separate prefill and decode workers if queue telemetry shows that long prompts stall generation. Measure interconnect and KV-transfer overhead before committing.")
     page3 += mdsec("Scope and follow-up","Confirm the official chat prompts and service targets. Repeat representative workloads to estimate timing variation. The optional gateway and security fixtures were outside this run. Discuss model size, longer histories and the one-GPU operating point during review.")

@@ -33,24 +33,17 @@ def ready():
 
 
 @contextmanager
-def serving(profile, out, adopt):
-    if adopt:
-        pid = int((ROOT/"runtime/service.pid").read_text())
-        if not ready() or os.getpgid(pid) != pid or str(ROOT/"runtime/weights").encode() not in Path(f"/proc/{pid}/cmdline").read_bytes():
-            raise RuntimeError("Cannot verify managed baseline service")
-        proc = None
-    else:
-        if ready():
-            raise RuntimeError("Port is occupied. Stop the previous evaluation service first.")
-        log = (out/(profile + "-server.log")).open("a")
+def serving(profile, out):
+    if ready():
+        raise RuntimeError("Port is occupied. Stop the previous evaluation service first.")
+    with (out/(profile + "-server.log")).open("a") as log:
         proc = subprocess.Popen([str(SCRIPTS/"serve.sh"), profile], stdout=log,
                                 stderr=subprocess.STDOUT, start_new_session=True)
-        log.close()
-        pid = proc.pid
+    pid = proc.pid
     try:
         end = time.monotonic() + START_TIMEOUT
         while not ready():
-            if proc and proc.poll() is not None:
+            if proc.poll() is not None:
                 raise RuntimeError(f"{profile} service exited; inspect server log")
             if time.monotonic() > end:
                 raise TimeoutError("Service startup timeout")
@@ -61,12 +54,11 @@ def serving(profile, out, adopt):
             os.killpg(pid, signal.SIGTERM)
         except ProcessLookupError:
             pass
-        if proc:
-            try:
-                proc.wait(timeout=60)
-            except subprocess.TimeoutExpired:
-                os.killpg(pid, signal.SIGKILL)
-                proc.wait()
+        try:
+            proc.wait(timeout=60)
+        except subprocess.TimeoutExpired:
+            os.killpg(pid, signal.SIGKILL)
+            proc.wait()
         until = time.monotonic() + 90
         while time.monotonic() < until:
             processes = subprocess.check_output(["nvidia-smi", "--query-compute-apps=pid",
@@ -118,7 +110,7 @@ def measure(out, profile, n, chat=None):
 def loaded_quality(out, profile):
     path = out/"full-load"
     score = out/"quality"/"loaded20.json"
-    if (path/"summary.json").exists() and score.exists():
+    if (path/"summary.json").exists() and score.exists() and (out/"overlap.json").exists():
         scores(score)
         return
     fresh_dir(path)
@@ -170,7 +162,7 @@ def main(args):
     for profile in PROFILES:
         if (out/(profile+".done")).exists():
             continue
-        with serving(profile, out, args.adopt_baseline and profile=="baseline"):
+        with serving(profile, out):
             check = smoke()
             save(out/(profile+"-smoke.json"),check)
             if profile == "baseline":
@@ -195,7 +187,7 @@ def main(args):
                 -(s["ttft_p95"] if s["ttft_p95"] is not None else float("inf")))
     chosen = max(candidates,key=rank)
     if not (out/"full-load.done").exists():
-        with serving(chosen,out,False):
+        with serving(chosen,out):
             loaded_quality(out,chosen)
         (out/"full-load.done").touch()
     print("Finished.", flush=True)
@@ -205,5 +197,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--chat",type=Path)
-    parser.add_argument("--adopt-baseline",action="store_true",help=argparse.SUPPRESS)
     main(parser.parse_args())
