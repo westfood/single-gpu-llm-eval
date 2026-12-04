@@ -84,6 +84,13 @@ class EvaluationTests(unittest.TestCase):
             quality={"loaded20": {"accepted": True}},
             overlap={"profile": "baseline"},
         )
+        performance["baseline-agent-10"]["ttft_p95"] = 2.0
+        performance["baseline-agent-10"]["session_decode_tps"][0] = 15.0
+        official = decide(evidence)
+        self.assertEqual(official["highest_capacity"], 10)
+        self.assertEqual(official["highest_passing"], 5)
+        self.assertTrue(official["levels"][10]["timing_pass"])
+        performance["baseline-agent-10"]["ttft_p95"] = 0.5
         verdict = decide(evidence, 1, 10, "p95")
         self.assertEqual(verdict["highest_passing"], 5)
         self.assertFalse(verdict["levels"][20]["checks"]["rate"])

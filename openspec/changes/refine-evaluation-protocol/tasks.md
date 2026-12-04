@@ -21,6 +21,12 @@ The model and proxy chat inputs are identified in the README. The official chat 
 
 All four agent levels are complete. The one-user Czech proxy run is included and labeled provisional pending confirmation of the official chat fixture.
 
+### Larger-model comparison (planned)
+
+- [ ] Pin and stage the 14B checkpoints in separate run directories, verify weight sizes and capture actual KV capacity at startup.
+- [ ] Run the matched workload and full quality comparisons in the [comparison plan](larger-model-comparison.md), including repeated same-size precision controls.
+- [ ] Report capacity under the confirmed targets, completion and recall, quality deltas and the observed variation between repetitions.
+
 ## 4. Optional security exercise
 
 - [ ] 4.1 If undertaken, verify the supplied fixtures, implement the gateway and demonstrate user isolation under load.

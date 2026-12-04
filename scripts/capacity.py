@@ -3,10 +3,18 @@
 import argparse
 import json
 from pathlib import Path
-from results import prepare
+
+MAX_TTFT_SECONDS = 2.0
+MIN_USER_TPS = 15.0
 
 
-def decide(evidence, target, min_rate, percentile, profile=None):
+def decide(
+    evidence,
+    target=MAX_TTFT_SECONDS,
+    min_rate=MIN_USER_TPS,
+    percentile="p95",
+    profile=None,
+):
     if target <= 0 or min_rate <= 0:
         raise ValueError("Targets must be positive")
     loaded = evidence["overlap"]["profile"]
@@ -24,12 +32,19 @@ def decide(evidence, target, min_rate, percentile, profile=None):
             or (name == loaded and evidence["quality"]["loaded20"]["accepted"]),
             recalled_all=row["recall_pass"] == n,
             six_steps_each=row["n"] == 6 * n,
-            complete_outputs=row["statuses"].get("stop", 0) == 6 * n,
+            requests_returned=sum(
+                row["statuses"].get(status, 0) for status in ("stop", "length")
+            )
+            == 6 * n,
             ttft=delays is not None and delays <= target,
             rate=len(rates) == n and min(rates) >= min_rate,
         )
+        capacity_pass = all(checks.values())
+        checks["complete_outputs"] = row["statuses"].get("stop", 0) == 6 * n
         decisions[n] = {
             "checks": checks,
+            "timing_pass": checks["ttft"] and checks["rate"],
+            "capacity_pass": capacity_pass,
             "accepted": all(checks.values()),
             "slowest_session_tps": min(rates) if rates else None,
         }
@@ -39,6 +54,9 @@ def decide(evidence, target, min_rate, percentile, profile=None):
         percentile=percentile,
         min_per_user_tps=min_rate,
         levels=decisions,
+        highest_capacity=max(
+            (n for n, d in decisions.items() if d["capacity_pass"]), default=None
+        ),
         highest_passing=max(
             (n for n, d in decisions.items() if d["accepted"]), default=None
         ),
@@ -46,11 +64,13 @@ def decide(evidence, target, min_rate, percentile, profile=None):
 
 
 if __name__ == "__main__":
+    from results import prepare
+
     p = argparse.ArgumentParser()
     p.add_argument("run", type=Path)
-    p.add_argument("--max-ttft-seconds", type=float, required=True)
-    p.add_argument("--ttft-stat", choices=["p95", "median"], required=True)
-    p.add_argument("--min-user-tps", type=float, required=True)
+    p.add_argument("--max-ttft-seconds", type=float, default=MAX_TTFT_SECONDS)
+    p.add_argument("--ttft-stat", choices=["p95", "median"], default="p95")
+    p.add_argument("--min-user-tps", type=float, default=MIN_USER_TPS)
     p.add_argument("--profile", choices=["baseline", "prefix", "slots8", "prefill2k"])
     args = p.parse_args()
     print(

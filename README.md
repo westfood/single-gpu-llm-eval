@@ -4,7 +4,7 @@ A reproducible one-L40S experiment for chat, growing agent histories and offline
 
 ## Measured result
 
-On the L40S, prefix caching was the best tested configuration for 20 long-context sessions. It produced 569.2 output tokens/s with p95 time to first token of 1.50 s. The slowest session generated 36.4 tokens/s. All 20 sessions recalled the hidden value, while 25 of the 120 responses reached the 400-token cap.
+The confirmed targets are p95 first-token latency ≤ 2.0 s and ≥ 15.0 output tok/s for every user. The untuned 1.5B baseline met both through 10 sessions. Prefix caching reached **M = 20** on the L40S. It produced 569.2 output tokens/s with p95 time to first token of 1.50 s. The slowest session generated 36.4 tokens/s. All 20 sessions recalled the hidden value, while 25 of the 120 responses reached the 400-token cap.
 
 | At 20 sessions | p95 first token (s) | Aggregate output (tok/s) | Capped responses / 120 | Unloaded quality mean (%) |
 | --- | ---: | ---: | ---: | ---: |
@@ -54,7 +54,7 @@ The reviewed configuration is `prefix`. On the GPU host, `curl -fsS http://127.0
 python3 scripts/results.py ~/llm-eval/runs/evaluation ~/llm-eval/delivery
 ```
 
-To see how a chosen latency ceiling and per-user speed floor affect the capacity decision, run `python3 scripts/capacity.py RUN --ttft-stat p95 --max-ttft-seconds SECONDS --min-user-tps RATE`. It lists every predicate for each load level, using the slowest observed session and treating capped outputs as incomplete.
+Run `python3 scripts/capacity.py RUN` to apply the confirmed targets. `highest_capacity` gives M for the selected profile, including workload, recall and quality checks. `highest_passing` additionally requires every reply to finish uncapped. The default profile is the one tested under continuous scorer load. Use `--profile baseline` for the untuned reference.
 
 The results command independently recomputes tables from the raw evidence and writes `recomputed.json` and a three-page print layout in `report.html`. Print the HTML to A4 PDF with browser headers and footers disabled and save it alongside the HTML as `report.pdf`. If Chromium is installed locally, `scripts/print-report.sh ~/llm-eval/delivery` performs this step.
 
@@ -65,4 +65,4 @@ python3 scripts/package.py . ~/llm-eval/runs/evaluation ~/llm-eval/private/bundl
 
 The archive contains the committed source, configuration, library versions and licenses, model provenance, scenarios, raw measurements, original full scorer outputs, and report. On extraction, run `sha256sum -c SHA256SUMS`, then `python3 source/scripts/results.py measurements regenerated` and compare the two recomputed JSON files. To independently re-score the saved responses without inference, use the bundle environment: `BUNDLE/.venv/bin/python source/scripts/replay.py BUNDLE measurements/quality/*.json`. The archive and private inputs stay outside Git.
 
-[Acceptance criteria](openspec/changes/refine-evaluation-protocol/specs/inference-evaluation/spec.md) · [Experiment design](openspec/changes/refine-evaluation-protocol/design.md) · [Delivery checklist](openspec/changes/refine-evaluation-protocol/tasks.md)
+[Larger-model comparison plan](openspec/changes/refine-evaluation-protocol/larger-model-comparison.md) · [Acceptance criteria](openspec/changes/refine-evaluation-protocol/specs/inference-evaluation/spec.md) · [Experiment design](openspec/changes/refine-evaluation-protocol/design.md) · [Delivery checklist](openspec/changes/refine-evaluation-protocol/tasks.md)

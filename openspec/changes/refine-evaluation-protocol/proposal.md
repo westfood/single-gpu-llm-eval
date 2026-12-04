@@ -1,6 +1,6 @@
 ## Why
 
-The evaluation materials now define the workload, quality gates and submission format. The capacity conclusion uses measured latency, per-user generation speed, completion and quality at each tested load.
+The evaluation materials now define the workload, quality gates and submission format. The capacity conclusion applies the confirmed 2 s p95 first-token and 15 tok/s per-user targets, with separate evidence for completion, recall and quality.
 
 ## What Changes
 

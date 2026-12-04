@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import statistics
 
+from capacity import decide
 from load import summarize
 from quality import SIZES, compare, scores
 
@@ -140,7 +141,7 @@ def render(out, dest):
     json_result = "passed" if smoke["final_ok"] else "failed"
     page1 += mdsec(
         "Deployment",
-        f"{inv['model']} in BF16, vLLM 0.10.2, driver {inv['driver']}. The 1.5B model leaves memory for long conversations and avoids weight quantization. A 7B BF16 model would use roughly 13 GiB for weights alone and spend more compute on every generated token. The smaller model trades language and tool capability for capacity. The tool-call name and argument check {tool_result}. The initial unconstrained follow-up missed strict JSON. Requesting JSON-object mode for that turn {json_result} the final keys and status check.",
+        f"{inv['model']} in BF16, vLLM 0.10.2, driver {inv['driver']}. The 1.5B model leaves memory for long conversations and avoids weight quantization. Across three reference runs, mean BFCL was {statistics.mean(v['bfcl'] for v in refs):g}% and mean Czech was {statistics.mean(v['cs'] for v in refs):g}%. These are the reference scores for the planned precision comparison. The tool-call name and argument check {tool_result}. The initial unconstrained follow-up missed strict JSON. Requesting JSON-object mode for that turn {json_result} the final keys and status check.",
     )
     page1 += mdsec(
         "VRAM budget",
@@ -266,17 +267,35 @@ def render(out, dest):
         v for k, v in r["statuses"].items() if k not in ("stop", "length", "tool_calls")
     )
     load_gate = "passed" if q["loaded20"]["accepted"] else "failed"
+    verdicts = {profile: decide(result, profile=profile) for profile in PROFILES}
+    verdict = verdicts[chosen]
+    capacity = verdict["highest_capacity"] or "none"
     page3 = "<h1>Capacity decision</h1>"
     page3 += mdsec(
-        "Operating envelope",
-        f"At 20 sessions the {chosen} profile measured {fmt(r['ttft_p95'])} s p95 first-token latency and {fmt(slowest, 1)} tok/s for its slowest session. It retrieved the target in {r['recall_pass']}/{r['sessions_attempted']} sessions, capped {caps} responses and recorded {failures} request failures. Loaded quality {load_gate} the gate.",
+        f"Profile B capacity: M = {capacity} ({chosen})",
+        f"The targets are p95 first-token latency ≤ {verdict['limit_ttft_seconds']:g} s and ≥ {verdict['min_per_user_tps']:g} output tok/s for every user. The untuned baseline qualified at {verdicts['baseline']['highest_capacity'] or 'no tested level'} sessions. At 20 sessions the {chosen} profile measured {fmt(r['ttft_p95'])} s p95 first-token latency and {fmt(slowest, 1)} tok/s for its slowest session. It retrieved the target in {r['recall_pass']}/{r['sessions_attempted']} sessions, capped {caps} responses and recorded {failures} request failures. Loaded quality {load_gate} the gate.",
     )
+    capacity_rows = []
+    for n, level in verdict["levels"].items():
+        row = perf[f"{chosen}-agent-{n}"]
+        capacity_rows.append(
+            [
+                n,
+                fmt(row["ttft_p95"]),
+                fmt(level["slowest_session_tps"], 1),
+                "pass" if level["timing_pass"] else "fail",
+                f"{row['statuses'].get('length', 0)} / {row['n']}",
+            ]
+        )
     page3 += table(
-        header,
         [
-            perfrow(f"{chosen} × {n}", perf[f"{chosen}-agent-{n}"])
-            for n in (1, 5, 10, 20)
+            "Sessions",
+            "p95 TTFT (s)",
+            "Slowest user (tok/s)",
+            "Timing",
+            "Capped / replies",
         ],
+        capacity_rows,
     )
     r = perf[chosen + "-agent-20"]
     steps = r["by_step"]
@@ -291,30 +310,28 @@ def render(out, dest):
         diagnosis = "Peak counters alone do not isolate one limiting resource. Use the matched changes in scheduling budget, slots and prefix reuse to narrow the cause."
     clean = []
     for profile in PROFILES:
-        if profile != "baseline" and not q[profile]["accepted"]:
-            continue
-        for n in (1, 5, 10, 20):
-            row = perf[f"{profile}-agent-{n}"]
-            if row["recall_pass"] == n and row["statuses"].get("stop", 0) == 6 * n:
+        for n, level in verdicts[profile]["levels"].items():
+            if level["accepted"]:
+                row = perf[f"{profile}-agent-{n}"]
                 clean.append((n, profile, row))
     if clean:
         n, profile, row = max(clean, key=lambda item: (item[0], -item[2]["ttft_p95"]))
         page3 += mdsec(
             "If every reply must finish",
-            f"The highest measured concurrency with six uncapped steps per session, perfect final recall and eligible unloaded quality was {n} ({profile}). Its p95 first-token time was {fmt(row['ttft_p95'])} s and its slowest session generated {fmt(min(row['session_decode_tps'].values()), 1)} tok/s. This is a single observed run.",
+            f"With both timing targets met, the highest tested level with all six replies uncapped, correct recall and eligible quality was {n} ({profile}). Its p95 first-token time was {fmt(row['ttft_p95'])} s and its slowest session generated {fmt(min(row['session_decode_tps'].values()), 1)} tok/s. To reach 20 uncapped, test the larger model on the same 400-token allowance and inspect which steps exhaust it.",
         )
     else:
         page3 += mdsec(
             "If every reply must finish",
-            "Every tested quality-eligible setting had an incomplete response or a recall miss. Repeat with a revised serving or model choice before claiming this stricter operating point.",
+            "No tested level met the combined timing, quality, recall and uncapped-output criteria. Repeat with a revised serving or model choice before claiming this stricter operating point.",
         )
     page3 += mdsec(
         "Where time goes",
         f"At 20 offered sessions, {chosen} reached {fmt(r['peak_gpu_pct'], 0)}% GPU use and {fmt(r['peak_kv'] * 100 if r['peak_kv'] is not None else None, 1)}% peak KV occupancy. First-step p95 TTFT was {fmt(steps[1]['ttft_p95'])} s. Last-step p95 was {fmt(steps[max(steps)]['ttft_p95'])} s with up to {r['max_input_tokens']:,} input tokens. {diagnosis}",
     )
     page3 += mdsec(
-        "If 20 misses the target",
-        "Use the measured setting that meets quality at the lower load. Capped answers already occur at low concurrency. Test a more instruction-following model or a revised output budget and recheck quality. For a first-token miss at long context, compare prefix reuse and prefill cost. For sustained queuing, batch or admit fewer sessions per replica and add replicas. More memory alone helps only when the working KV set is the binding constraint.",
+        "Next experiment on the L40S",
+        "Compare Qwen2.5-14B-Instruct-AWQ (4-bit) with the 1.5B BF16 service at the same loads. Its checkpoint holds 9.29 GiB of weights. At 16,000 tokens each, 20 independent histories need 58.59 GiB of 16-bit KV cache before prefix sharing. Measure cache pressure, queueing and capped replies. Use 14B BF16 as the matched quality control.",
     )
     page3 += mdsec(
         "Design for 100 users",
@@ -343,7 +360,7 @@ def render(out, dest):
         ),
         (
             "1:40–2:50 · Capacity",
-            f"Walk through the 1, 5, 10 and 20-session rows. At twenty, {chosen} returned {fmt(r['aggregate_output_tps'], 1)} aggregate tokens/s with p95 TTFT {fmt(r['ttft_p95'])} s. Recall passed in {r['recall_pass']} of {r['sessions_attempted']} sessions. Count capped outputs separately.",
+            f"Show M = {capacity} under the 2 s p95 and 15 tok/s per-user targets. At twenty, {chosen} returned {fmt(r['aggregate_output_tps'], 1)} aggregate tokens/s with p95 TTFT {fmt(r['ttft_p95'])} s. Recall passed in {r['recall_pass']} of {r['sessions_attempted']} sessions. Count capped outputs separately.",
         ),
         (
             "2:50–4:05 · Trade-offs",

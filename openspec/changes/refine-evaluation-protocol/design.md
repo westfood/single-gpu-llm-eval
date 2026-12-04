@@ -33,7 +33,9 @@ Use the supplied installer and verify the checksum manifest. Run all five unmodi
 
 As a project convention, average each suite's three baseline percentages and retain all three raw scores. Compare candidates with these suite references and with their unweighted mean. Use the scorer's instruction-level IFEval score. A decline of exactly 4 percentage points overall or 10 points on one suite is within the limit. A larger decline on either measure rejects the configuration. Preserve original scorer records, including API failures. An omitted suite or incomplete run cannot establish a pass.
 
-Report the highest tested concurrency supported by the evidence and explain what counts as a successful session. Give the observed first-token latency, slowest per-user generation rate, completion, recall and quality at that load. If applying numerical performance thresholds, state who chose them and why. Include a measured bottleneck, the change needed to reach 20 if it fell short, and a design-only path to 100 users.
+Report the highest tested concurrency supported by the evidence and explain what counts as a successful session. Give the observed first-token latency, slowest per-user generation rate, completion, recall and quality at that load. The confirmed Profile B timing targets are p95 time to first generated output ≤ 2.0 seconds and generation speed ≥ 15.0 output tokens/s for every user. Apply both inclusively to unrounded measurements at each tested concurrency. Include capped responses in timing when they returned usable measurements. Report their count and the highest concurrency passing with all outputs uncapped. Include a measured bottleneck, the change needed to reach 20 if it fell short, and a design-only path to 100 users.
+
+The [larger-model comparison plan](larger-model-comparison.md) specifies checkpoints, memory estimates, controlled runs and decision criteria.
 
 ## Unresolved inputs
 

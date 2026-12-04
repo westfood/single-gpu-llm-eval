@@ -38,7 +38,7 @@ The evaluator SHALL build a load generator and record median and p95 time to fir
 #### Scenario: Determine sustainable concurrency
 
 - **WHEN** comparing the baseline with at least three changes selected from context limit, simultaneous sequences, GPU memory allocation, prefix caching, chunked prefill, 8-bit KV cache and weight quantization
-- **THEN** tabulate the speed and quality effects of each change. Explain the criteria used to judge capacity and give the largest tested concurrency meeting them, or record that none passed. Report its observed latency and per-user speed alongside completion and quality.
+- **THEN** tabulate the speed and quality effects of each change. The confirmed Profile B timing targets are p95 time to first generated output ≤ 2.0 seconds and generation speed ≥ 15.0 output tokens/s for every user. Apply both inclusively to unrounded measurements at each tested concurrency. Report M as the largest tested concurrency meeting both targets with the required workload, recall and quality checks. Count responses ending at the output cap and report capacity with uncapped completion as a separate result. Report its observed latency and per-user speed alongside completion and quality.
 - **AND** identify the measured bottleneck, explain what reaching 20 would require if necessary, and outline a design for 100 users covering additional GPUs, model partitioning, separate prefill and generation, queues and priorities.
 
 ### Requirement: Evaluate output quality
