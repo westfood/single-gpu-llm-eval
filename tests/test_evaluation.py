@@ -1,0 +1,63 @@
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+import sys
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+import load
+from quality import SIZES, compare
+from capacity import decide
+
+
+class EvaluationTests(unittest.TestCase):
+    def test_stream_counts_first_visible_output_and_rejects_missing_done(self):
+        chunks = [
+            {"choices":[{"delta":{"role":"assistant"}}]},
+            {"choices":[{"delta":{"content":"hi"}}],"usage":{"completion_tokens":2}},
+            {"choices":[{"delta":{"content":"!"},"finish_reason":"stop"}]},
+            {"choices":[],"usage":{"prompt_tokens":12,"completion_tokens":4}},
+        ]
+        data = b"".join(b"data: "+json.dumps(x).encode()+b"\n\n" for x in chunks)
+        for ending, status in [(b"data: [DONE]\n","stop"),(b"","incomplete")]:
+            with patch.object(load.OPENER,"open",return_value=io.BytesIO(data+ending)):
+                row,msg=load.complete({"messages":[]},0,1)
+            self.assertEqual((row["status"],row["first_kind"],row["first_tokens"],row["output_tokens"]),
+                             (status,"content",2,4))
+            self.assertEqual(msg["content"],"hi!")
+
+    def test_thresholds_use_percentage_points_and_require_full_suites(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            def make(name,values):
+                data=dict(model="fixed",integrita={"data":"same"},parametry=dict(temperature=0,seed=42,limit=0,concurrency=1),
+                          sets={key:dict(n=n,score=v,records=[{}]*n)
+                                for (key,n),v in zip(SIZES.items(),values)})
+                path=root/name
+                path.write_text(json.dumps(data))
+                return path
+            refs=[make(str(i),[80]*5) for i in range(3)]
+            self.assertTrue(compare(refs,make("at",[70,70,80,80,80]))["accepted"])
+            self.assertFalse(compare(refs,make("over",[69.99,90,90,90,90]))["accepted"])
+            self.assertFalse(compare(refs,make("mean",[75]*5))["accepted"])
+            with self.assertRaises(ValueError):
+                compare(refs,make("partial",[80]*4))
+
+    def test_capacity_checks_every_user_and_output_cap(self):
+        performance={}
+        for n in (1,5,10,20):
+            performance[f"baseline-agent-{n}"]=dict(n=6*n,recall_pass=n,ttft_p95=.5,
+                session_decode_tps={i:40 for i in range(n)},statuses={"stop":6*n})
+        performance["baseline-agent-20"]["session_decode_tps"][0]=9
+        performance["baseline-agent-10"]["statuses"]={"stop":59,"length":1}
+        evidence=dict(performance=performance,quality={"loaded20":{"accepted":True}},
+                      overlap={"profile":"baseline"})
+        verdict=decide(evidence,1,10,"p95")
+        self.assertEqual(verdict["highest_passing"],5)
+        self.assertFalse(verdict["levels"][20]["checks"]["rate"])
+
+
+if __name__=="__main__":
+    unittest.main()

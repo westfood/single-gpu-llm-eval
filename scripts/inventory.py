@@ -1,0 +1,39 @@
+"""Generate shareable hardware, software and model provenance on the serving host."""
+from importlib import metadata
+import json
+import os
+from pathlib import Path
+import struct
+import subprocess
+import sys
+
+root = Path(os.environ.get("EVAL_ROOT",Path.home()/"llm-eval"))
+weights = root/"runtime/weights"
+cfg = json.loads((weights/"config.json").read_text())
+with (weights/"model.safetensors").open("rb") as f:
+    header = json.loads(f.read(struct.unpack("<Q",f.read(8))[0]))
+weight_bytes = sum(x["data_offsets"][1]-x["data_offsets"][0] for k,x in header.items() if k != "__metadata__")
+kv_bytes = 2*cfg["num_hidden_layers"]*cfg["num_key_value_heads"]*(cfg["hidden_size"]//cfg["num_attention_heads"])*2
+
+
+def packages():
+    rows = []
+    for dist in metadata.distributions():
+        m = dist.metadata
+        license_name = m.get("License-Expression") or m.get("License")
+        if not license_name:
+            license_name = ", ".join(x.split(" :: ")[-1] for x in m.get_all("Classifier",[]) if x.startswith("License ::"))
+        rows.append(dict(name=m["Name"],version=m["Version"],license=license_name or "See installed distribution license files"))
+    return sorted(rows,key=lambda x:x["name"].lower())
+
+
+if __name__ == "__main__":
+    if "--packages" in sys.argv:
+        print(json.dumps(packages(),indent=2))
+    else:
+        gpu = subprocess.check_output(["nvidia-smi","--query-gpu=name,driver_version,memory.total,memory.used",
+                                       "--format=csv,noheader,nounits"],text=True).strip().split(", ")
+        print(json.dumps(dict(model="Qwen/Qwen2.5-1.5B-Instruct", revision="989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+                              license="Apache-2.0", model_config=cfg, weight_bytes=weight_bytes, kv_bytes_per_token=kv_bytes,
+                              gpu=gpu[0],driver=gpu[1],memory_total_mib=int(gpu[2]),observed_used_mib=int(gpu[3]),
+                              python=sys.version.split()[0],serving_packages=packages()),indent=2))

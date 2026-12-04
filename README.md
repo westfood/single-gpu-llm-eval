@@ -1,13 +1,49 @@
 # Single-GPU language model evaluation
 
-This project measures how many concurrent long-context agent sessions one NVIDIA L40S can serve while meeting latency, generation-speed and quality targets. A single-user chat run provides a reference.
+A reproducible one-L40S experiment for chat, growing agent histories and offline quality scoring. The local OpenAI-compatible endpoint serves Qwen2.5-1.5B-Instruct at a fixed revision in BF16. The experiment compares four vLLM configurations with the same model, prompts, seeds and GPU budget.
 
-## Delivery specification
+## Run on the GPU host
 
-- [Requirements and acceptance scenarios](openspec/changes/refine-evaluation-protocol/specs/inference-evaluation/spec.md) cover local serving, workload and quality measurements, submission, review and the optional security exercise.
-- [Experiment design](openspec/changes/refine-evaluation-protocol/design.md) defines the run matrix, metric calculations, quality comparisons and open questions.
-- [Delivery checklist](openspec/changes/refine-evaluation-protocol/tasks.md) follows the work from setup through independent recomputation and review.
+The target is Linux x86-64 with an NVIDIA L40S, a CUDA 12.8-compatible driver and Python 3.12. All files and processes belong to the invoking user. Put the **extracted private bundle** under `~/llm-eval/private/bundle/` and the repository under `~/llm-eval/src/`. The bundle directory should directly contain its checksum manifest, data, wheels, scorer and scenario builder. Use `EVAL_ROOT` to choose another working directory.
 
-The OpenSpec change is ready for implementation. Model, quantization and serving framework remain implementation choices. Numerical latency and per-user generation targets still need confirmation before the final capacity verdict.
+```bash
+cd ~/llm-eval/src
+bash scripts/setup.sh
+python3 scripts/experiment.py --out ~/llm-eval/runs/evaluation
+```
 
-The [initial brief](openspec/specs/inference-evaluation/spec.md) is the baseline for this change. Run `openspec validate --all --strict` to validate both specifications. Archive the change after completing the implementation and recording its evidence.
+Setup downloads the pinned serving dependencies, Python for the scorer and model weights. The supplied scorer installs offline from its own wheels. All inference, scoring and request generation run locally. The API listens on loopback port 8141. Set `EVAL_PORT` to use another loopback port. To launch a server separately for inspection, run `scripts/serve.sh baseline` and stop it before using the experiment driver.
+
+The driver measures chat and 1, 5, 10 and 20 six-step agent sessions for each configuration. It runs the unmodified scorer in full three times on the reference and once per tuning change. It selects a quality-eligible profile for a final scoring run with 20 continuously offered agent sessions. Allow the full experiment to finish before generating the report. An interrupted run resumes using the same output directory. Incomplete workload directories are preserved with a `.partial` suffix. After an abrupt termination, check for a surviving service before restarting.
+
+| Profile | Difference from baseline |
+| --- | --- |
+| baseline | 32 sequences, 8,192 scheduled tokens, prefix caching disabled, 32,768 context limit, 88% GPU memory budget |
+| prefix | Enable prefix caching |
+| slots8 | Reduce the simultaneous sequence limit to eight |
+| prefill2k | Reduce the per-iteration scheduling budget to 2,048 tokens with chunked prefill enabled |
+
+The sample tool call checks its name and argument. For the follow-up, the client requests JSON-object mode and checks the returned keys and status. Agent traffic uses the supplied seeded log generator. It delivers each generated observation as instructed by the fixture, disables extra tool calls during those six scripted turns, and checks final recall. The separate tool-call sample and BFCL quality set exercise actual function calls.
+
+For an official chat fixture use `--chat /path/to/chat.jsonl`, one object with a `prompt` string per line. Without it, the driver uses the five longest prompts from the supplied Czech set as a **provisional proxy**. The official service targets are also pending. Report observed conditional capacity and clarify both inputs before making an unconditional claim.
+
+## Inspect and reproduce the results
+
+`requests.jsonl` contains per-request wall and monotonic timing-derived durations, session and step IDs, actual API token usage, terminal status and final recall. Continuous usage gives the number of generated tokens already present at the first timed content or tool-argument event. Queue time counts toward first-token latency. Per-session generation speed uses tokens and time after that first event. `length` means the output hit the 400-token cap. It is counted explicitly even when the history continued. `sessions.jsonl` contains offered session boundaries. `resources.jsonl` contains one-second GPU, KV-cache and scheduler samples. Quality results retain item-level outputs and errors in the private run directory.
+
+```bash
+python3 scripts/results.py ~/llm-eval/runs/evaluation ~/llm-eval/delivery
+```
+
+When the service targets are known, run `python3 scripts/capacity.py RUN --ttft-stat p95 --max-ttft-seconds SECONDS --min-user-tps RATE` with the agreed statistic and values. It lists every predicate for each load level, using the slowest observed session and treating capped outputs as incomplete.
+
+The results command independently recomputes tables from the raw evidence and writes `recomputed.json` and a three-page print layout in `report.html`. Print the HTML to A4 PDF with browser headers and footers disabled and save it alongside the HTML as `report.pdf`. If Chromium is installed locally, `scripts/print-report.sh ~/llm-eval/delivery` performs this step.
+
+```bash
+python3 scripts/package.py . ~/llm-eval/runs/evaluation ~/llm-eval/private/bundle \
+  ~/llm-eval/delivery ~/llm-eval/delivery/single-gpu-evaluation.tar.gz
+```
+
+The archive contains the committed source, configuration, library versions and licenses, model provenance, scenarios, raw measurements, original full scorer outputs, and report. On extraction, run `sha256sum -c SHA256SUMS`, then `python3 source/scripts/results.py measurements regenerated` and compare the two recomputed JSON files. The archive and private inputs stay outside Git.
+
+[Acceptance criteria](openspec/changes/refine-evaluation-protocol/specs/inference-evaluation/spec.md) · [Experiment design](openspec/changes/refine-evaluation-protocol/design.md) · [Delivery checklist](openspec/changes/refine-evaluation-protocol/tasks.md)
