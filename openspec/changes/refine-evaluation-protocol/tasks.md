@@ -1,0 +1,30 @@
+## 1. Prepare the run
+
+- [ ] 1.1 Confirm latency and generation-rate targets, the chat inputs and model availability. Record open items with their effect on the verdict.
+- [ ] 1.2 Verify the supplied manifest and install the scorer offline in user space. Record the observed host resources, disk budget and package versions.
+- [ ] 1.3 Select the model, quantization and runtime. Calculate weights, KV cache at target length and concurrency, runtime overhead and headroom. Record a rejected alternative.
+
+## 2. Establish references
+
+- [ ] 2.1 Launch the local API, verify streaming usage and the two-turn tool-call example, measure VRAM and reconcile it with the budget.
+- [ ] 2.2 Save three full one-user quality results and compute the five suite references and overall mean.
+- [ ] 2.3 Implement and document the load generator and resource sampler. Verify isolated session histories, actual token lengths, expected recall and error recording.
+
+## 3. Measure capacity and trade-offs
+
+- [ ] 3.1 Record the chat reference and agent runs at 1, 5, 10 and 20 sessions. Preserve timestamps, raw usage, outcomes and resource samples.
+- [ ] 3.2 Evaluate at least three eligible tuning changes. For each, save its configuration, comparable performance measurements, complete quality JSON and accept/reject decision.
+- [ ] 3.3 Keep the full quality check running alongside the 20-session workload and record achieved concurrency throughout.
+- [ ] 3.4 Tabulate speed, latency, throughput, utilization, failures and quality. Locate the bottleneck by context size and load. State sustainable capacity, what reaching 20 would require and how serving 100 users would change the design.
+
+## 4. Optional security exercise
+
+- [ ] 4.1 If undertaken, verify the supplied fixtures, implement the gateway and demonstrate user isolation under load.
+- [ ] 4.2 Record defensive test outcomes, secret handling, logging trade-offs and coverage limits. Mark the bonus omitted if it is skipped.
+
+## 5. Package and review
+
+- [ ] 5.1 Supply reproducible startup, measurement and scoring instructions, source and configuration, scenarios, all full scorer outputs, raw measurement files and licenses.
+- [ ] 5.2 Write the report within three pages. Cross-check each table, quality decision and capacity claim against its underlying runs.
+- [ ] 5.3 Build one archive, inspect its contents for credentials and unrelated data, and verify independent recomputation from the packaged evidence.
+- [ ] 5.4 Prepare the five-minute overview and evidence for the 20-minute review.

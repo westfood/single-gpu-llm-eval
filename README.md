@@ -1,15 +1,13 @@
 # Single-GPU language model evaluation
 
-How does a language model that fits on one NVIDIA L40S behave as agent concurrency rises? This experiment pairs capacity measurements with quality checks so the final report can explain what each serving choice costs.
+This project measures how many concurrent long-context agent sessions one NVIDIA L40S can serve while meeting latency, generation-speed and quality targets. A single-user chat run provides a reference.
 
-The [evaluation requirements](openspec/specs/inference-evaluation/spec.md) capture the initial brief. Implementation and measurements are pending.
+## Delivery specification
 
-## Decisions still open
+- [Requirements and acceptance scenarios](openspec/changes/refine-evaluation-protocol/specs/inference-evaluation/spec.md) cover local serving, workload and quality measurements, submission, review and the optional security exercise.
+- [Experiment design](openspec/changes/refine-evaluation-protocol/design.md) defines the run matrix, metric calculations, quality comparisons and open questions.
+- [Delivery checklist](openspec/changes/refine-evaluation-protocol/tasks.md) follows the work from setup through independent recomputation and review.
 
-The model and serving framework are implementation choices. The evaluation guide, sample request, installation script, and test sets are expected inputs. Once available, use them to confirm the request format, what an agent session does, which metrics to collect, how quality is scored, and how measurement files should be submitted.
+The OpenSpec change is ready for implementation. Model, quantization and serving framework remain implementation choices. Numerical latency and per-user generation targets still need confirmation before the final capacity verdict.
 
-Service security is an optional follow-up. The hand-in date is still open.
-
-## Working with OpenSpec
-
-When the evaluation materials arrive, run `openspec new change refine-evaluation-protocol` to propose updates to the baseline. Review the affected requirements and scenarios before implementing the change. Run `openspec validate --all --strict` to check the specifications.
+The [initial brief](openspec/specs/inference-evaluation/spec.md) is the baseline for this change. Run `openspec validate --all --strict` to validate both specifications. Archive the change after completing the implementation and recording its evidence.
