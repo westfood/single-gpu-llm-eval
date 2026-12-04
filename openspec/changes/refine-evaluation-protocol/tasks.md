@@ -9,15 +9,17 @@ The model and proxy chat inputs are identified in the README. Official chat inpu
 ## 2. Establish references
 
 - [x] 2.1 Launch the local API, verify streaming usage and the two-turn tool-call example, measure VRAM and reconcile it with the budget.
-- [ ] 2.2 Save three full one-user quality results and compute the five suite references and overall mean.
+- [x] 2.2 Save three full one-user quality results and compute the five suite references and overall mean.
 - [x] 2.3 Implement and document the load generator and resource sampler. Verify isolated session histories, actual token lengths, expected recall and error recording.
 
 ## 3. Measure capacity and trade-offs
 
 - [ ] 3.1 Record the chat reference and agent runs at 1, 5, 10 and 20 sessions. Preserve timestamps, raw usage, outcomes and resource samples.
-- [ ] 3.2 Evaluate at least three eligible tuning changes. For each, save its configuration, comparable performance measurements, complete quality JSON and accept/reject decision.
-- [ ] 3.3 Keep the full quality check running alongside the 20-session workload and record achieved concurrency throughout.
-- [ ] 3.4 Tabulate speed, latency, throughput, utilization, failures and quality. Locate the bottleneck by context size and load. State sustainable capacity, what reaching 20 would require and how serving 100 users would change the design.
+- [x] 3.2 Evaluate at least three eligible tuning changes. For each, save its configuration, comparable performance measurements, complete quality JSON and accept/reject decision.
+- [x] 3.3 Keep the full quality check running alongside the 20-session workload and record achieved concurrency throughout.
+- [x] 3.4 Tabulate speed, latency, throughput, utilization, failures and quality. Locate the bottleneck by context size and load. State sustainable capacity, what reaching 20 would require and how serving 100 users would change the design.
+
+All four agent levels are complete. The one-user Czech proxy run is included and labeled provisional pending confirmation of the official chat fixture.
 
 ## 4. Optional security exercise
 
@@ -28,7 +30,7 @@ The optional exercise is omitted for this delivery. Dedicated security fixtures 
 
 ## 5. Package and review
 
-- [ ] 5.1 Supply reproducible startup, measurement and scoring instructions, source and configuration, scenarios, all full scorer outputs, raw measurement files and licenses.
-- [ ] 5.2 Write the report within three pages. Cross-check each table, quality decision and capacity claim against its underlying runs.
+- [x] 5.1 Supply reproducible startup, measurement and scoring instructions, source and configuration, scenarios, all full scorer outputs, raw measurement files and licenses.
+- [x] 5.2 Write the report within three pages. Cross-check each table, quality decision and capacity claim against its underlying runs.
 - [ ] 5.3 Build one archive, inspect its contents for credentials and unrelated data, and verify independent recomputation from the packaged evidence.
-- [ ] 5.4 Prepare the five-minute overview and evidence for the 20-minute review.
+- [x] 5.4 Prepare the five-minute overview and evidence for the 20-minute review.

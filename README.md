@@ -2,6 +2,21 @@
 
 A reproducible one-L40S experiment for chat, growing agent histories and offline quality scoring. The local OpenAI-compatible endpoint serves Qwen2.5-1.5B-Instruct at a fixed revision in BF16. The experiment compares four vLLM configurations with the same model, prompts, seeds and GPU budget.
 
+## Measured result
+
+On the L40S, prefix caching was the best tested configuration for 20 long-context sessions. It produced 569.2 output tokens/s with p95 time to first token of 1.50 s. The slowest session generated 36.4 tokens/s. All 20 sessions recalled the hidden value, while 25 of the 120 responses reached the 400-token cap.
+
+| At 20 sessions | p95 first token (s) | Aggregate output (tok/s) | Capped responses / 120 | Unloaded quality mean (%) |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline | 2.20 | 312.4 | 30 | 72.42 |
+| Prefix caching | 1.50 | 569.2 | 25 | 72.02 |
+| Eight sequences | 13.74 | 293.2 | 32 | 72.42 |
+| 2,048-token prefill budget | 3.87 | 261.1 | 24 | 72.42 |
+
+All three reference quality runs scored 72.42%. The complete scorer under continuous 20-session load scored **72.94%** and passed the overall and individual-suite thresholds. All seven saved evaluations replayed against the frozen scorer. The loaded run sustained 20 offered sessions for 99.8% of its scoring window.
+
+If every reply must finish below the cap, the highest observed level was five sessions with the smaller prefill budget (p95 1.40 s, slowest session 58.7 tok/s). This is one observation. The final service-level verdict depends on the missing targets. The one-user chat result uses the provisional Czech subset described below.
+
 ## Run on the GPU host
 
 The target is Linux x86-64 with an NVIDIA L40S, a CUDA 12.8-compatible driver and Python 3.12. All files and processes belong to the invoking user. Put the **extracted private bundle** under `~/llm-eval/private/bundle/` and the repository under `~/llm-eval/src/`. The bundle directory should directly contain its checksum manifest, data, wheels, scorer and scenario builder. Use `EVAL_ROOT` to choose another working directory.

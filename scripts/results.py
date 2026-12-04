@@ -136,9 +136,11 @@ def render(out, dest):
         / 2**30
     )
     page1 = "<h1>One GPU, twenty agent sessions</h1><p>Capacity and quality of a local language model on a single NVIDIA L40S.</p>"
+    tool_result = "passed" if smoke["tool_ok"] else "failed"
+    json_result = "passed" if smoke["final_ok"] else "failed"
     page1 += mdsec(
         "Deployment",
-        f"{inv['model']} in BF16, vLLM 0.10.2, driver {inv['driver']}. The 1.5B model leaves memory for long conversations and avoids weight quantization. A 7B BF16 model would use roughly 13 GiB for weights alone and spend more compute on every generated token. The smaller model trades language and tool capability for capacity. The original tool-call check returned {smoke['tool_ok']} for name/arguments and {smoke['final_ok']} for final JSON.",
+        f"{inv['model']} in BF16, vLLM 0.10.2, driver {inv['driver']}. The 1.5B model leaves memory for long conversations and avoids weight quantization. A 7B BF16 model would use roughly 13 GiB for weights alone and spend more compute on every generated token. The smaller model trades language and tool capability for capacity. The tool-call name and argument check {tool_result}. The initial unconstrained follow-up missed strict JSON. Requesting JSON-object mode for that turn {json_result} the final keys and status check.",
     )
     page1 += mdsec(
         "VRAM budget",
@@ -255,7 +257,7 @@ def render(out, dest):
     hist = overlap["seconds_by_active_sessions"]
     page2 += mdsec(
         "Quality under load",
-        f"The full scorer ran alongside the {chosen} profile with 20 offered sessions. All 20 sessions were active for {100 * hist.get(20, 0) / sum(hist.values()):.1f}% of the scoring window. Session events, request outcomes and GPU samples are in the archive.",
+        f"The full scorer ran alongside the {chosen} profile with 20 offered sessions. It scored {q['loaded20']['mean']:.2f}%. All 20 sessions were active for {100 * hist.get(20, 0) / sum(hist.values()):.1f}% of the scoring window. Session events, request outcomes and GPU samples are in the archive.",
     )
     r = perf[chosen + "-agent-20"]
     slowest = min(r["session_decode_tps"].values(), default=None)
