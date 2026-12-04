@@ -287,13 +287,32 @@ def render(out, dest):
         diagnosis = "The engine queued requests while GPU utilization peaked near saturation and the cache retained headroom. The evidence points to prefill and scheduling pressure before KV exhaustion."
     else:
         diagnosis = "Peak counters alone do not isolate one limiting resource. Use the matched changes in scheduling budget, slots and prefix reuse to narrow the cause."
+    clean = []
+    for profile in PROFILES:
+        if profile != "baseline" and not q[profile]["accepted"]:
+            continue
+        for n in (1, 5, 10, 20):
+            row = perf[f"{profile}-agent-{n}"]
+            if row["recall_pass"] == n and row["statuses"].get("stop", 0) == 6 * n:
+                clean.append((n, profile, row))
+    if clean:
+        n, profile, row = max(clean, key=lambda item: (item[0], -item[2]["ttft_p95"]))
+        page3 += mdsec(
+            "If every reply must finish",
+            f"The highest measured concurrency with six uncapped steps per session, perfect final recall and eligible unloaded quality was {n} ({profile}). Its p95 first-token time was {fmt(row['ttft_p95'])} s and its slowest session generated {fmt(min(row['session_decode_tps'].values()), 1)} tok/s. This is a single observed run.",
+        )
+    else:
+        page3 += mdsec(
+            "If every reply must finish",
+            "Every tested quality-eligible setting had an incomplete response or a recall miss. Repeat with a revised serving or model choice before claiming this stricter operating point.",
+        )
     page3 += mdsec(
         "Where time goes",
         f"At 20 offered sessions, {chosen} reached {fmt(r['peak_gpu_pct'], 0)}% GPU use and {fmt(r['peak_kv'] * 100 if r['peak_kv'] is not None else None, 1)}% peak KV occupancy. First-step p95 TTFT was {fmt(steps[1]['ttft_p95'])} s. Last-step p95 was {fmt(steps[max(steps)]['ttft_p95'])} s with up to {r['max_input_tokens']:,} input tokens. {diagnosis}",
     )
     page3 += mdsec(
         "If 20 misses the target",
-        "Use the measured setting that meets quality at the lower load. For a first-token miss at long context, compare prefix reuse and prefill cost. For sustained queuing, batch or admit fewer sessions per replica and add replicas. More memory alone helps only when the working KV set is the binding constraint.",
+        "Use the measured setting that meets quality at the lower load. Capped answers already occur at low concurrency. Test a more instruction-following model or a revised output budget and recheck quality. For a first-token miss at long context, compare prefix reuse and prefill cost. For sustained queuing, batch or admit fewer sessions per replica and add replicas. More memory alone helps only when the working KV set is the binding constraint.",
     )
     page3 += mdsec(
         "Design for 100 users",

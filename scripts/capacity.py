@@ -6,11 +6,12 @@ from pathlib import Path
 from results import prepare
 
 
-def decide(evidence, target, min_rate, percentile):
+def decide(evidence, target, min_rate, percentile, profile=None):
     if target <= 0 or min_rate <= 0:
         raise ValueError("Targets must be positive")
-    name = evidence["overlap"]["profile"]
-    quality = evidence["quality"]["loaded20"]["accepted"]
+    loaded = evidence["overlap"]["profile"]
+    name = profile or loaded
+    quality = name == "baseline" or evidence["quality"][name]["accepted"]
     decisions = {}
     for n in (1, 5, 10, 20):
         row = evidence["performance"][f"{name}-agent-{n}"]
@@ -19,6 +20,8 @@ def decide(evidence, target, min_rate, percentile):
         # Preserve evidence of generation caps separately from transport/retrieval failures.
         checks = dict(
             quality=quality,
+            full_load_quality_verified=n < 20
+            or (name == loaded and evidence["quality"]["loaded20"]["accepted"]),
             recalled_all=row["recall_pass"] == n,
             six_steps_each=row["n"] == 6 * n,
             complete_outputs=row["statuses"].get("stop", 0) == 6 * n,
@@ -48,6 +51,7 @@ if __name__ == "__main__":
     p.add_argument("--max-ttft-seconds", type=float, required=True)
     p.add_argument("--ttft-stat", choices=["p95", "median"], required=True)
     p.add_argument("--min-user-tps", type=float, required=True)
+    p.add_argument("--profile", choices=["baseline", "prefix", "slots8", "prefill2k"])
     args = p.parse_args()
     print(
         json.dumps(
@@ -56,6 +60,7 @@ if __name__ == "__main__":
                 args.max_ttft_seconds,
                 args.min_user_tps,
                 args.ttft_stat,
+                args.profile,
             ),
             indent=2,
         )
