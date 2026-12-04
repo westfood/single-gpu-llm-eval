@@ -257,10 +257,17 @@ def render(out, dest):
         "Quality under load",
         f"The full scorer ran alongside the {chosen} profile with 20 offered sessions. All 20 sessions were active for {100 * hist.get(20, 0) / sum(hist.values()):.1f}% of the scoring window. Session events, request outcomes and GPU samples are in the archive.",
     )
+    r = perf[chosen + "-agent-20"]
+    slowest = min(r["session_decode_tps"].values(), default=None)
+    caps = r["statuses"].get("length", 0)
+    failures = sum(
+        v for k, v in r["statuses"].items() if k not in ("stop", "length", "tool_calls")
+    )
+    load_gate = "passed" if q["loaded20"]["accepted"] else "failed"
     page3 = "<h1>Capacity decision</h1>"
     page3 += mdsec(
         "Operating envelope",
-        "The input materials give no numerical time-to-first-token or per-user speed target. Use the rows below to select the highest measured concurrency meeting the eventual limits, successful completion and the quality gate. Measurements apply to this workload and context distribution.",
+        f"At 20 sessions the {chosen} profile measured {fmt(r['ttft_p95'])} s p95 first-token latency and {fmt(slowest, 1)} tok/s for its slowest session. It retrieved the target in {r['recall_pass']}/{r['sessions_attempted']} sessions, capped {caps} responses and recorded {failures} request failures. Loaded quality {load_gate} the gate. The sustainable session count is conditional until the latency and minimum speed targets are supplied.",
     )
     page3 += table(
         header,
