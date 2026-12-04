@@ -225,7 +225,7 @@ def render(out, dest):
     )
     page2 += mdsec(
         "What changed",
-        "Baseline admits 32 sequences, schedules up to 8,192 tokens per batch and disables prefix caching. Prefix enables cache reuse. Slots8 limits simultaneous sequences to eight. Prefill2k lowers the scheduling budget to 2,048 tokens. In every case the model context limit stays at 32,768.",
+        "Baseline admits 32 sequences, schedules up to 8,192 tokens per batch and disables prefix caching. Prefix enables reuse within the measured workload. Cache salts isolate separate performance runs. Slots8 limits simultaneous sequences to eight. Prefill2k lowers the scheduling budget to 2,048 tokens. In every case the model context limit stays at 32,768.",
     )
     page2 += "<h2>Offline quality</h2>"
     labels = list(SIZES)

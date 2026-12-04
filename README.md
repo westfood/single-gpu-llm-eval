@@ -23,7 +23,7 @@ The driver measures chat and 1, 5, 10 and 20 six-step agent sessions for each co
 | slots8 | Reduce the simultaneous sequence limit to eight |
 | prefill2k | Reduce the per-iteration scheduling budget to 2,048 tokens with chunked prefill enabled |
 
-The sample tool call checks its name and argument. For the follow-up, the client requests JSON-object mode and checks the returned keys and status. Agent traffic uses the supplied seeded log generator. It delivers each generated observation as instructed by the fixture, disables extra tool calls during those six scripted turns, and checks final recall. The separate tool-call sample and BFCL quality set exercise actual function calls.
+The sample tool call checks its name and argument. For the follow-up, the client requests JSON-object mode and checks the returned keys and status. Agent traffic uses the supplied seeded log generator. It delivers each generated observation as instructed by the fixture, disables extra tool calls during those six scripted turns, and checks final recall. Each performance run uses its own vLLM cache salt. Sessions within one run can share common prefixes and reuse their own histories. Earlier concurrency levels cannot warm the next level. The separate tool-call sample and BFCL quality set exercise actual function calls.
 
 For an official chat fixture use `--chat /path/to/chat.jsonl`, one object with a `prompt` string per line. Without it, the driver uses the five longest prompts from the supplied Czech set as a **provisional proxy**. The official service targets are also pending. Report observed conditional capacity and clarify both inputs before making an unconditional claim.
 

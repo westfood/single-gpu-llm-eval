@@ -14,6 +14,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
+import uuid
 
 URL = "http://127.0.0.1:" + os.environ.get("EVAL_PORT", "8141")
 MODEL = "local-model"
@@ -260,6 +261,8 @@ def run(args):
         ]
         if not chats or args.sessions != 1:
             raise ValueError("chat requires prompts and one session")
+    # Share cached prefixes within this workload, never with an earlier measurement.
+    cache_salt = uuid.uuid4().hex
     barrier = threading.Barrier(args.sessions)
 
     def worker(slot):
@@ -283,6 +286,7 @@ def run(args):
                     "temperature": 0,
                     "seed": 42,
                     "max_tokens": 400,
+                    "cache_salt": cache_salt,
                 }
                 if not chats:
                     payload.update(tools=case["tools"], tool_choice="none")
