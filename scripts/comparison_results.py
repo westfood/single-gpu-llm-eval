@@ -284,7 +284,7 @@ def presentation(result, finished):
     if overlap_result:
         parts += [
             "",
-            f"All 20 agent sessions were active for {100 * overlap_result['fraction_20']:.1f}% of the {overlap_result['duration_seconds'] / 60:.1f}-minute loaded scorer window.",
+            f"All 20 agent sessions were active for {100 * overlap_result['fraction_20']:.3f}% of the {overlap_result['duration_seconds'] / 60:.1f}-minute loaded scorer window.",
         ]
     return "\n".join(parts) + "\n"
 
