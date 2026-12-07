@@ -83,13 +83,17 @@ def download_shard(url, path, size):
             segment.unlink()
 
 
-def fetch(root, key):
-    model, rev = CHECKPOINTS[key]
+def fetch(root, key, checkpoint=None):
+    if checkpoint is None:
+        model, rev = CHECKPOINTS[key]
+        repo = "Qwen/" + model
+    else:
+        repo, rev = checkpoint
     dest = root / key
     dest.mkdir(parents=True, exist_ok=True)
     base = "https://huggingface.co"
     with urllib.request.urlopen(
-        f"{base}/api/models/Qwen/{model}/tree/{rev}", timeout=60
+        f"{base}/api/models/{repo}/tree/{rev}", timeout=60
     ) as response:
         entries = json.load(response)
     files = [
@@ -111,7 +115,7 @@ def fetch(root, key):
                 part.replace(path)
                 return
             part.unlink()
-        url = f"{base}/Qwen/{model}/resolve/{rev}/{path.name}?download=true"
+        url = f"{base}/{repo}/resolve/{rev}/{path.name}?download=true"
         cmd = [
             "curl",
             "-fsSL",
@@ -142,9 +146,7 @@ def fetch(root, key):
         raise ValueError("Missing checkpoint tensors")
     pending = dest / "provenance.tmp"
     pending.write_text(
-        json.dumps(
-            {"model": f"Qwen/{model}", "revision": rev, "files": files}, indent=2
-        )
+        json.dumps({"model": repo, "revision": rev, "files": files}, indent=2)
     )
     pending.replace(dest / "provenance.json")
     print("Verified", key, flush=True)

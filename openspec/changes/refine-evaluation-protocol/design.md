@@ -41,7 +41,7 @@ The [larger-model comparison plan](larger-model-comparison.md) specifies checkpo
 
 | Question | Effect on delivery |
 | --- | --- |
-| Which supplied prompts form the one-user chat workload? | The bundle has quality data and an agent generator. Confirm the chat fixture or an approved subset before labeling a chat run official. |
+| Which supplied prompts form the one-user chat workload? | The bundle has quality data and an agent generator. The report names the supplied Czech items used for Profile A and identifies the length-controlled run. The ZIP lists no separate chat file. |
 | Where are the optional security fixtures and synthetic-secret prompt? | Needed only for the bonus. The required deployment and capacity work can proceed independently. |
 | Which weights are available on the host or obtainable for the run? | Check availability, disk, model license and runtime support before committing to a deployment configuration. |
 

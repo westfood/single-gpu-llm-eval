@@ -1,18 +1,29 @@
 import io
 import json
-from pathlib import Path
+import sys
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
-import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import load
-from quality import SIZES, compare
 from capacity import decide
+from quality import SIZES, compare
 
 
 class EvaluationTests(unittest.TestCase):
+    def test_tool_observation_preserves_fixture_content(self):
+        messages = load.tool_observation("Log 2:\nline one\nline two\n\nSummarize.", 2)
+        self.assertEqual(
+            [m["role"] for m in messages], ["user", "assistant", "tool", "user"]
+        )
+        call = messages[1]["tool_calls"][0]
+        self.assertEqual(call["id"], messages[2]["tool_call_id"])
+        self.assertEqual(call["function"]["name"], "get_logs")
+        self.assertEqual(messages[2]["content"], "line one\nline two")
+        self.assertEqual(messages[3]["content"], "Summarize.")
+
     def test_stream_counts_first_visible_output_and_rejects_missing_done(self):
         chunks = [
             {"choices": [{"delta": {"role": "assistant"}}]},

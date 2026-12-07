@@ -1,10 +1,10 @@
 """Recompute performance and quality from raw files and render a three-page report."""
 
 import argparse
-from html import escape
 import json
-from pathlib import Path
 import statistics
+from html import escape
+from pathlib import Path
 
 from capacity import decide
 from load import summarize
@@ -38,8 +38,8 @@ def prepare(out):
         perf = summarize(requests)
         resources = lines(path / "resources.jsonl")
 
-        def peak(key):
-            return max((r[key] for r in resources if key in r), default=None)
+        def peak(key, samples=resources):
+            return max((r[key] for r in samples if key in r), default=None)
 
         perf.update(
             peak_gpu_pct=peak("gpu_pct"),
@@ -89,12 +89,12 @@ def prepare(out):
             active.discard(event["session"])
     histogram[len(active)] = histogram.get(len(active), 0) + end - prev
     overlap["seconds_by_active_sessions"] = histogram
-    return dict(
-        performance=evidence,
-        quality=comparisons,
-        references=ref_scores,
-        overlap=overlap,
-    )
+    return {
+        "performance": evidence,
+        "quality": comparisons,
+        "references": ref_scores,
+        "overlap": overlap,
+    }
 
 
 def table(headers, rows):
@@ -136,12 +136,20 @@ def render(out, dest):
         * inv["kv_bytes_per_token"]
         / 2**30
     )
-    page1 = "<h1>One GPU, twenty agent sessions</h1><p>Capacity and quality of a local language model on a single NVIDIA L40S.</p>"
+    page1 = "<h1>Serving Czech chat and twenty agents</h1><p>Single-GPU evaluation • NVIDIA L40S • Qwen2.5-1.5B-Instruct</p>"
+    comparison_path = out / "validation/model-comparison.json"
+    comparison = read(comparison_path) if comparison_path.is_file() else None
+    primary = perf[overlap["profile"] + "-agent-20"]
+    page1 += (
+        f"<p class='decision'><strong>Operating decision.</strong> Enable prefix caching for concurrent agents. "
+        f"At twenty sessions, p95 time to first output was {fmt(primary['ttft_p95'])} s and the slowest user received "
+        f"{fmt(min(primary['session_decode_tps'].values()), 1)} tokens/s. Czech quality and replies reaching the output cap limit this choice.</p>"
+    )
     tool_result = "passed" if smoke["tool_ok"] else "failed"
     json_result = "passed" if smoke["final_ok"] else "failed"
     page1 += mdsec(
         "Deployment",
-        f"{inv['model']} in BF16, vLLM 0.10.2, driver {inv['driver']}. The 1.5B model leaves memory for long conversations and avoids weight quantization. Across three reference runs, mean BFCL was {statistics.mean(v['bfcl'] for v in refs):g}% and mean Czech was {statistics.mean(v['cs'] for v in refs):g}%. These are the reference scores for the planned precision comparison. The tool-call name and argument check {tool_result}. The initial unconstrained follow-up missed strict JSON. Requesting JSON-object mode for that turn {json_result} the final keys and status check.",
+        f"{inv['model']} in BF16, vLLM 0.10.2, driver {inv['driver']}. The 1.5B model leaves memory for long conversations and avoids weight quantization. Across three reference runs, mean BFCL was {statistics.mean(v['bfcl'] for v in refs):g}% and mean Czech was {statistics.mean(v['cs'] for v in refs):g}%. The tool-call name and argument check {tool_result}. The initial unconstrained follow-up missed strict JSON. Requesting JSON-object mode for that turn {json_result} the final keys and status check.",
     )
     page1 += mdsec(
         "VRAM budget",
@@ -151,6 +159,14 @@ def render(out, dest):
 
     def perfrow(label, r):
         rates = list(r["session_decode_tps"].values())
+        peaks = [s["input"] for s in r["peak_context_tokens_by_session"].values()]
+        peak_range = "—"
+        if peaks:
+            peak_range = (
+                str(min(peaks))
+                if min(peaks) == max(peaks)
+                else f"{min(peaks)}–{max(peaks)}"
+            )
         return [
             label,
             r["n"],
@@ -158,7 +174,7 @@ def render(out, dest):
             fmt(r["ttft_p95"]),
             fmt(statistics.median(rates) if rates else None, 1),
             fmt(r["aggregate_output_tps"], 1),
-            r["max_input_tokens"],
+            peak_range,
             str(r["recall_pass"]) + "/" + str(r["sessions_attempted"])
             if "chat" not in label.lower()
             else "—",
@@ -171,21 +187,47 @@ def render(out, dest):
         "p95 s",
         "User tok/s¹",
         "Total tok/s",
-        "Max input",
+        "Peak input/user",
         "Recall",
     ]
     page1 += table(
         header,
-        [perfrow("Chat", perf["baseline-chat"])]
+        [perfrow("Chat · original reference", perf["baseline-chat"])]
         + [
             perfrow(f"Agent × {n}", perf[f"baseline-agent-{n}"]) for n in (1, 5, 10, 20)
         ],
     )
     page1 += (
-        "<p class='note'>¹ Median across sessions of tokens after the first timed output divided by decode seconds. TTFT uses a monotonic clock. p95 is nearest rank. Throughput includes queue time. Chat input source: "
-        + escape(read(out / "method.json")["chat_source"])
+        "<p class='note'>¹ Median across sessions of tokens after the first timed output divided by decode seconds. TTFT uses a monotonic clock. p95 is nearest rank. Throughput includes queue time. Original chat reference source: "
+        + (
+            "five longest prompts from the supplied Czech set. See page 2 for the full Profile A measurements"
+            if "profile-a-200" in perf
+            else escape(read(out / "method.json")["chat_source"])
+        )
         + ".</p>"
     )
+    if comparison:
+        quality = comparison["quality"]
+        alt = next(
+            r
+            for r in comparison["performance"]
+            if r["model"] == "14b-awq" and r["task"] == "prefix-agent-20"
+        )
+        small = quality["1.5b-bf16"]
+        quant = quality["1.5b-awq"]
+        larger = quality["14b-awq"]
+        page1 += mdsec(
+            "Why the 1.5B model",
+            f"Matched precision controls used three runs per model. The 14B AWQ model scored {statistics.mean(larger['suites']['cs']):g}% on Czech and {statistics.mean(larger['suites']['bfcl']):g}% on tools. "
+            f"At 20 agents its p95 wait reached {alt['ttft_p95']:.2f} s and its slowest user received {alt['slowest_tps']:.2f} tok/s. "
+            f"Four-bit weights reduced the 14B checkpoint to 9.29 GiB, but twenty independent 16k histories need 58.59 GiB of BF16 KV. "
+            f"At the baseline's KV and overhead the estimated weight allowance is {budget - kv - (observed - w - allocated_kv):.1f} GiB. A larger architecture needs its own KV budget.",
+        )
+        page1 += mdsec(
+            "Cost of quantizing the small model",
+            f"Four-bit AWQ changed the five-suite mean from {small['mean']:.2f}% to {quant['mean']:.2f}%, Czech from {statistics.mean(small['suites']['cs']):g}% to {statistics.mean(quant['suites']['cs']):g}%, and tool calls from {statistics.mean(small['suites']['bfcl']):g}% to {statistics.mean(quant['suites']['bfcl']):g}%. "
+            f"The three fixed-seed baseline runs spanned {max(small['suites']['cs']) - min(small['suites']['cs']):g} points on Czech. The measured mean and Czech losses both exceed the allowed degradation. Retain BF16.",
+        )
     page2 = "<h1>Serving trade-offs</h1><p>Each row changes one baseline setting. Same inputs, seeds, sampling and model revision throughout.</p>"
     page2 += table(
         [
@@ -230,7 +272,7 @@ def render(out, dest):
         "What changed",
         "Baseline admits 32 sequences, schedules up to 8,192 tokens per batch and disables prefix caching. Prefix enables reuse within the measured workload. Cache salts isolate separate performance runs. Slots8 limits simultaneous sequences to eight. Prefill2k lowers the scheduling budget to 2,048 tokens. In every case the model context limit stays at 32,768.",
     )
-    page2 += "<h2>Offline quality</h2>"
+    page2 += "<h2>Offline quality</h2><p>The local scorer used all 320 supplied cases, identical prompt order, temperature 0 and seed 42. Each baseline repeat used one scorer worker. The Czech set covers arithmetic, instructions and factual knowledge.</p>"
     labels = list(SIZES)
     rows = [
         [
@@ -253,7 +295,12 @@ def render(out, dest):
     page2 += table(
         ["Run", "Math", "Instr.", "Tools", "Recall", "Czech", "Mean / Δ¹", "Gate"], rows
     )
-    page2 += "<p class='note'>¹ References show the unweighted mean in percent. Other rows show the change in percentage points against the three-run reference. Reject drops above 4 points overall or 10 in any suite. API errors remain in the original scorer records.</p>"
+    errors = sum(
+        suite["errors"]
+        for path in (out / "quality").glob("*.json")
+        for suite in read(path)["sets"].values()
+    )
+    page2 += f"<p class='note'>¹ References show the unweighted mean in percent. Other rows show the change in percentage points against the three-run reference. Reject drops above 4 points overall or 10 in any suite. The seven official evaluations recorded {errors} API errors.</p>"
     chosen = overlap["profile"]
     hist = overlap["seconds_by_active_sessions"]
     page2 += mdsec(
@@ -270,6 +317,46 @@ def render(out, dest):
     verdicts = {profile: decide(result, profile=profile) for profile in PROFILES}
     verdict = verdicts[chosen]
     capacity = verdict["highest_capacity"] or "none"
+    if "profile-a-200" in perf:
+        page2 += "<h2>Profile A · one unloaded Czech chat user</h2>"
+        chat_rows = []
+        for name, label in (
+            ("prose", "Prose / list"),
+            ("single", "Arithmetic"),
+            ("paired", "Two questions"),
+            ("200", "Same pairs · fixed 200"),
+        ):
+            key = "profile-a-" + name
+            row = perf[key]
+            requests = lines(out / key / "requests.jsonl")
+            inputs = [r["prompt_tokens"] for r in requests]
+            outputs = [r["output_tokens"] for r in requests]
+            chat_rows.append(
+                [
+                    label,
+                    row["n"],
+                    f"{min(inputs)}–{max(inputs)}",
+                    f"{min(outputs)}–{max(outputs)}",
+                    fmt(statistics.median(outputs), 1),
+                    fmt(1000 * row["ttft_median"], 1),
+                    fmt(1000 * row["ttft_p95"], 1),
+                    fmt(row["session_decode_tps"][0], 1),
+                ]
+            )
+        page2 += table(
+            [
+                "Supplied inputs",
+                "Turns",
+                "Input tok.",
+                "Reply tok.",
+                "Median reply",
+                "p50 ms",
+                "p95 ms",
+                "Decode tok/s",
+            ],
+            chat_rows,
+        )
+        page2 += "<p class='note'>Selected prefix configuration, one sequential user, fresh conversation per request. Five verbatim prose/list prompts and twenty verbatim arithmetic prompts came from the supplied Czech file. The ten pairs join consecutive arithmetic items. Normal generation allowed 400 tokens. Only the last row fixes generation at 200 tokens to measure a repeatable response length. The delivered ZIP lists no separate chat file.</p>"
     page3 = "<h1>Capacity decision</h1>"
     page3 += mdsec(
         f"Profile B capacity: M = {capacity} ({chosen})",
@@ -299,6 +386,24 @@ def render(out, dest):
     )
     r = perf[chosen + "-agent-20"]
     steps = r["by_step"]
+    first_miss = next(
+        (
+            step
+            for step in base["by_step"].values()
+            if step["ttft_p95"] is not None
+            and step["ttft_p95"] > verdict["limit_ttft_seconds"]
+        ),
+        None,
+    )
+    boundary = ""
+    if first_miss:
+        lengths = [
+            x["input"] for x in first_miss["peak_context_tokens_by_session"].values()
+        ]
+        boundary = (
+            f"At 20 agents the untuned baseline first missed the target at {min(lengths):,}–{max(lengths):,} input tokens "
+            f"({first_miss['ttft_p95']:.2f} s step p95). "
+        )
     if (
         r["peak_kv"] is not None
         and r["peak_kv"] < 0.8
@@ -318,7 +423,7 @@ def render(out, dest):
         n, profile, row = max(clean, key=lambda item: (item[0], -item[2]["ttft_p95"]))
         page3 += mdsec(
             "If every reply must finish",
-            f"With both timing targets met, the highest tested level with all six replies uncapped, correct recall and eligible quality was {n} ({profile}). Its p95 first-token time was {fmt(row['ttft_p95'])} s and its slowest session generated {fmt(min(row['session_decode_tps'].values()), 1)} tok/s. To reach 20 uncapped, test the larger model on the same 400-token allowance and inspect which steps exhaust it.",
+            f"With both timing targets met, the highest tested level with all six replies uncapped, correct recall and eligible quality was {n} ({profile}). It reached {fmt(row['ttft_p95'])} s p95 and {fmt(min(row['session_decode_tps'].values()), 1)} tok/s for its slowest user. The 400-token cap remains a material limitation.",
         )
     else:
         page3 += mdsec(
@@ -327,21 +432,27 @@ def render(out, dest):
         )
     page3 += mdsec(
         "Where time goes",
-        f"At 20 offered sessions, {chosen} reached {fmt(r['peak_gpu_pct'], 0)}% GPU use and {fmt(r['peak_kv'] * 100 if r['peak_kv'] is not None else None, 1)}% peak KV occupancy. First-step p95 TTFT was {fmt(steps[1]['ttft_p95'])} s. Last-step p95 was {fmt(steps[max(steps)]['ttft_p95'])} s with up to {r['max_input_tokens']:,} input tokens. {diagnosis}",
+        boundary
+        + f"With {chosen}, the first and last steps had p95 waits of {fmt(steps[1]['ttft_p95'])} s and {fmt(steps[max(steps)]['ttft_p95'])} s, with inputs reaching {r['max_input_tokens']:,} tokens. GPU use peaked at {fmt(r['peak_gpu_pct'], 0)}% and KV occupancy at {fmt(r['peak_kv'] * 100 if r['peak_kv'] is not None else None, 1)}%. {diagnosis}",
     )
-    page3 += mdsec(
-        "Next experiment on the L40S",
-        "Compare Qwen2.5-14B-Instruct-AWQ (4-bit) with the 1.5B BF16 service at the same loads. Its checkpoint holds 9.29 GiB of weights. At 16,000 tokens each, 20 independent histories need 58.59 GiB of 16-bit KV cache before prefix sharing. Measure cache pressure, queueing and capped replies. Use 14B BF16 as the matched quality control.",
-    )
+    if "tool-agent-20" in perf:
+        role_runs = [perf[f"tool-agent-{n}"] for n in (1, 5, 10, 20)]
+        page3 += mdsec(
+            "Profile B with explicit tool results",
+            "The main sweep follows the supplied generator’s user-turn encoding of log observations. A second sweep replays those same logs as linked tool-role messages with scripted call envelopes. At 1, 5, 10 and 20 agents, first-output p95 was "
+            + ", ".join(fmt(row["ttft_p95"]) for row in role_runs)
+            + " s, respectively. "
+            + f"At twenty, the slowest user received {min(role_runs[-1]['session_decode_tps'].values()):.1f} tok/s, recall passed in {role_runs[-1]['recall_pass']}/20 sessions and {role_runs[-1]['statuses'].get('length', 0)}/120 replies hit the cap. The concurrent quality run on page 2 used the supplied generator.",
+        )
     page3 += mdsec(
         "Design for 100 users",
         "Start with multiple single-GPU replicas, route each session back to its prefix cache, and give interactive chat a bounded priority queue. Size the pool from the verified per-replica capacity and leave room for bursts. Use tensor parallelism if a larger model needs it. Consider separate prefill and decode workers if queue telemetry shows that long prompts stall generation. Measure interconnect and KV-transfer overhead before committing.",
     )
     page3 += mdsec(
         "Scope and follow-up",
-        "Confirm the official chat prompts. Repeat representative workloads to estimate timing variation. The optional gateway and security fixtures were outside this run. Discuss model size, longer histories and the one-GPU operating point during review.",
+        "Profile A uses documented selections from the supplied Czech data. Czech quality and capped responses are the main limitations. Validate them on representative tasks before rollout. The optional security exercise was omitted.",
     )
-    style = """@page{size:A4;margin:16mm}body{font:11pt/1.35 Arial,sans-serif;color:#142a35;margin:0}section{break-after:page}section:last-child{break-after:auto}h1{font-size:23pt;margin:0 0 12px;color:#11463e}h2{font-size:14pt;margin:17px 0 5px}p{margin:5px 0 10px}table{width:100%;border-collapse:collapse;font-size:9pt;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:5px 4px;border-bottom:1px solid #ccd8d4}th:first-child,td:first-child{text-align:left}th{background:#e8f1ee}.note{font-size:9pt;color:#41595e}"""
+    style = """@page{size:A4;margin:14mm 16mm}*{box-sizing:border-box}body{font:11pt/1.33 Arial,sans-serif;color:#142a35;margin:0}section{break-after:page}section:last-child{break-after:auto}section:nth-of-type(2){font-size:10.4pt;line-height:1.26}section:nth-of-type(2) th,section:nth-of-type(2) td{padding:3px 4px}h1{font-size:23pt;margin:0 0 7px;color:#11463e;letter-spacing:-.4pt}h2{font-size:13pt;margin:11px 0 4px;color:#16473e}p{margin:4px 0 7px}table{width:100%;border-collapse:collapse;font-size:8.8pt;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:5px 4px;border-bottom:1px solid #ccd8d4}th:first-child,td:first-child{text-align:left}th{background:#e8f1ee}.decision{padding:9px 12px;border-left:3px solid #22725e;background:#eff6f3}.note{font-size:9pt;color:#41595e}"""
     (dest / "report.html").write_text(
         "<!doctype html><meta charset=utf-8><title>Single-GPU evaluation</title><style>"
         + style
@@ -368,13 +479,21 @@ def render(out, dest):
         ),
         (
             "4:05–5:00 · Decision",
-            f"{diagnosis} Explain how requiring uncapped replies affects the measured capacity, identify the provisional chat input and outline scaling to 100 users.",
+            f"{diagnosis} Explain how requiring uncapped replies affects the measured capacity, explain natural versus fixed-length chat measurements and outline scaling to 100 users.",
         ),
     ]
     text = "# Five-minute review opening\n\n" + "\n\n".join(
         f"**{section}**. {body}" for section, body in opening
     )
-    text += "\n\nFor the discussion, doubling context doubles unshared KV bytes per session at fixed concurrency. Extra VRAM can buy cache capacity or a larger model. Re-measure queue delay and prefill time before predicting a new session count.\n"
+    text += f"""
+## Panel discussion
+
+- **Model, precision and double VRAM.** The 1.5B checkpoint uses {w:.2f} GiB. At 20 independent 16k histories the measured architecture's KV estimate is {kv:.2f} GiB. At twice the physical memory, the same 88% fraction gives {2 * budget:.2f} GiB. For 14B AWQ, 9.29 GiB of weights and 58.59 GiB of BF16 KV would leave {2 * budget - 9.29 - 58.59:.2f} GiB of that estimate for overhead and transient allocations. This is a fit estimate. Throughput needs a hardware measurement.
+- **Bottleneck.** {diagnosis} Compare cache occupancy, step latency and queue samples before attributing a slowdown to memory.
+- **Double context.** With an unchanged KV budget sized for twenty independent 16k histories, doubling to 32k leaves room for ten such histories. The selected engine actually exposes {allocated_kv:.2f} GiB of KV blocks, and twenty 32k histories on this architecture would use roughly {2 * kv:.2f} GiB before replies and block rounding. Memory alone therefore gives no reliable user-facing capacity prediction. Keep the 32,768 total-token cap and the reply reserve in the calculation. Measure service time under the doubled workload.
+- **Untrusted inputs.** Prompt wording or keyword filters alone cannot establish trust. Keep credentials outside model context, authorize tool actions outside the model, scope access by user and log operational metadata with redaction. These are design considerations. No security bonus is claimed.
+- **Continuous operation.** Set per-user quotas, bounded queues and admission control. Track time to first output, per-user generation speed, failures, caps and Czech quality. Provide health checks, isolation, credential rotation and a tested rollback. Add replicas with session affinity and test failover under representative load.
+"""
     (dest / "review.md").write_text(text)
 
 

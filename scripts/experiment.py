@@ -10,9 +10,11 @@ import signal
 import subprocess
 import sys
 import time
+import tempfile
 
 from load import BUNDLE, ROOT, URL, OPENER, MODEL, smoke
 from quality import compare, scores
+from profile_a import build as build_chat_inputs
 
 SCRIPTS = Path(__file__).resolve().parent
 PROFILES = ("baseline", "prefix", "slots8", "prefill2k")
@@ -136,6 +138,31 @@ def measure(out, profile, n, chat=None):
     subprocess.run(cmd, check=True)
 
 
+def measure_profile_a(out):
+    inputs = out / "profile-a-inputs"
+    if inputs.exists():
+        with tempfile.TemporaryDirectory() as temp:
+            expected = Path(temp) / "inputs"
+            build_chat_inputs(BUNDLE / "data/cs_50.jsonl", expected)
+            if any(
+                path.read_bytes() != (inputs / path.name).read_bytes()
+                for path in expected.iterdir()
+            ):
+                raise ValueError("Profile A source changed. Use a fresh run directory.")
+    else:
+        build_chat_inputs(BUNDLE / "data/cs_50.jsonl", inputs)
+    for name in ("single", "paired", "200", "prose"):
+        path = out / f"profile-a-{name}"
+        if (path / "summary.json").exists():
+            continue
+        fresh_dir(path)
+        fixture = "paired" if name == "200" else name
+        cmd = load_cmd(path, "prefix", 1) + ["--chat", str(inputs / f"{fixture}.jsonl")]
+        if name == "200":
+            cmd.extend(["--fixed-chat-tokens", "200"])
+        subprocess.run(cmd, check=True)
+
+
 def loaded_quality(out, profile):
     path = out / "full-load"
     score = out / "quality" / "loaded20.json"
@@ -231,6 +258,8 @@ def main(args):
                 print("Sample contract failed. Inspect smoke evidence.", flush=True)
             # Get all capacity levels before the longer quality tests.
             measure(out, profile, 1, chat)
+            if profile == "prefix" and not args.chat:
+                measure_profile_a(out)
             for n in (1, 5, 10, 20):
                 measure(out, profile, n)
             for label in [p.stem for p in refs] if profile == "baseline" else [profile]:

@@ -6,7 +6,6 @@ import importlib.util
 import json
 import math
 import os
-from pathlib import Path
 import re
 import statistics
 import subprocess
@@ -15,6 +14,7 @@ import time
 import urllib.error
 import urllib.request
 import uuid
+from pathlib import Path
 
 URL = "http://127.0.0.1:" + os.environ.get("EVAL_PORT", "8141")
 MODEL = "local-model"
@@ -47,12 +47,14 @@ def complete(payload, session, step):
         step=step,
         start=time.time(),
         status="incomplete",
+        requested_max_tokens=payload.get("max_tokens"),
         prompt_tokens=None,
         output_tokens=None,
         first_tokens=None,
     )
     parts, calls = [], {}
     first = last = None
+    gaps = [] if os.environ.get("EVAL_STREAM_GAPS") == "1" else None
     finished = None
     done = False
     try:
@@ -95,7 +97,10 @@ def complete(payload, session, step):
                         if (tool.get("function") or {}).get("arguments"):
                             kind = "tool_arguments"
                     if kind:
-                        last = time.monotonic()
+                        now = time.monotonic()
+                        if gaps is not None and last is not None:
+                            gaps.append(now - last)
+                        last = now
                         if first is None:
                             first = last
                             record.update(
@@ -109,6 +114,8 @@ def complete(payload, session, step):
     except (OSError, ValueError, KeyError) as error:
         record.update(status="error", error=type(error).__name__)
     elapsed = time.monotonic() - start
+    if gaps is not None:
+        record["output_event_gaps_s"] = gaps
     record.update(
         duration=elapsed,
         end=record["start"] + elapsed,
@@ -193,7 +200,9 @@ def sampler(path, stop):
                 "num_requests_waiting",
             ):
                 match = re.search(
-                    r"^vllm:" + field + r"(?:\{[^\n]*?\})? ([\d.eE+-]+)$", metrics, re.M
+                    r"^vllm:" + field + r"(?:\{[^\n]*?\})? ([\d.eE+-]+)$",
+                    metrics,
+                    re.MULTILINE,
                 )
                 if match:
                     row[field] = float(match[1])
@@ -205,6 +214,19 @@ def sampler(path, stop):
 
 def percentile(values, fraction):
     return sorted(values)[math.ceil(len(values) * fraction) - 1] if values else None
+
+
+def prefix_counters():
+    with OPENER.open(URL + "/metrics", timeout=5) as response:
+        metrics = response.read().decode()
+    result = {}
+    for field in ("prefix_cache_queries_total", "prefix_cache_hits_total"):
+        samples = re.findall(
+            r"^vllm:" + field + r"(?:\{[^\n]*?\})? ([\d.eE+-]+)$", metrics, re.MULTILINE
+        )
+        if samples:
+            result[field] = sum(map(float, samples))
+    return result
 
 
 def summarize(rows):
@@ -223,6 +245,19 @@ def summarize(rows):
             v = per_session.setdefault(r["session"], [0, 0])
             v[0] += r["output_tokens"] - r["first_tokens"]
             v[1] += r["decode"]
+    context_by_session = {}
+    for row in complete_rows:
+        prompt_tokens = row.get("prompt_tokens")
+        if prompt_tokens is None:
+            continue
+        peak = context_by_session.setdefault(row["session"], {})
+        peak["input"] = max(peak.get("input", 0), prompt_tokens)
+        for field, key in (
+            ("output_tokens", "input_plus_generated"),
+            ("requested_max_tokens", "input_plus_requested_reply"),
+        ):
+            if row.get(field) is not None:
+                peak[key] = max(peak.get(key, 0), prompt_tokens + row[field])
     rates = {k: n / t for k, (n, t) in per_session.items()}
     final = [r for r in rows if "recall" in r]
     return dict(
@@ -234,6 +269,7 @@ def summarize(rows):
         ttft_median=statistics.median(ttft) if ttft else None,
         ttft_p95=percentile(ttft, 0.95),
         session_decode_tps=rates,
+        peak_context_tokens_by_session=context_by_session,
         duration_s=span,
         aggregate_output_tps=sum(r["output_tokens"] or 0 for r in rows) / span
         if span
@@ -245,6 +281,31 @@ def summarize(rows):
     )
 
 
+def tool_observation(prompt, step):
+    """Represent the supplied log observation as a linked tool result."""
+    heading, separator, body = prompt.partition("\n")
+    log, instruction_separator, instruction = body.rpartition("\n\n")
+    if not (separator and instruction_separator and log and instruction):
+        raise ValueError("Unexpected log fixture format")
+    call_id = f"log_{step}"
+    return [
+        {"role": "user", "content": heading},
+        {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "id": call_id,
+                    "type": "function",
+                    "function": {"name": "get_logs", "arguments": '{"service":"*"}'},
+                }
+            ],
+        },
+        {"role": "tool", "tool_call_id": call_id, "content": log},
+        {"role": "user", "content": instruction},
+    ]
+
+
 def run(args):
     out = args.out
     out.mkdir(parents=True, exist_ok=False)
@@ -253,6 +314,9 @@ def run(args):
     )
     scenario = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(scenario)
+    chat_tokens = getattr(args, "fixed_chat_tokens", None)
+    if chat_tokens is not None and (not args.chat or not 1 <= chat_tokens <= 400):
+        raise ValueError("Fixed chat output requires a chat fixture and 1–400 tokens")
     chats = []
     if args.chat:
         chats = [
@@ -264,11 +328,19 @@ def run(args):
             raise ValueError("chat requires prompts and one session")
     # Share cached prefixes within this workload, never with an earlier measurement.
     cache_salt = uuid.uuid4().hex
-    barrier = threading.Barrier(args.sessions)
+    spacing = float(os.environ.get("EVAL_ARRIVAL_SPACING_S", "0"))
+    if not math.isfinite(spacing) or spacing < 0:
+        raise ValueError("arrival spacing must be finite and nonnegative")
+    epoch = []
+    barrier = threading.Barrier(
+        args.sessions, action=lambda: epoch.append(time.monotonic())
+    )
 
     def worker(slot):
         iteration = 0
         barrier.wait()
+        if spacing:
+            time.sleep(max(0, epoch[0] + slot * spacing - time.monotonic()))
         while True:
             session = iteration * args.sessions + slot
             case = scenario.build_session(seed=session + 1)
@@ -281,7 +353,13 @@ def run(args):
             for step, prompt in enumerate(prompts, 1):
                 if chats:
                     messages = []
-                messages.append({"role": "user", "content": prompt})
+                use_tool_result = (
+                    not chats and args.tool_results and step < len(prompts)
+                )
+                if use_tool_result:
+                    messages.extend(tool_observation(prompt, step))
+                else:
+                    messages.append({"role": "user", "content": prompt})
                 payload = {
                     "messages": messages,
                     "temperature": 0,
@@ -289,6 +367,8 @@ def run(args):
                     "max_tokens": 400,
                     "cache_salt": cache_salt,
                 }
+                if chat_tokens is not None:
+                    payload.update(min_tokens=chat_tokens, max_tokens=chat_tokens)
                 if not chats:
                     payload.update(tools=case["tools"], tool_choice="none")
                 rec, answer = complete(payload, session, step)
@@ -298,6 +378,10 @@ def run(args):
                     profile=args.profile,
                     concurrency=args.sessions,
                 )
+                if args.tool_results and not chats:
+                    rec["tool_result_count"] = sum(
+                        m["role"] == "tool" for m in messages
+                    )
                 if not chats and step == len(prompts):
                     rec["recall"] = answer["content"].strip() == case["expected"]
                 append(out / "requests.jsonl", rec)
@@ -325,6 +409,9 @@ def run(args):
     sampler_thread = threading.Thread(
         target=sampler, args=(out / "resources.jsonl", stop)
     )
+    observe_cache = os.environ.get("EVAL_STREAM_GAPS") == "1"
+    if observe_cache:
+        before = prefix_counters()
     sampler_thread.start()
     try:
         with concurrent.futures.ThreadPoolExecutor(args.sessions) as pool:
@@ -333,7 +420,13 @@ def run(args):
         stop.set()
         sampler_thread.join()
     rows = [json.loads(x) for x in (out / "requests.jsonl").read_text().splitlines()]
-    (out / "summary.json").write_text(json.dumps(summarize(rows), indent=2))
+    summary = summarize(rows)
+    if observe_cache:
+        after = prefix_counters()
+        summary["prefix_counter_delta"] = {
+            k: after[k] - before[k] for k in before.keys() & after.keys()
+        }
+    (out / "summary.json").write_text(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
@@ -342,6 +435,16 @@ if __name__ == "__main__":
     parser.add_argument("--profile", default="baseline")
     parser.add_argument("--sessions", type=int, choices=[1, 5, 10, 20], default=1)
     parser.add_argument("--chat", type=Path)
+    parser.add_argument(
+        "--fixed-chat-tokens",
+        type=int,
+        help="Set equal minimum and maximum reply lengths for a controlled chat timing run",
+    )
+    parser.add_argument(
+        "--tool-results",
+        action="store_true",
+        help="Replay the supplied logs as linked tool-role messages",
+    )
     parser.add_argument("--until", type=Path)
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()

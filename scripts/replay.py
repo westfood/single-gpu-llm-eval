@@ -3,8 +3,8 @@
 import argparse
 import importlib
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 from quality import scores
 
@@ -27,8 +27,20 @@ def replay(bundle, files):
             records = saved["records"]
             if [r["id"] for r in records] != [evaluator.item_id(key, i) for i in items]:
                 raise ValueError(f"{path.name}: case order differs in {key}")
-            checked = evaluator.summarize_set(key, items, records)
-            for field in ("score", "ok", "errors"):
+            # The frozen scorer updates each record in place. Keep the saved decisions
+            # intact so offsetting case errors cannot pass an aggregate-only check.
+            checked = evaluator.summarize_set(key, items, [dict(r) for r in records])
+            for original, replayed in zip(records, checked["records"]):
+                if any(
+                    original[field] != replayed[field] for field in ("ok", "detail")
+                ):
+                    raise ValueError(
+                        f"{path.name}: decision differs for {key}/{original['id']}"
+                    )
+            fields = ["score", "ok", "errors"]
+            if key == "ifeval":
+                fields.extend(["prompt_level", "instr_total", "instr_ok"])
+            for field in fields:
                 if checked[field] != saved[field]:
                     raise ValueError(f"{path.name}: replay differs in {key}/{field}")
         print(f"{path.name}: all five suite scores, counts and fingerprints verified")

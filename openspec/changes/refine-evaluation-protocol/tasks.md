@@ -1,10 +1,10 @@
 ## 1. Prepare the run
 
-- [ ] 1.1 Confirm the chat inputs and model availability. Record open items with their effect on the verdict.
+- [x] 1.1 Confirm the chat inputs and model availability. Record open items with their effect on the verdict.
 - [x] 1.2 Verify the supplied manifest and install the scorer offline in user space. Record the observed host resources, disk budget and package versions.
 - [x] 1.3 Select the model, quantization and runtime. Calculate weights, KV cache at target length and concurrency, runtime overhead and headroom. Record a rejected alternative.
 
-The model and proxy chat inputs are identified in the README. The official chat inputs remain open.
+The README identifies the deployed model and exact supplied Czech source. The delivered ZIP has no separately designated chat file.
 
 ## 2. Establish references
 
@@ -14,12 +14,12 @@ The model and proxy chat inputs are identified in the README. The official chat 
 
 ## 3. Measure capacity and trade-offs
 
-- [ ] 3.1 Record the chat reference and agent runs at 1, 5, 10 and 20 sessions. Preserve timestamps, raw usage, outcomes and resource samples.
+- [x] 3.1 Record the chat reference and agent runs at 1, 5, 10 and 20 sessions. Preserve timestamps, raw usage, outcomes and resource samples.
 - [x] 3.2 Evaluate at least three eligible tuning changes. For each, save its configuration, comparable performance measurements, complete quality JSON and accept/reject decision.
 - [x] 3.3 Keep the full quality check running alongside the 20-session workload and record achieved concurrency throughout.
 - [x] 3.4 Tabulate speed, latency, throughput, utilization, failures and quality. Locate the bottleneck by context size and load. State sustainable capacity, what reaching 20 would require and how serving 100 users would change the design.
 
-All four agent levels are complete. The one-user Czech proxy run is included and labeled provisional pending confirmation of the official chat fixture.
+All four agent levels were measured with both the supplied generator encoding and explicit linked tool-result messages. Profile A includes sequential single-question chats and paired-input measurements with natural and fixed-length replies.
 
 ### Larger-model comparison on the L40S
 
@@ -40,3 +40,8 @@ The optional exercise is omitted for this delivery. Dedicated security fixtures 
 - [x] 5.2 Write the report within three pages. Cross-check each table, quality decision and capacity claim against its underlying runs.
 - [x] 5.3 Build one archive, inspect its contents for credentials and unrelated data, and verify independent recomputation from the packaged evidence.
 - [x] 5.4 Prepare the five-minute overview and evidence for the 20-minute review.
+
+## 6. Check the hand-in against the complete brief
+
+- [x] 6.1 Check the final report against the follow-up questions. Locate the baseline-derived estimate of what fits, the small model's tool-call and Czech scores, the quantization effect relative to repeat variation, and the rationale for accepting or rejecting a larger quantized model.
+- [x] 6.2 Check the defense notes against the five panel topics in the [delivery requirement](../../specs/inference-evaluation/spec.md#scenario-hand-over-and-defend-the-results). Identify which answers use measured evidence and which use estimates.

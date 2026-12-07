@@ -48,6 +48,8 @@ def packages():
     for dist in metadata.distributions():
         m = dist.metadata
         license_name = m.get("License-Expression") or m.get("License")
+        if (license_name or "").strip().upper() == "UNKNOWN":
+            license_name = None
         if not license_name:
             license_name = ", ".join(
                 x.split(" :: ")[-1]
@@ -59,7 +61,11 @@ def packages():
             texts = [
                 dist.locate_file(f).read_text(errors="replace")
                 for f in dist.files or []
-                if ".dist-info/licenses/" in str(f) and f.name in declared
+                if ".dist-info/" in str(f)
+                and (
+                    f.name in declared
+                    or f.name.upper() in {"LICENSE", "LICENSE.TXT", "COPYING"}
+                )
             ]
             license_name = "\n".join(texts)
         rows.append(
