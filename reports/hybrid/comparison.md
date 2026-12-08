@@ -1,12 +1,6 @@
 # Context per agent on one L40S
 
-Highest verified 20-agent starting context: **1,536 input tokens each** on 35b-bf16kv, 35b-fp8, with 400 output tokens reserved per request.
-
-Cold start: 1,536 starting input tokens per agent on 35b-bf16kv, 35b-fp8 passed this phase and its concurrent quality gate.
-
-Warm follow-up: 16,000 starting input tokens per agent on 35b-bf16kv, 35b-fp8 passed this phase and its concurrent quality gate.
-
-The highest qualifying loaded mean was 97.02% on 35b-bf16kv at 1,536 tokens. The fastest qualifying point delivered 35.15 correct tasks/minute on 35b-bf16kv at 1,536.
+No 20-agent starting context has qualified on both latency and loaded quality in the evidence collected so far.
 
 The highest offered concurrency with every task correct and uncapped across three repeats was 5 on 35b-bf16kv at 16,000 starting tokens.
 
@@ -53,12 +47,14 @@ Timing takes the worst p95 and the lowest per-user rate across repeats. A dash m
 
 ## Quality under 20-agent load
 
+Context is the opening token count from the traffic API records. Earlier runs requested at 1,536 and 16,000 tokens used 597-token openings; their scores cannot qualify the requested tiers.
+
 | Deployment | Context | Math | Instructions | Tools | Retrieval | Czech | Mean | Gate |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| 35b-bf16kv | 1536 | 98.00 | 93.10 | 96.00 | 100.00 | 98.00 | 97.02 | pass |
-| 35b-bf16kv | 16000 | 98.00 | 91.72 | 94.00 | 100.00 | 96.00 | 95.94 | pass |
-| 35b-fp8 | 1536 | 99.00 | 88.97 | 96.00 | 100.00 | 96.00 | 95.99 | pass |
-| 35b-fp8 | 16000 | 97.00 | 89.66 | 96.00 | 100.00 | 98.00 | 96.13 | pass |
+| 35b-bf16kv | 597 | 98.00 | 93.10 | 96.00 | 100.00 | 98.00 | 97.02 | pass |
+| 35b-bf16kv | 597 | 98.00 | 91.72 | 94.00 | 100.00 | 96.00 | 95.94 | pass |
+| 35b-fp8 | 597 | 99.00 | 88.97 | 96.00 | 100.00 | 96.00 | 95.99 | pass |
+| 35b-fp8 | 597 | 97.00 | 89.66 | 96.00 | 100.00 | 98.00 | 96.13 | pass |
 
 ## Device allocation
 
@@ -98,9 +94,9 @@ These rows use agent requests submitted and finished inside the official scoring
 
 | Deployment | Start tokens | Cold p95 s | Follow-up p95 s | Follow-up slowest tok/s | Correct / tasks across offered load |
 |---|---:|---:|---:|---:|---:|
-| 35b-bf16kv | 1,536 | 0.62 | 0.63 | 24.34 | 1587/2631 |
-| 35b-bf16kv | 16,000 | 0.63 | 0.63 | 24.32 | 1636/2658 |
-| 35b-fp8 | 1,536 | 0.73 | 0.74 | 21.72 | 1717/2662 |
-| 35b-fp8 | 16,000 | 0.73 | 0.74 | 21.71 | 1756/2718 |
+| 35b-bf16kv | 597 | 0.62 | 0.63 | 24.34 | 1587/2631 |
+| 35b-bf16kv | 597 | 0.63 | 0.63 | 24.32 | 1636/2658 |
+| 35b-fp8 | 597 | 0.73 | 0.74 | 21.72 | 1717/2662 |
+| 35b-fp8 | 597 | 0.73 | 0.74 | 21.71 | 1756/2718 |
 
 The 35B same-size BF16 weight reference exceeds device memory. Its isolated four-bit quality loss remains unknown. Raw per-request replies, task checks, GPU samples, launch logs and scorer records are in the associated runs directory.

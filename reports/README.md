@@ -7,8 +7,8 @@ The [three-page assignment report](report.pdf) covers the selected Qwen2.5-1.5B 
 | Workload | Result in the 8 December 2026 snapshot |
 | --- | --- |
 | Supplied assignment replay | Qwen2.5-1.5B BF16 with prefix caching served 20 agents at 1.50 s p95 time to first output and 36.4 output tokens/s for the slowest user. All 20 sessions recalled the requested value. |
-| Independent Czech histories and six-step jobs | At 20 agents, both Qwen3.6-35B cache configurations qualified at 1,536 starting tokens per agent for cold starts and 16,000 for follow-ups. With BF16 cache, 47/60 whole jobs were correct at 1,536 tokens and 50/60 at 16,000. |
-| Qwen4 comparison | Reasoning off passed official quality under load. All four tested tiers missed the combined timing targets. Low reasoning has three verified repeats at 1,536, 2,048 and 4,096 tokens. Its first 16,000-token burst failed input-length verification. Its quality under load remains open. |
+| Independent Czech histories and six-step jobs | At 20 agents, both Qwen3.6-35B cache configurations passed the timing targets at 1,536 starting tokens per agent for cold starts and 16,000 for follow-ups. With BF16 cache, 47/60 whole jobs were correct at 1,536 tokens and 50/60 at 16,000. During official quality scoring the traffic generator used 597-token openings. Quality at the two longer tiers awaits matched reruns. |
+| Qwen4 comparison | Reasoning off scored 94.43% with 20 agents opening at 498 tokens. Its four independently verified timing tiers all missed the combined targets. Low reasoning has three verified repeats at 1,536, 2,048 and 4,096 tokens. Three cold streams timed out in its first 16,000-token burst. Tier-matched quality remains open. |
 | Dense model finalists | Screening and individual trial results are available. The final matched ranking and remaining serving experiments are in progress. |
 
 ## Reports by question

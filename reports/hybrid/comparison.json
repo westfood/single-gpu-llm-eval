@@ -48,7 +48,7 @@
       "tasks": 60,
       "correct_per_min": 35.146601431165,
       "timing": true,
-      "loaded_quality": 97.02,
+      "loaded_quality": null,
       "smallest_session_peak_input": 4036,
       "largest_session_peak_input": 4297,
       "session_slowest_tps": 24.96804165376788,
@@ -66,7 +66,7 @@
       "prefix_hit_fraction": 0.6749550849738105,
       "queue_mean_s": 0.024414085960274355,
       "prefill_mean_s": 0.2536590720526874,
-      "qualifies": true
+      "qualifies": false
     },
     {
       "model": "35b-bf16kv",
@@ -422,7 +422,7 @@
       "tasks": 60,
       "correct_per_min": 19.950794912344712,
       "timing": false,
-      "loaded_quality": 95.944,
+      "loaded_quality": null,
       "smallest_session_peak_input": 18548,
       "largest_session_peak_input": 18908,
       "session_slowest_tps": 15.929197965083723,
@@ -626,7 +626,7 @@
       "tasks": 60,
       "correct_per_min": 24.92903475341669,
       "timing": true,
-      "loaded_quality": 95.994,
+      "loaded_quality": null,
       "smallest_session_peak_input": 4042,
       "largest_session_peak_input": 4351,
       "session_slowest_tps": 20.02560128699654,
@@ -644,7 +644,7 @@
       "prefix_hit_fraction": 0.46916456285265545,
       "queue_mean_s": 0.036575946149079955,
       "prefill_mean_s": 0.2931218506516113,
-      "qualifies": true
+      "qualifies": false
     },
     {
       "model": "35b-fp8",
@@ -1000,7 +1000,7 @@
       "tasks": 60,
       "correct_per_min": 17.756697008510578,
       "timing": false,
-      "loaded_quality": 96.132,
+      "loaded_quality": null,
       "smallest_session_peak_input": 18575,
       "largest_session_peak_input": 18816,
       "session_slowest_tps": 13.436012048912406,
@@ -1160,7 +1160,8 @@
   "quality": [
     {
       "model": "35b-bf16kv",
-      "tier": 1536,
+      "tier": 597,
+      "requested_tier": 1536,
       "accepted": true,
       "gsm8k": 98.0,
       "ifeval": 93.1,
@@ -1186,7 +1187,8 @@
     },
     {
       "model": "35b-bf16kv",
-      "tier": 16000,
+      "tier": 597,
+      "requested_tier": 16000,
       "accepted": true,
       "gsm8k": 98.0,
       "ifeval": 91.72,
@@ -1212,7 +1214,8 @@
     },
     {
       "model": "35b-fp8",
-      "tier": 1536,
+      "tier": 597,
+      "requested_tier": 1536,
       "accepted": true,
       "gsm8k": 99.0,
       "ifeval": 88.97,
@@ -1238,7 +1241,8 @@
     },
     {
       "model": "35b-fp8",
-      "tier": 16000,
+      "tier": 597,
+      "requested_tier": 16000,
       "accepted": true,
       "gsm8k": 97.0,
       "ifeval": 89.66,

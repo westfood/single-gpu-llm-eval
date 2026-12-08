@@ -19,19 +19,19 @@ Each burst starts 20 independent Czech agent sessions at the same time. Cold lat
 
 A timing pass requires three repeats with p95 at most 2.0 seconds and at least 15 tokens/s per user in both phases. A deployment recommendation also requires its official quality gate under load. Whole-task correctness is measured separately.
 
-## Trials excluded from the matched timing table
+## Low reasoning at 16,000 input tokens
 
-- qwen4-low bounded memory, the 16,000-token tier lacked verified input and session counts across its repeats.
+The original burst returned exact input usage for 17/20 agents. 3 cold streams hit the 300-second socket timeout and returned no final usage. That attempt is archived separately. The retry uses a 900-second socket timeout with the same model, prompts, output budget and latency targets.
 
 ## Qwen4 execution
 
-Qwen4 completed the reasoning-off run.
+The reasoning-off timing trials completed. A repeat with verified 1,536-token agent openings during the official scorer is queued.
 
 Verified both Qwen4 shards; ready for inference.
 
 ## Measurement isolation and storage
 
-The 2026-12-08 16:47 UTC sample saw GPU clients: VLLM::EngineCor. The host had 3.5 GiB free on the persistent volume and 33.0 GiB of available RAM. GPU-process sampling runs every ten seconds from 8 December at 11:28 UTC.
+The 2026-12-08 19:32 UTC sample saw GPU clients: VLLM::EngineCor. The host had 3.5 GiB free on the persistent volume and 58.2 GiB of available RAM. GPU-process sampling runs every ten seconds from 8 December at 11:28 UTC.
 
 Standalone latency runs use the GPU exclusively for the selected deployment. In the loaded-quality test the official scorer shares the same deployment with the agent traffic by design. During the original 14B AWQ KV comparison, CPU compilation overlapped the BF16-cache 16K workload, and checkpoint staging overlapped the FP8-cache burst. The two configurations are scheduled for separate repeats after staging, preserving the original measurements.
 
@@ -50,11 +50,11 @@ The Czech column covers 50 supplied checks.
 
 | Deployment | Starting tokens per agent | Math | Instructions | Tool calls | Retrieval | Czech | Mean | Quality gate |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Qwen3.6 BF16 cache, existing 8,192 budget | 1536 | 98.00 | 93.10 | 96.00 | 100.00 | 98.00 | 97.02 | pass |
-| Qwen3.6 BF16 cache, existing 8,192 budget | 16000 | 98.00 | 91.72 | 94.00 | 100.00 | 96.00 | 95.94 | pass |
-| qwen4-off bounded memory | 1536 | 98.00 | 84.14 | 90.00 | 100.00 | 100.00 | 94.43 | pass |
+| Qwen3.6 BF16 cache, existing 8,192 budget | 597 | 98.00 | 93.10 | 96.00 | 100.00 | 98.00 | 97.02 | pass |
+| Qwen3.6 BF16 cache, existing 8,192 budget | 597 | 98.00 | 91.72 | 94.00 | 100.00 | 96.00 | 95.94 | pass |
+| qwen4-off bounded memory | 498 | 98.00 | 84.14 | 90.00 | 100.00 | 100.00 | 94.43 | pass |
 
-The official scorer sent one request at a time alongside the 20-agent workload. The timing table above uses separate synchronized bursts at the same starting context.
+The official scorer sent one request at a time alongside the 20-agent workload. The table uses opening lengths from actual traffic. The original Qwen4 score used 498-token agent openings and the original Qwen3.6 runs used 597. The synchronized timing trials independently verified their longer inputs.
 
 ## Czech customer replies
 
@@ -87,7 +87,7 @@ qwen4-low bounded memory: peak sampled server RSS 8.96 GiB and 0.0 MiB of proces
 
 ## Awaiting completed evidence
 
-batch-4096, batch-8192, batch-16384, qwen4-low, qwen4-low bounded memory, sglang-no_buffer, sglang-extra_buffer.
+batch-4096, batch-8192, batch-16384, qwen4-off, qwen4-off bounded memory, qwen4-low, qwen4-low bounded memory, sglang-no_buffer, sglang-extra_buffer.
 
 ## Qwen4 weight placement
 
@@ -97,7 +97,5 @@ batch-4096, batch-8192, batch-16384, qwen4-low, qwen4-low bounded memory, sglang
 qwen4-off unloaded official quality gate: True.
 
 qwen4-off bounded memory unloaded official quality gate: True.
-
-qwen4-off bounded memory loaded-1536 official quality gate: True.
 
 qwen4-low unloaded official quality gate: True.
