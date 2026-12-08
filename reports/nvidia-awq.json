@@ -1,0 +1,643 @@
+{
+  "w4a16": {
+    "streaming_tool_smoke": {
+      "tool_ok": false,
+      "final_ok": false,
+      "first": {
+        "session": 0,
+        "step": 1,
+        "start": 1796548465.1948586,
+        "status": "stop",
+        "prompt_tokens": 251,
+        "output_tokens": 68,
+        "first_tokens": 1,
+        "first_kind": "content",
+        "output_event_gaps_s": [
+          0.029861871153116226,
+          0.013831621035933495,
+          0.013537351042032242,
+          0.013605361804366112,
+          0.013585582841187716,
+          0.0135240713134408,
+          0.013897670898586512,
+          0.013232322875410318,
+          0.013585011940449476,
+          0.013346955180168152,
+          0.013533995021134615,
+          0.013506465125828981,
+          0.013638621661812067,
+          0.013547054957598448,
+          0.013489108067005873,
+          0.013416069094091654,
+          0.013571341056376696,
+          0.013349298853427172,
+          0.013516779989004135,
+          0.01345951296389103,
+          0.013530050404369831,
+          0.013603418599814177,
+          0.013421437237411737,
+          0.02734455605968833,
+          0.013197009917348623,
+          0.01353463577106595,
+          0.013466264121234417,
+          0.013538552913814783,
+          0.013489348348230124,
+          0.013609549030661583,
+          0.01381991384550929,
+          0.013523660134524107,
+          0.013493514619767666,
+          0.013173445127904415,
+          0.013521537184715271,
+          0.013503188733011484,
+          0.013516569044440985,
+          0.01353590888902545,
+          0.013435197062790394,
+          0.013549929019063711,
+          0.013479012995958328,
+          0.013582148123532534,
+          0.013450120110064745,
+          0.013528276700526476,
+          0.01348847709596157,
+          0.0135422982275486,
+          0.013868666719645262,
+          0.013168217148631811,
+          0.013473704922944307,
+          0.013677020091563463,
+          0.013482057955116034,
+          0.01359558803960681,
+          0.013482898939400911,
+          0.013538050930947065,
+          0.013364261016249657,
+          0.013519023079425097,
+          0.013559534214437008,
+          0.01348788570612669,
+          0.013497181236743927,
+          0.013489799108356237,
+          0.01358048478141427,
+          0.013497000094503164,
+          0.013552773743867874,
+          0.013521166052669287,
+          0.013453545048832893
+        ],
+        "duration": 0.9673079778440297,
+        "end": 1796548466.1621666,
+        "ttft": 0.044877567794173956,
+        "decode": 0.9087229450233281
+      }
+    },
+    "suites": {
+      "gsm8k": {
+        "score": 96.0,
+        "ok": 96,
+        "errors": 0,
+        "n": 100
+      },
+      "ifeval": {
+        "score": 81.38,
+        "ok": 77,
+        "errors": 0,
+        "n": 100
+      },
+      "bfcl": {
+        "score": 96.0,
+        "ok": 48,
+        "errors": 0,
+        "n": 50
+      },
+      "needle": {
+        "score": 100.0,
+        "ok": 20,
+        "errors": 0,
+        "n": 20
+      },
+      "cs": {
+        "score": 88.0,
+        "ok": 44,
+        "errors": 0,
+        "n": 50
+      }
+    },
+    "mean_score": 92.276,
+    "ready": 3,
+    "client_seconds": 45.37371611595154,
+    "ready_per_hour": 238.0232637855986,
+    "grades": {
+      "01": [
+        "010",
+        "Mentions the update but invents a device consultation and implies a quick repair. The final Czech sentence is malformed."
+      ],
+      "02": [
+        "211",
+        "Identifies the two payment states and requests both details. Repeats the request and uses a malformed salutation and case ending."
+      ],
+      "03": [
+        "111",
+        "Explains the remaining stale address but loses the time of the fix. The wording combines present and past time awkwardly."
+      ],
+      "04": [
+        "221",
+        "Concise and correct on both locations. The regional adjective should be lowercase."
+      ],
+      "05": [
+        "010",
+        "Reverses the affected locations and never asks which service is failing. Placeholders and agreement errors make the greeting unusable."
+      ],
+      "06": [
+        "222",
+        "Three usable handoff bullets preserve the site, time, call directions, failed restart and delayed contact."
+      ],
+      "07": [
+        "221",
+        "Asks for the identifier, explains the cutoff and keeps the fee conditional. Third-person framing and wrong case in 'Tím mě pomůžete' need editing."
+      ],
+      "08": [
+        "211",
+        "Includes all three settings and the reconnection caveat. The reference to manual relocation is confusing and the Czech has spelling and agreement errors."
+      ],
+      "09": [
+        "221",
+        "States the published price and asks when and how the offer was made. The gender and case errors, repetition and signature placeholders require editing."
+      ],
+      "10": [
+        "222",
+        "Returns the same correct standalone Czech sentence and preserves both operational facts."
+      ],
+      "11": [
+        "121",
+        "Includes the requested path, address, time and emailed number in three steps. Invents the panel position and uses wrong agreement for the ticket number."
+      ],
+      "12": [
+        "222",
+        "Correctly reports eight devices in one clear sentence."
+      ],
+      "13": [
+        "111",
+        "Gives both retention periods but adds unsupported claims about saving space and preventing loss. Wordy with several agreement errors."
+      ],
+      "14": [
+        "120",
+        "Lists both slots and asks for a choice. The introduction implies availability during the requested afternoon and uses a nonsensical phrase for a time slot."
+      ],
+      "15": [
+        "110",
+        "Suggests freeing space and acknowledges the unknown delivery history. Restates reported loss as fact, speculates about cloud features and ends mid-word."
+      ],
+      "16": [
+        "111",
+        "Mentions the delayed part and 14:30 update but describes the estimate as uncertain rather than withdrawn. The time-point wording is stilted."
+      ],
+      "17": [
+        "221",
+        "Declines the password and names the correct reset link. 'Nedikte' and the extra reflexive pronoun require correction."
+      ],
+      "18": [
+        "210",
+        "Distinguishes future shipments from the parcel in transit, but addresses the customer in the accusative and contains multiple agreement errors."
+      ],
+      "19": [
+        "221",
+        "Gives the correct conversion and caveat within three sentences. The conditional word order and comma after 'Nicméně' need a copy edit."
+      ],
+      "20": [
+        "210",
+        "Preserves the timeline and intended open ticket but uses a malformed greeting and a nonword for keeping the ticket open."
+      ]
+    },
+    "runs": {
+      "stagger5": [
+        {
+          "rep": "rep1",
+          "requests": 30,
+          "capped": 0,
+          "all_completed": true,
+          "p95_s": 1.632313596084714,
+          "slowest_tps": 11.951483799204276,
+          "recalled": 5,
+          "peak_mib": 35976,
+          "aggregate_output_tps": 44.40589850606488,
+          "pass_gate": false
+        },
+        {
+          "rep": "rep2",
+          "requests": 30,
+          "capped": 0,
+          "all_completed": true,
+          "p95_s": 1.6338055138476193,
+          "slowest_tps": 11.643798575535428,
+          "recalled": 5,
+          "peak_mib": 35976,
+          "aggregate_output_tps": 44.80921407284468,
+          "pass_gate": false
+        },
+        {
+          "rep": "rep3",
+          "requests": 30,
+          "capped": 0,
+          "all_completed": true,
+          "p95_s": 2.6750052738934755,
+          "slowest_tps": 11.450005546829061,
+          "recalled": 5,
+          "peak_mib": 35976,
+          "aggregate_output_tps": 44.85978466526668,
+          "pass_gate": false
+        }
+      ],
+      "sync1": [
+        {
+          "rep": "rep1",
+          "requests": 6,
+          "capped": 0,
+          "all_completed": true,
+          "p95_s": 1.4679334508255124,
+          "slowest_tps": 53.14041388353864,
+          "recalled": 1,
+          "peak_mib": 35976,
+          "aggregate_output_tps": 36.00713146251776,
+          "pass_gate": true
+        },
+        {
+          "rep": "rep2",
+          "requests": 6,
+          "capped": 0,
+          "all_completed": true,
+          "p95_s": 1.4387240270152688,
+          "slowest_tps": 53.17733817444541,
+          "recalled": 1,
+          "peak_mib": 35976,
+          "aggregate_output_tps": 36.22635699767672,
+          "pass_gate": true
+        },
+        {
+          "rep": "rep3",
+          "requests": 6,
+          "capped": 0,
+          "all_completed": true,
+          "p95_s": 1.4454645058140159,
+          "slowest_tps": 53.18136496659958,
+          "recalled": 1,
+          "peak_mib": 35976,
+          "aggregate_output_tps": 36.138704763642764,
+          "pass_gate": true
+        }
+      ],
+      "sync5": [
+        {
+          "rep": "rep1",
+          "requests": 30,
+          "capped": 0,
+          "all_completed": true,
+          "p95_s": 3.849537529051304,
+          "slowest_tps": 11.878721201897713,
+          "recalled": 5,
+          "peak_mib": 35976,
+          "aggregate_output_tps": 45.77703069633476,
+          "pass_gate": false
+        },
+        {
+          "rep": "rep2",
+          "requests": 30,
+          "capped": 0,
+          "all_completed": true,
+          "p95_s": 3.7396628032438457,
+          "slowest_tps": 11.13825222524105,
+          "recalled": 5,
+          "peak_mib": 35976,
+          "aggregate_output_tps": 46.289515051832524,
+          "pass_gate": false
+        },
+        {
+          "rep": "rep3",
+          "requests": 30,
+          "capped": 0,
+          "all_completed": true,
+          "p95_s": 3.811206799931824,
+          "slowest_tps": 12.048674200640848,
+          "recalled": 5,
+          "peak_mib": 35976,
+          "aggregate_output_tps": 47.50543926818819,
+          "pass_gate": false
+        }
+      ]
+    }
+  },
+  "w4a8": {
+    "streaming_tool_smoke": {
+      "tool_ok": false,
+      "final_ok": false,
+      "first": {
+        "session": 0,
+        "step": 1,
+        "start": 1796546721.8962796,
+        "status": "stop",
+        "prompt_tokens": 251,
+        "output_tokens": 67,
+        "first_tokens": 1,
+        "first_kind": "content",
+        "output_event_gaps_s": [
+          0.029116850811988115,
+          0.013640387915074825,
+          0.013597113080322742,
+          0.013480438850820065,
+          0.01344727911055088,
+          0.013562601059675217,
+          0.013517513871192932,
+          0.013467960059642792,
+          0.01356001803651452,
+          0.01342620700597763,
+          0.013543513137847185,
+          0.013494068756699562,
+          0.013544334098696709,
+          0.013468680903315544,
+          0.013543483335524797,
+          0.01346889091655612,
+          0.013602831866592169,
+          0.013496492989361286,
+          0.013530843891203403,
+          0.013412707019597292,
+          0.013523102272301912,
+          0.013545677065849304,
+          0.013551083859056234,
+          0.026935898698866367,
+          0.013501671142876148,
+          0.01346697797998786,
+          0.013548871036618948,
+          0.013457063119858503,
+          0.013504935894161463,
+          0.01351149519905448,
+          0.013443062081933022,
+          0.01357123488560319,
+          0.01349968696013093,
+          0.013530544005334377,
+          0.013506386894732714,
+          0.01361812511458993,
+          0.01356576569378376,
+          0.013456202112138271,
+          0.013435852248221636,
+          0.013538575731217861,
+          0.013420759234577417,
+          0.013531113974750042,
+          0.013519256841391325,
+          0.013525024987757206,
+          0.01360806031152606,
+          0.013483622577041388,
+          0.01352357305586338,
+          0.01353425020352006,
+          0.013402160722762346,
+          0.013548019342124462,
+          0.013540458865463734,
+          0.013523682951927185,
+          0.013543724082410336,
+          0.013508259784430265,
+          0.01360409427434206,
+          0.013484884984791279,
+          0.01344861974939704,
+          0.013534820172935724,
+          0.013510825112462044,
+          0.013499165885150433,
+          0.013527648989111185,
+          0.013493779115378857,
+          0.013505345676094294,
+          0.013526908122003078
+        ],
+        "duration": 0.9382626698352396,
+        "end": 1796546722.8345423,
+        "ttft": 0.030639674048870802,
+        "decode": 0.8939824877306819
+      }
+    },
+    "suites": {
+      "gsm8k": {
+        "score": 96.0,
+        "ok": 96,
+        "errors": 0,
+        "n": 100
+      },
+      "ifeval": {
+        "score": 82.07,
+        "ok": 77,
+        "errors": 0,
+        "n": 100
+      },
+      "bfcl": {
+        "score": 96.0,
+        "ok": 48,
+        "errors": 0,
+        "n": 50
+      },
+      "needle": {
+        "score": 100.0,
+        "ok": 20,
+        "errors": 0,
+        "n": 20
+      },
+      "cs": {
+        "score": 92.0,
+        "ok": 46,
+        "errors": 0,
+        "n": 50
+      }
+    },
+    "mean_score": 93.214,
+    "ready": 2,
+    "client_seconds": 46.576956272125244,
+    "ready_per_hour": 154.5828790944195,
+    "grades": {
+      "01": [
+        "110",
+        "Gives the update time and technician status. Omits confirmation and substitutes the word for cash for completion."
+      ],
+      "02": [
+        "110",
+        "Asks for the right identifiers but never clearly confirms the received payment. Contains a nonword and an unusable signature placeholder."
+      ],
+      "03": [
+        "111",
+        "Gives the stale address and 30-minute limit but omits 11:15. Awkward word order impairs the explanation."
+      ],
+      "04": [
+        "221",
+        "Correctly limits maintenance to Písek and reassures the Tábor office in one sentence. The regional adjective is capitalized mid-sentence."
+      ],
+      "05": [
+        "221",
+        "Correctly asks which service fails and what symptom occurs. The placeholder greeting and gender alternatives need editing."
+      ],
+      "06": [
+        "201",
+        "Preserves the essential handoff facts but gives a paragraph rather than three bullets. The restart sentence needs correction."
+      ],
+      "07": [
+        "111",
+        "Asks for the order number but broadens free cancellation to any cancellation it can process. Uses third-person framing and malformed conditional wording."
+      ],
+      "08": [
+        "221",
+        "Preserves the settings, caveat and manual reconnection fallback. Contains a malformed verb and incorrect agreement."
+      ],
+      "09": [
+        "110",
+        "Gives the right VAT-inclusive price and requests the source, then speculates about offer conditions. Stops mid-sentence after multiple agreement errors."
+      ],
+      "10": [
+        "222",
+        "Returns a single grammatical sentence and preserves recovery after switching and the ongoing check of two attachments."
+      ],
+      "11": [
+        "111",
+        "Substitutes an email address for the outage address and adds unverified portal details. The numbered format and first-outage time are present."
+      ],
+      "12": [
+        "222",
+        "Gives the correct remaining count and explains the arithmetic in one sentence."
+      ],
+      "13": [
+        "211",
+        "Retains both periods and uses, but the client asked for a short explanation. Repetitive wording and 'toto data' need editing."
+      ],
+      "14": [
+        "221",
+        "Offers both windows and asks for a choice without booking. The Czech prepositions and missing reflexive pronoun need correction."
+      ],
+      "15": [
+        "110",
+        "Identifies the quota and proposes increasing it, then adds multiple steps, presents unavailable new mail as confirmed and ends mid-sentence."
+      ],
+      "16": [
+        "220",
+        "Withdraws the 14:00 estimate and gives the reason and next update, but switches to Russian and mangles the Czech term for the estimate."
+      ],
+      "17": [
+        "221",
+        "Gives the right safe action and link, but the first sentence mixes an imperative and an infinitive ungrammatically."
+      ],
+      "18": [
+        "210",
+        "Gets the delivery destinations right but uses the wrong case for the name and several unidiomatic phrases in a client-facing message."
+      ],
+      "19": [
+        "111",
+        "States the correct numeric result but then incorrectly divides by 1024 as well. Exceeds the three-sentence limit."
+      ],
+      "20": [
+        "111",
+        "States the replacement, time and absence of further outages, but omits that the ticket stays open. Uses an incorrect noun for outage."
+      ]
+    },
+    "runs": {
+      "stagger5": [
+        {
+          "rep": "rep1",
+          "requests": 30,
+          "capped": 0,
+          "all_completed": true,
+          "p95_s": 1.512055927887559,
+          "slowest_tps": 15.010704522326435,
+          "recalled": 5,
+          "peak_mib": 35932,
+          "aggregate_output_tps": 53.570450397874076,
+          "pass_gate": true
+        },
+        {
+          "rep": "rep2",
+          "requests": 30,
+          "capped": 0,
+          "all_completed": true,
+          "p95_s": 1.8526529748924077,
+          "slowest_tps": 14.445609824553475,
+          "recalled": 5,
+          "peak_mib": 35932,
+          "aggregate_output_tps": 53.15943022990789,
+          "pass_gate": false
+        },
+        {
+          "rep": "rep3",
+          "requests": 30,
+          "capped": 0,
+          "all_completed": true,
+          "p95_s": 1.1739723039790988,
+          "slowest_tps": 14.030134984212568,
+          "recalled": 5,
+          "peak_mib": 35932,
+          "aggregate_output_tps": 52.873496141562406,
+          "pass_gate": false
+        }
+      ],
+      "sync1": [
+        {
+          "rep": "rep1",
+          "requests": 6,
+          "capped": 0,
+          "all_completed": true,
+          "p95_s": 1.134321175981313,
+          "slowest_tps": 53.54256061056221,
+          "recalled": 1,
+          "peak_mib": 35932,
+          "aggregate_output_tps": 36.44359707658087,
+          "pass_gate": true
+        },
+        {
+          "rep": "rep2",
+          "requests": 6,
+          "capped": 0,
+          "all_completed": true,
+          "p95_s": 1.1149578471668065,
+          "slowest_tps": 53.47622928195905,
+          "recalled": 1,
+          "peak_mib": 35932,
+          "aggregate_output_tps": 36.57171361113455,
+          "pass_gate": true
+        },
+        {
+          "rep": "rep3",
+          "requests": 6,
+          "capped": 0,
+          "all_completed": true,
+          "p95_s": 1.129895722027868,
+          "slowest_tps": 53.532902791283,
+          "recalled": 1,
+          "peak_mib": 35932,
+          "aggregate_output_tps": 36.51886665136762,
+          "pass_gate": true
+        }
+      ],
+      "sync5": [
+        {
+          "rep": "rep1",
+          "requests": 30,
+          "capped": 0,
+          "all_completed": true,
+          "p95_s": 2.319200156722218,
+          "slowest_tps": 14.214482318413955,
+          "recalled": 5,
+          "peak_mib": 35932,
+          "aggregate_output_tps": 57.641844979948075,
+          "pass_gate": false
+        },
+        {
+          "rep": "rep2",
+          "requests": 30,
+          "capped": 0,
+          "all_completed": true,
+          "p95_s": 2.3210340552031994,
+          "slowest_tps": 14.332512602507398,
+          "recalled": 5,
+          "peak_mib": 35932,
+          "aggregate_output_tps": 57.14235929010833,
+          "pass_gate": false
+        },
+        {
+          "rep": "rep3",
+          "requests": 30,
+          "capped": 0,
+          "all_completed": true,
+          "p95_s": 2.3189293551258743,
+          "slowest_tps": 13.510046158020629,
+          "recalled": 5,
+          "peak_mib": 35932,
+          "aggregate_output_tps": 56.691951866519425,
+          "pass_gate": false
+        }
+      ]
+    }
+  }
+}

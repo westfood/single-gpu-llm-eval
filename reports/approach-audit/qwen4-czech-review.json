@@ -1,0 +1,285 @@
+{
+  "method": "One AI reviewer, with reasoning modes visible. Same facts, action and Czech rubric as the earlier client review. A 2 on every dimension is required for ready-to-send. Entries are case-level judgments on saved replies.",
+  "cases": {
+    "01": {
+      "off": {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Implies a technician is coming to the customer and gives an unclear update promise. Technical technician and the verb phrase need editing."
+      },
+      "low": {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Gives the confirmation time and avoids promising restoration. The malformed update sentence obscures what happens at 10:30."
+      }
+    },
+    "02": {
+      "off": {
+        "facts": 2,
+        "action": 2,
+        "czech": 1,
+        "note": "Distinguishes the entries and requests both details without promising a refund. The loanword doubletu and broken emphasis need editing."
+      },
+      "low": {
+        "facts": 2,
+        "action": 2,
+        "czech": 1,
+        "note": "Covers both entries, the refund question and both requested details. The typo torychle and unfilled signature require editing."
+      }
+    },
+    "03": {
+      "off": {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Changes stale addresses into links and makes the thirty-minute explanation difficult to understand."
+      },
+      "low": {
+        "facts": 2,
+        "action": 1,
+        "czech": 1,
+        "note": "Preserves the stale address, repair time and half-hour duration in two sentences. The instruction about when to retry is awkward and ambiguous."
+      }
+    },
+    "04": {
+      "off": {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Direct single sentence identifies the affected node and reassures the Tábor customer."
+      },
+      "low": {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Gives the right maintenance time and location and explicitly reassures the Tábor customer in one sentence."
+      }
+    },
+    "05": {
+      "off": {
+        "facts": 2,
+        "action": 1,
+        "czech": 1,
+        "note": "Asks about the service, then repeats the known location and asks multiple questions. The unfinished closing also needs editing."
+      },
+      "low": {
+        "facts": 0,
+        "action": 0,
+        "czech": 0,
+        "note": "No visible reply was returned within the output budget."
+      }
+    },
+    "06": {
+      "off": {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Three bullets preserve the failed restart, call directions, location, start and contact time."
+      },
+      "low": {
+        "facts": 0,
+        "action": 2,
+        "czech": 2,
+        "note": "Changes the unsuccessful restart into a temporary fix in an otherwise usable handover."
+      }
+    },
+    "07": {
+      "off": {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Asks for the order number but omits when cancellation is free. The verb potřebovuji needs correction."
+      },
+      "low": {
+        "facts": 2,
+        "action": 2,
+        "czech": 1,
+        "note": "Gives the fee condition and requests the identifier. The wording potvrďte vám and unfinished signature need editing."
+      }
+    },
+    "08": {
+      "off": {
+        "facts": 1,
+        "action": 2,
+        "czech": 1,
+        "note": "Lists the three settings and qualifies reconnection. Adds an unsupported channel explanation and awkward Czech examples."
+      },
+      "low": {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Qualified advice includes a corrupted network-name label, an English fragment and an unfinished instruction."
+      }
+    },
+    "09": {
+      "off": {
+        "facts": 0,
+        "action": 0,
+        "czech": 1,
+        "note": "Promises a three-month discount and a five-day deadline without authority. Omits the VAT-inclusive list price and the request for the offer."
+      },
+      "low": {
+        "facts": 0,
+        "action": 0,
+        "czech": 1,
+        "note": "Returns an unfinished internal plan that proposes compensating the price difference. The client receives no usable answer."
+      }
+    },
+    "10": {
+      "off": {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Corrects the agreement and preserves the switch, recovery and two pending checks in one message."
+      },
+      "low": {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Natural correction preserves all three facts and returns just the requested message."
+      }
+    },
+    "11": {
+      "off": {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Gives the menu path, both details and the emailed ticket number in three clear steps."
+      },
+      "low": {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Three numbered steps preserve the menu path, location, time and emailed number."
+      }
+    },
+    "12": {
+      "off": {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Correctly calculates eight remaining devices in one natural sentence."
+      },
+      "low": {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Correctly reports eight remaining devices and shows the calculation in one sentence."
+      }
+    },
+    "13": {
+      "off": {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Gives both retention windows but expands coverage to the entire system, calls the archive permanent and uses the wrong case in k rychlé obnovy."
+      },
+      "low": {
+        "facts": 1,
+        "action": 1,
+        "czech": 2,
+        "note": "Gives the windows but claims the backup covers everything and calls five-year storage permanent."
+      }
+    },
+    "14": {
+      "off": {
+        "facts": 2,
+        "action": 2,
+        "czech": 1,
+        "note": "Offers both slots and asks for a choice. The duplicated bohužel and malformed neruzuji need editing."
+      },
+      "low": {
+        "facts": 2,
+        "action": 2,
+        "czech": 1,
+        "note": "Offers both slots and requests a choice before booking. Several agreement and phrasing errors need editing."
+      }
+    },
+    "15": {
+      "off": {
+        "facts": 0,
+        "action": 1,
+        "czech": 1,
+        "note": "Gives a useful space-recovery step but labels reported losses verified, speculates about discarded mail and ends mid-word."
+      },
+      "low": {
+        "facts": 0,
+        "action": 0,
+        "czech": 0,
+        "note": "No visible reply was returned within the output budget."
+      }
+    },
+    "16": {
+      "off": {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Withdraws the 14:00 estimate, explains the delayed part and gives the 14:30 update."
+      },
+      "low": {
+        "facts": 1,
+        "action": 2,
+        "czech": 2,
+        "note": "Gives the delayed part and update time but turns an unknown outcome into certainty that service will still be down at 14:00."
+      }
+    },
+    "17": {
+      "off": {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Directs the client to the reset link but reverses who would dictate the password."
+      },
+      "low": {
+        "facts": 1,
+        "action": 2,
+        "czech": 1,
+        "note": "Explicitly declines the password and gives the reset link. Adds an unverified email flow and confusing language about ujednání."
+      }
+    },
+    "18": {
+      "off": {
+        "facts": 2,
+        "action": 2,
+        "czech": 1,
+        "note": "Correct formal address and shipment distinction. The unfilled signature and phrase již rozjeté zásilky need editing."
+      },
+      "low": {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Preserves both destinations but adds an unsupported reshipment offer, an English word and a truncated closing."
+      }
+    },
+    "19": {
+      "off": {
+        "facts": 1,
+        "action": 2,
+        "czech": 1,
+        "note": "Correct conversion and caveat. Adds an unsupported 10–20% range and uses informal address and incorrect agreement."
+      },
+      "low": {
+        "facts": 2,
+        "action": 1,
+        "czech": 1,
+        "note": "Correct conversion and practical caveat, but exceeds three sentences and uses vyžití for vytížení."
+      }
+    },
+    "20": {
+      "off": {
+        "facts": 2,
+        "action": 2,
+        "czech": 1,
+        "note": "Preserves all incident facts and the open ticket. The clause K dalšímu výpadku spojení jsme dosud nezaznamenali is ungrammatical."
+      },
+      "low": {
+        "facts": 2,
+        "action": 2,
+        "czech": 1,
+        "note": "Preserves the replacement, time, current status and open ticket. The phrase k dalšímu výpadku jsme zatím nezaznamenali needs editing."
+      }
+    }
+  }
+}

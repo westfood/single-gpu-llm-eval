@@ -1,0 +1,203 @@
+{
+  "hardware": "1 × NVIDIA L40S, 46,068 MiB",
+  "driver": "570.211.01",
+  "long_context_model": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "engine": "vLLM 0.19.1",
+  "native_window": 262144,
+  "extended_window": 1010000,
+  "runs": [
+    {
+      "status": "generated",
+      "ttft_s": 0.09129262203350663,
+      "elapsed_s": 0.2743176040239632,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 4096,
+        "total_tokens": 4126,
+        "completion_tokens": 30
+      },
+      "reply": "REF-9976791\nREF-3970008\nREF-2811581",
+      "retrieved": [
+        "REF-9976791",
+        "REF-3970008",
+        "REF-2811581"
+      ],
+      "exact_input_verified": true,
+      "ordered_recall": true,
+      "input_tokens": 4096,
+      "output_allowance": 400,
+      "seed": 4138,
+      "expected": [
+        "REF-9976791",
+        "REF-3970008",
+        "REF-2811581"
+      ],
+      "marker_positions": [
+        409,
+        2048,
+        3686
+      ],
+      "input_ids_sha256": "0a996135d80c3bf4e0a43c538e739956273f2161b1f0046f7d4a9de97bb12408",
+      "deployment": "qwen25-1.5b-review"
+    },
+    {
+      "status": "rejected",
+      "http": 400,
+      "error": "{\"error\":{\"message\":\"This maximum context length is 32368 tokens. However, your request has 250000 input tokens. Please reduce the length of the input messages.\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}",
+      "ttft_s": null,
+      "elapsed_s": 0.025849641300737858,
+      "finish_reason": null,
+      "usage": {},
+      "reply": "",
+      "retrieved": [],
+      "exact_input_verified": false,
+      "ordered_recall": null,
+      "input_tokens": 250000,
+      "output_allowance": 400,
+      "seed": 250042,
+      "expected": [
+        "REF-3076875",
+        "REF-8688816",
+        "REF-4473696"
+      ],
+      "marker_positions": [
+        25000,
+        125000,
+        225000
+      ],
+      "input_ids_sha256": "6d6f6c8593f7342e287bc95ad51a7bbacc17154019c770997a5691c3ca236d91",
+      "deployment": "qwen25-1.5b-review"
+    },
+    {
+      "status": "rejected",
+      "http": 400,
+      "error": "{\"error\":{\"message\":\"This maximum context length is 32368 tokens. However, your request has 1000000 input tokens. Please reduce the length of the input messages.\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}",
+      "ttft_s": null,
+      "elapsed_s": 0.06559079326689243,
+      "finish_reason": null,
+      "usage": {},
+      "reply": "",
+      "retrieved": [],
+      "exact_input_verified": false,
+      "ordered_recall": null,
+      "input_tokens": 1000000,
+      "output_allowance": 400,
+      "seed": 1000042,
+      "expected": [
+        "REF-6142089",
+        "REF-2237825",
+        "REF-1287614"
+      ],
+      "marker_positions": [
+        100000,
+        500000,
+        900000
+      ],
+      "input_ids_sha256": "13ae1e8dd968140755cfe11e538b930757985e3774422c87d7319ce4e0754534",
+      "deployment": "qwen25-1.5b-review"
+    },
+    {
+      "status": "generated",
+      "ttft_s": 2.368962477426976,
+      "elapsed_s": 2.9796398701146245,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 4096,
+        "total_tokens": 4126,
+        "completion_tokens": 30
+      },
+      "reply": "REF-9976791\nREF-3970008\nREF-2811581",
+      "retrieved": [
+        "REF-9976791",
+        "REF-3970008",
+        "REF-2811581"
+      ],
+      "exact_input_verified": true,
+      "ordered_recall": true,
+      "input_tokens": 4096,
+      "output_allowance": 400,
+      "seed": 4138,
+      "expected": [
+        "REF-9976791",
+        "REF-3970008",
+        "REF-2811581"
+      ],
+      "marker_positions": [
+        409,
+        2048,
+        3686
+      ],
+      "input_ids_sha256": "bdeda5dda30a02f961af435d42e9af889aa4a95c1ad7cccf4916012eb345fae3",
+      "deployment": "qwen35-4b-native"
+    },
+    {
+      "status": "generated",
+      "ttft_s": 34.741196039132774,
+      "elapsed_s": 35.40618608985096,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 250000,
+        "total_tokens": 250030,
+        "completion_tokens": 30
+      },
+      "reply": "REF-3076875\nREF-8688816\nREF-4473696",
+      "retrieved": [
+        "REF-3076875",
+        "REF-8688816",
+        "REF-4473696"
+      ],
+      "exact_input_verified": true,
+      "ordered_recall": true,
+      "input_tokens": 250000,
+      "output_allowance": 400,
+      "seed": 250042,
+      "expected": [
+        "REF-3076875",
+        "REF-8688816",
+        "REF-4473696"
+      ],
+      "marker_positions": [
+        25000,
+        125000,
+        225000
+      ],
+      "input_ids_sha256": "24a52c6614dc1067cad4ac9adb3c518006d3ba6422508992a0804eb7d92b64ce",
+      "deployment": "qwen35-4b-native"
+    },
+    {
+      "status": "generated",
+      "ttft_s": 424.3455844791606,
+      "elapsed_s": 425.8353214962408,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1000000,
+        "total_tokens": 1000030,
+        "completion_tokens": 30
+      },
+      "reply": "REF-6142089\nREF-2237825\nREF-1287614",
+      "retrieved": [
+        "REF-6142089",
+        "REF-2237825",
+        "REF-1287614"
+      ],
+      "exact_input_verified": true,
+      "ordered_recall": true,
+      "input_tokens": 1000000,
+      "output_allowance": 400,
+      "seed": 1000042,
+      "expected": [
+        "REF-6142089",
+        "REF-2237825",
+        "REF-1287614"
+      ],
+      "marker_positions": [
+        100000,
+        500000,
+        900000
+      ],
+      "input_ids_sha256": "6f4453f00d8371d51f82d67938857fbcd5c3e2600d7e7fd5c1ed903abb6eff70",
+      "deployment": "qwen35-4b-extended"
+    }
+  ]
+}

@@ -1,0 +1,1061 @@
+{
+  "qwen": {
+    "quality": {
+      "control": {
+        "gsm8k": 94.0,
+        "ifeval": 86.21,
+        "bfcl": 94.0,
+        "needle": 100.0,
+        "cs": 96.0
+      },
+      "candidate": {
+        "gsm8k": 98.0,
+        "ifeval": 86.21,
+        "bfcl": 94.0,
+        "needle": 100.0,
+        "cs": 88.0
+      },
+      "delta": {
+        "gsm8k": 4.0,
+        "ifeval": 0.0,
+        "bfcl": 0.0,
+        "needle": 0.0,
+        "cs": -8.0
+      },
+      "mean_delta": -0.8
+    },
+    "clients": {
+      "control": {
+        "ready": [
+          "12"
+        ],
+        "facts": 26,
+        "action": 22,
+        "czech": 20,
+        "elapsed": 52.57399106025696,
+        "ready_per_hour": 68.47492319679344,
+        "caps": 2
+      },
+      "runs": {
+        "ready": [
+          "12",
+          "16",
+          "17"
+        ],
+        "facts": 28,
+        "action": 29,
+        "czech": 22,
+        "elapsed": 86.50242829322815,
+        "ready_per_hour": 124.8519863903691,
+        "caps": 1
+      }
+    },
+    "performance": {
+      "one": {
+        "control": [
+          {
+            "p95": 1.220130693167448,
+            "slowest": 53.41889899625941,
+            "recall": 1,
+            "attempted": 6,
+            "success": 6,
+            "elapsed": 11.184153079986572,
+            "rates": {
+              "0": 53.41889899625941
+            },
+            "statuses": {
+              "stop": 6
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "attempted": 6,
+            "successful": 6,
+            "planned": 6,
+            "recall": 1,
+            "agents": 1,
+            "statuses": {
+              "stop": 6
+            },
+            "duration_s": 25.598577976226807,
+            "ttft_p95_s": 1.0776131078600883,
+            "slowest_tps": 33.466442131671094,
+            "gate": true,
+            "visible_gaps": 700,
+            "gap_p95_s": 0.033086942974478006,
+            "gap_max_s": 0.033911480102688074,
+            "above_1s_gaps": 0,
+            "opening_ttft_median_s": 0.6102549810893834,
+            "opening_start_spread_s": 0.0,
+            "errors": [],
+            "queue_only_samples": 0,
+            "samples": 25,
+            "peak_waiting": 0.0,
+            "peak_running": 1.0,
+            "peak_kv_fraction": 0.20597294763626628,
+            "preemptions_delta": 0.0,
+            "prefix_counters": {
+              "prefix_cache_queries_total": 98700.0,
+              "prefix_cache_hits_total": 74704.0
+            },
+            "prefix_hit_pct": 75.68794326241135
+          },
+          {
+            "attempted": 6,
+            "successful": 6,
+            "planned": 6,
+            "recall": 1,
+            "agents": 1,
+            "statuses": {
+              "stop": 6
+            },
+            "duration_s": 25.669419050216675,
+            "ttft_p95_s": 1.0996615248732269,
+            "slowest_tps": 33.44323578714644,
+            "gate": true,
+            "visible_gaps": 700,
+            "gap_p95_s": 0.0330935949459672,
+            "gap_max_s": 0.03433354897424579,
+            "above_1s_gaps": 0,
+            "opening_ttft_median_s": 0.6253418209962547,
+            "opening_start_spread_s": 0.0,
+            "errors": [],
+            "queue_only_samples": 0,
+            "samples": 25,
+            "peak_waiting": 0.0,
+            "peak_running": 1.0,
+            "peak_kv_fraction": 0.20597294763626628,
+            "preemptions_delta": 0.0,
+            "prefix_counters": {
+              "prefix_cache_queries_total": 98700.0,
+              "prefix_cache_hits_total": 74704.0
+            },
+            "prefix_hit_pct": 75.68794326241135
+          },
+          {
+            "attempted": 6,
+            "successful": 6,
+            "planned": 6,
+            "recall": 1,
+            "agents": 1,
+            "statuses": {
+              "stop": 6
+            },
+            "duration_s": 25.667227029800415,
+            "ttft_p95_s": 1.0970942904241383,
+            "slowest_tps": 33.44653078762069,
+            "gate": true,
+            "visible_gaps": 700,
+            "gap_p95_s": 0.03314093733206391,
+            "gap_max_s": 0.03672424890100956,
+            "above_1s_gaps": 0,
+            "opening_ttft_median_s": 0.6218275162391365,
+            "opening_start_spread_s": 0.0,
+            "errors": [],
+            "queue_only_samples": 0,
+            "samples": 25,
+            "peak_waiting": 0.0,
+            "peak_running": 1.0,
+            "peak_kv_fraction": 0.20597294763626628,
+            "preemptions_delta": 0.0,
+            "prefix_counters": {
+              "prefix_cache_hits_total": 74704.0,
+              "prefix_cache_queries_total": 98700.0
+            },
+            "prefix_hit_pct": 75.68794326241135
+          }
+        ]
+      },
+      "five": {
+        "control": [
+          {
+            "p95": 3.7752232369966805,
+            "slowest": 12.891080121452292,
+            "recall": 5,
+            "attempted": 30,
+            "success": 30,
+            "elapsed": 41.82191324234009,
+            "rates": {
+              "0": 13.065435211105665,
+              "1": 14.94243456123713,
+              "2": 15.66398618122608,
+              "4": 12.891080121452292,
+              "3": 14.800538441808289
+            },
+            "statuses": {
+              "stop": 30
+            }
+          },
+          {
+            "p95": 3.8847593599930406,
+            "slowest": 12.920040602400679,
+            "recall": 5,
+            "attempted": 30,
+            "success": 30,
+            "elapsed": 42.40587639808655,
+            "rates": {
+              "0": 13.727777487863294,
+              "1": 12.920040602400679,
+              "2": 13.715025147303797,
+              "4": 14.40537367680344,
+              "3": 15.04023078669069
+            },
+            "statuses": {
+              "stop": 30
+            }
+          },
+          {
+            "p95": 3.8845807230100036,
+            "slowest": 12.86735151799839,
+            "recall": 5,
+            "attempted": 30,
+            "success": 30,
+            "elapsed": 41.85065937042236,
+            "rates": {
+              "0": 12.86735151799839,
+              "2": 13.97222693440735,
+              "1": 13.462713170699036,
+              "4": 12.998610018923292,
+              "3": 14.765154688246826
+            },
+            "statuses": {
+              "stop": 30
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "attempted": 30,
+            "successful": 30,
+            "planned": 30,
+            "recall": 5,
+            "agents": 5,
+            "statuses": {
+              "stop": 30
+            },
+            "duration_s": 48.4269278049469,
+            "ttft_p95_s": 2.5481571899726987,
+            "slowest_tps": 13.71012919374806,
+            "gate": false,
+            "visible_gaps": 2594,
+            "gap_p95_s": 0.05755527876317501,
+            "gap_max_s": 1.1200980632565916,
+            "above_1s_gaps": 16,
+            "opening_ttft_median_s": 2.547280866187066,
+            "opening_start_spread_s": 0.003262758255004883,
+            "errors": [],
+            "queue_only_samples": 0,
+            "samples": 47,
+            "peak_waiting": 2.0,
+            "peak_running": 5.0,
+            "peak_kv_fraction": 0.927547877326905,
+            "preemptions_delta": 0.0,
+            "prefix_counters": {
+              "prefix_cache_hits_total": 372992.0,
+              "prefix_cache_queries_total": 491599.0
+            },
+            "prefix_hit_pct": 75.8732218739257
+          },
+          {
+            "attempted": 30,
+            "successful": 30,
+            "planned": 30,
+            "recall": 5,
+            "agents": 5,
+            "statuses": {
+              "stop": 30
+            },
+            "duration_s": 50.58590054512024,
+            "ttft_p95_s": 2.8873503040522337,
+            "slowest_tps": 13.889874568641384,
+            "gate": false,
+            "visible_gaps": 2804,
+            "gap_p95_s": 0.05718702683225274,
+            "gap_max_s": 1.1214623525738716,
+            "above_1s_gaps": 17,
+            "opening_ttft_median_s": 1.9624366550706327,
+            "opening_start_spread_s": 0.0017545223236083984,
+            "errors": [],
+            "queue_only_samples": 0,
+            "samples": 49,
+            "peak_waiting": 1.0,
+            "peak_running": 5.0,
+            "peak_kv_fraction": 0.9298245614035088,
+            "preemptions_delta": 0.0,
+            "prefix_counters": {
+              "prefix_cache_queries_total": 492289.0,
+              "prefix_cache_hits_total": 373680.0
+            },
+            "prefix_hit_pct": 75.90663207993678
+          },
+          {
+            "attempted": 30,
+            "successful": 30,
+            "planned": 30,
+            "recall": 5,
+            "agents": 5,
+            "statuses": {
+              "stop": 30
+            },
+            "duration_s": 51.389307737350464,
+            "ttft_p95_s": 2.8983544651418924,
+            "slowest_tps": 13.878126401269952,
+            "gate": false,
+            "visible_gaps": 2802,
+            "gap_p95_s": 0.05565082095563412,
+            "gap_max_s": 1.136386550962925,
+            "above_1s_gaps": 29,
+            "opening_ttft_median_s": 1.972628299612552,
+            "opening_start_spread_s": 0.0035147666931152344,
+            "errors": [],
+            "queue_only_samples": 0,
+            "samples": 50,
+            "peak_waiting": 1.0,
+            "peak_running": 5.0,
+            "peak_kv_fraction": 0.8896477835810901,
+            "preemptions_delta": 0.0,
+            "prefix_counters": {
+              "prefix_cache_queries_total": 492180.0,
+              "prefix_cache_hits_total": 373568.0
+            },
+            "prefix_hit_pct": 75.90068674062334
+          }
+        ]
+      },
+      "stagger": {
+        "control": [
+          {
+            "p95": 1.4060592809692025,
+            "slowest": 14.723834270467151,
+            "recall": 5,
+            "attempted": 30,
+            "success": 30,
+            "elapsed": 43.31498694419861,
+            "rates": {
+              "0": 16.051335847911865,
+              "1": 14.839478431662833,
+              "2": 14.723834270467151,
+              "3": 16.667267102082512,
+              "4": 15.405399185878629
+            },
+            "statuses": {
+              "stop": 30
+            }
+          },
+          {
+            "p95": 1.621435176115483,
+            "slowest": 14.26357341959759,
+            "recall": 5,
+            "attempted": 30,
+            "success": 30,
+            "elapsed": 43.411531925201416,
+            "rates": {
+              "0": 17.370571542841205,
+              "1": 14.26357341959759,
+              "2": 16.50942936988664,
+              "4": 14.97364151923555,
+              "3": 17.027203082877644
+            },
+            "statuses": {
+              "stop": 30
+            }
+          },
+          {
+            "p95": 1.4032305460423231,
+            "slowest": 14.688410935596037,
+            "recall": 5,
+            "attempted": 30,
+            "success": 30,
+            "elapsed": 43.87415909767151,
+            "rates": {
+              "0": 16.01015748919269,
+              "1": 14.816357722574041,
+              "2": 14.688410935596037,
+              "3": 16.95195717591703,
+              "4": 15.622937385057268
+            },
+            "statuses": {
+              "stop": 30
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "attempted": 30,
+            "successful": 30,
+            "planned": 30,
+            "recall": 5,
+            "agents": 5,
+            "statuses": {
+              "stop": 30
+            },
+            "duration_s": 48.509567737579346,
+            "ttft_p95_s": 1.5921362056396902,
+            "slowest_tps": 13.910135022016926,
+            "gate": false,
+            "visible_gaps": 2443,
+            "gap_p95_s": 0.053028689697384834,
+            "gap_max_s": 1.3262987132184207,
+            "above_1s_gaps": 17,
+            "opening_ttft_median_s": 0.6187571790069342,
+            "opening_start_spread_s": 7.999664306640625,
+            "errors": [],
+            "queue_only_samples": 0,
+            "samples": 47,
+            "peak_waiting": 0.0,
+            "peak_running": 5.0,
+            "peak_kv_fraction": 0.8060800857104593,
+            "preemptions_delta": 0.0,
+            "prefix_counters": {
+              "prefix_cache_hits_total": 372736.0,
+              "prefix_cache_queries_total": 491319.0
+            },
+            "prefix_hit_pct": 75.8643569656374
+          },
+          {
+            "attempted": 30,
+            "successful": 30,
+            "planned": 30,
+            "recall": 5,
+            "agents": 5,
+            "statuses": {
+              "stop": 30
+            },
+            "duration_s": 48.11962342262268,
+            "ttft_p95_s": 1.4813229222781956,
+            "slowest_tps": 12.90971637040865,
+            "gate": false,
+            "visible_gaps": 2439,
+            "gap_p95_s": 0.05698995618149638,
+            "gap_max_s": 1.211673399899155,
+            "above_1s_gaps": 29,
+            "opening_ttft_median_s": 0.6031255121342838,
+            "opening_start_spread_s": 8.00263524055481,
+            "errors": [],
+            "queue_only_samples": 0,
+            "samples": 47,
+            "peak_waiting": 0.0,
+            "peak_running": 5.0,
+            "peak_kv_fraction": 0.9256729610285255,
+            "preemptions_delta": 0.0,
+            "prefix_counters": {
+              "prefix_cache_queries_total": 491122.0,
+              "prefix_cache_hits_total": 372640.0
+            },
+            "prefix_hit_pct": 75.87524077520453
+          },
+          {
+            "attempted": 30,
+            "successful": 30,
+            "planned": 30,
+            "recall": 5,
+            "agents": 5,
+            "statuses": {
+              "stop": 30
+            },
+            "duration_s": 48.26929259300232,
+            "ttft_p95_s": 1.4981141109019518,
+            "slowest_tps": 12.862401399577122,
+            "gate": false,
+            "visible_gaps": 2439,
+            "gap_p95_s": 0.056903939228504896,
+            "gap_max_s": 1.2237400012090802,
+            "above_1s_gaps": 29,
+            "opening_ttft_median_s": 0.6149797840043902,
+            "opening_start_spread_s": 7.999497652053833,
+            "errors": [],
+            "queue_only_samples": 0,
+            "samples": 47,
+            "peak_waiting": 0.0,
+            "peak_running": 5.0,
+            "peak_kv_fraction": 0.9262086513994912,
+            "preemptions_delta": 0.0,
+            "prefix_counters": {
+              "prefix_cache_queries_total": 491122.0,
+              "prefix_cache_hits_total": 372640.0
+            },
+            "prefix_hit_pct": 75.87524077520453
+          }
+        ]
+      }
+    },
+    "smoke": {
+      "control": {
+        "tool_ok": true,
+        "final_ok": true
+      },
+      "candidate": {
+        "tool_ok": true,
+        "final_ok": true
+      }
+    }
+  },
+  "mistral": {
+    "quality": {
+      "control": {
+        "gsm8k": 98.0,
+        "ifeval": 87.59,
+        "bfcl": 92.0,
+        "needle": 100.0,
+        "cs": 98.0
+      },
+      "candidate": {
+        "gsm8k": 96.0,
+        "ifeval": 86.9,
+        "bfcl": 88.0,
+        "needle": 100.0,
+        "cs": 98.0
+      },
+      "delta": {
+        "gsm8k": -2.0,
+        "ifeval": -0.69,
+        "bfcl": -4.0,
+        "needle": 0.0,
+        "cs": 0.0
+      },
+      "mean_delta": -1.338
+    },
+    "clients": {
+      "control": {
+        "ready": [
+          "04",
+          "05",
+          "06",
+          "17"
+        ],
+        "facts": 24,
+        "action": 25,
+        "czech": 30,
+        "elapsed": 102.34007787704468,
+        "ready_per_hour": 140.70733869580124,
+        "caps": 0
+      },
+      "runs": {
+        "ready": [
+          "04",
+          "05",
+          "06",
+          "11",
+          "17"
+        ],
+        "facts": 26,
+        "action": 24,
+        "czech": 27,
+        "elapsed": 102.04284358024597,
+        "ready_per_hour": 176.39649551558108,
+        "caps": 0
+      }
+    },
+    "performance": {
+      "one": {
+        "control": [
+          {
+            "p95": 2.329165262170136,
+            "slowest": 24.861047194623104,
+            "recall": 1,
+            "attempted": 6,
+            "success": 6,
+            "elapsed": 21.03105068206787,
+            "rates": {
+              "0": 24.861047194623104
+            },
+            "statuses": {
+              "stop": 6
+            }
+          },
+          {
+            "p95": 2.4082242329604924,
+            "slowest": 24.900692179310056,
+            "recall": 1,
+            "attempted": 6,
+            "success": 6,
+            "elapsed": 21.487927198410034,
+            "rates": {
+              "0": 24.900692179310056
+            },
+            "statuses": {
+              "stop": 6
+            }
+          },
+          {
+            "p95": 2.39924805611372,
+            "slowest": 24.86007330316794,
+            "recall": 1,
+            "attempted": 6,
+            "success": 6,
+            "elapsed": 21.395385026931763,
+            "rates": {
+              "0": 24.86007330316794
+            },
+            "statuses": {
+              "stop": 6
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "attempted": 6,
+            "successful": 6,
+            "planned": 6,
+            "recall": 1,
+            "agents": 1,
+            "statuses": {
+              "stop": 6
+            },
+            "duration_s": 23.69432282447815,
+            "ttft_p95_s": 2.5916593112051487,
+            "slowest_tps": 25.909577507104217,
+            "gate": false,
+            "visible_gaps": 306,
+            "gap_p95_s": 0.04088926175609231,
+            "gap_max_s": 0.041819816920906305,
+            "above_1s_gaps": 0,
+            "opening_ttft_median_s": 0.9325251718983054,
+            "opening_start_spread_s": 0.0,
+            "errors": [],
+            "queue_only_samples": 0,
+            "samples": 23,
+            "peak_waiting": 0.0,
+            "peak_running": 1.0,
+            "peak_kv_fraction": 0.13758977053774746,
+            "preemptions_delta": 0.0,
+            "prefix_counters": {
+              "prefix_cache_hits_total": 50576.0,
+              "prefix_cache_queries_total": 100774.0
+            },
+            "prefix_hit_pct": 50.187548375573066
+          },
+          {
+            "attempted": 6,
+            "successful": 6,
+            "planned": 6,
+            "recall": 1,
+            "agents": 1,
+            "statuses": {
+              "stop": 6
+            },
+            "duration_s": 23.610127687454224,
+            "ttft_p95_s": 2.5771890468895435,
+            "slowest_tps": 25.90442520506445,
+            "gate": false,
+            "visible_gaps": 306,
+            "gap_p95_s": 0.0407971958629787,
+            "gap_max_s": 0.04178566811606288,
+            "above_1s_gaps": 0,
+            "opening_ttft_median_s": 0.9236508337780833,
+            "opening_start_spread_s": 0.0,
+            "errors": [],
+            "queue_only_samples": 0,
+            "samples": 23,
+            "peak_waiting": 0.0,
+            "peak_running": 1.0,
+            "peak_kv_fraction": 0.13758977053774746,
+            "preemptions_delta": 0.0,
+            "prefix_counters": {
+              "prefix_cache_queries_total": 100774.0,
+              "prefix_cache_hits_total": 50576.0
+            },
+            "prefix_hit_pct": 50.187548375573066
+          },
+          {
+            "attempted": 6,
+            "successful": 6,
+            "planned": 6,
+            "recall": 1,
+            "agents": 1,
+            "statuses": {
+              "stop": 6
+            },
+            "duration_s": 23.664353132247925,
+            "ttft_p95_s": 2.5988917779177427,
+            "slowest_tps": 25.90315542288148,
+            "gate": false,
+            "visible_gaps": 306,
+            "gap_p95_s": 0.04090824397280812,
+            "gap_max_s": 0.04178695008158684,
+            "above_1s_gaps": 0,
+            "opening_ttft_median_s": 0.9210089398548007,
+            "opening_start_spread_s": 0.0,
+            "errors": [],
+            "queue_only_samples": 0,
+            "samples": 23,
+            "peak_waiting": 0.0,
+            "peak_running": 1.0,
+            "peak_kv_fraction": 0.13758977053774746,
+            "preemptions_delta": 0.0,
+            "prefix_counters": {
+              "prefix_cache_queries_total": 100774.0,
+              "prefix_cache_hits_total": 50576.0
+            },
+            "prefix_hit_pct": 50.187548375573066
+          }
+        ]
+      },
+      "five": {
+        "control": [
+          {
+            "p95": 9.441352800000459,
+            "slowest": 5.903280293690323,
+            "recall": 5,
+            "attempted": 30,
+            "success": 30,
+            "elapsed": 80.81458806991577,
+            "rates": {
+              "4": 5.903280293690323,
+              "0": 7.242323765988924,
+              "1": 7.185698759148061,
+              "3": 6.068648481801168,
+              "2": 7.267715006824122
+            },
+            "statuses": {
+              "stop": 30
+            }
+          },
+          {
+            "p95": 12.293993731960654,
+            "slowest": 5.638462291203877,
+            "recall": 5,
+            "attempted": 30,
+            "success": 30,
+            "elapsed": 89.12178301811218,
+            "rates": {
+              "0": 6.799363562209607,
+              "3": 6.424813889808119,
+              "1": 5.638462291203877,
+              "4": 6.696025008215967,
+              "2": 6.858467405482387
+            },
+            "statuses": {
+              "stop": 30
+            }
+          },
+          {
+            "p95": 11.40649343188852,
+            "slowest": 6.601361249358286,
+            "recall": 5,
+            "attempted": 30,
+            "success": 30,
+            "elapsed": 84.22726821899414,
+            "rates": {
+              "0": 7.481268200831393,
+              "4": 6.937630574581866,
+              "3": 7.881067773351651,
+              "1": 7.116874372546434,
+              "2": 6.601361249358286
+            },
+            "statuses": {
+              "stop": 30
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "attempted": 30,
+            "successful": 30,
+            "planned": 30,
+            "recall": 5,
+            "agents": 5,
+            "statuses": {
+              "stop": 30
+            },
+            "duration_s": 73.51541185379028,
+            "ttft_p95_s": 4.035153497010469,
+            "slowest_tps": 6.25750046819244,
+            "gate": false,
+            "visible_gaps": 1719,
+            "gap_p95_s": 1.3370934720151126,
+            "gap_max_s": 2.0652790679596364,
+            "above_1s_gaps": 87,
+            "opening_ttft_median_s": 3.8809771360829473,
+            "opening_start_spread_s": 0.0024406909942626953,
+            "errors": [],
+            "queue_only_samples": 0,
+            "samples": 72,
+            "peak_waiting": 0.0,
+            "peak_running": 5.0,
+            "peak_kv_fraction": 0.6565948502364687,
+            "preemptions_delta": 0.0,
+            "prefix_counters": {
+              "prefix_cache_hits_total": 254496.0,
+              "prefix_cache_queries_total": 504570.0
+            },
+            "prefix_hit_pct": 50.438194898626556
+          },
+          {
+            "attempted": 30,
+            "successful": 30,
+            "planned": 30,
+            "recall": 5,
+            "agents": 5,
+            "statuses": {
+              "stop": 30
+            },
+            "duration_s": 70.94704341888428,
+            "ttft_p95_s": 5.144821711350232,
+            "slowest_tps": 6.19665750001433,
+            "gate": false,
+            "visible_gaps": 1489,
+            "gap_p95_s": 1.3365876851603389,
+            "gap_max_s": 2.056232656352222,
+            "above_1s_gaps": 82,
+            "opening_ttft_median_s": 3.8560703550465405,
+            "opening_start_spread_s": 0.003426074981689453,
+            "errors": [],
+            "queue_only_samples": 0,
+            "samples": 69,
+            "peak_waiting": 2.0,
+            "peak_running": 5.0,
+            "peak_kv_fraction": 0.6553687160623577,
+            "preemptions_delta": 0.0,
+            "prefix_counters": {
+              "prefix_cache_queries_total": 504004.0,
+              "prefix_cache_hits_total": 254160.0
+            },
+            "prefix_hit_pct": 50.428171204990434
+          },
+          {
+            "attempted": 30,
+            "successful": 30,
+            "planned": 30,
+            "recall": 5,
+            "agents": 5,
+            "statuses": {
+              "stop": 30
+            },
+            "duration_s": 70.19128251075745,
+            "ttft_p95_s": 5.064367840066552,
+            "slowest_tps": 6.049502915099647,
+            "gate": false,
+            "visible_gaps": 1506,
+            "gap_p95_s": 1.465435978025198,
+            "gap_max_s": 2.051653446163982,
+            "above_1s_gaps": 89,
+            "opening_ttft_median_s": 2.921147429384291,
+            "opening_start_spread_s": 0.002604246139526367,
+            "errors": [],
+            "queue_only_samples": 0,
+            "samples": 69,
+            "peak_waiting": 1.0,
+            "peak_running": 5.0,
+            "peak_kv_fraction": 0.6825188299176739,
+            "preemptions_delta": 0.0,
+            "prefix_counters": {
+              "prefix_cache_hits_total": 254160.0,
+              "prefix_cache_queries_total": 504021.0
+            },
+            "prefix_hit_pct": 50.42647032564119
+          }
+        ]
+      }
+    },
+    "smoke": {
+      "control": {
+        "tool_ok": true,
+        "final_ok": true
+      },
+      "candidate": {
+        "tool_ok": true,
+        "final_ok": true
+      }
+    },
+    "backend_control": {
+      "1": [
+        {
+          "attempted": 6,
+          "successful": 6,
+          "planned": 6,
+          "recall": 1,
+          "agents": 1,
+          "statuses": {
+            "stop": 6
+          },
+          "duration_s": 24.207335472106934,
+          "ttft_p95_s": 2.341883884742856,
+          "slowest_tps": 24.828679682310344,
+          "gate": false,
+          "visible_gaps": 330,
+          "gap_p95_s": 0.043532588984817266,
+          "gap_max_s": 0.04479469871148467,
+          "above_1s_gaps": 0,
+          "opening_ttft_median_s": 0.8658946920186281,
+          "opening_start_spread_s": 0.0,
+          "errors": [],
+          "queue_only_samples": 0,
+          "samples": 24,
+          "peak_waiting": 0.0,
+          "peak_running": 1.0,
+          "peak_kv_fraction": 0.2753547031003678,
+          "preemptions_delta": 0.0,
+          "prefix_counters": {
+            "prefix_cache_hits_total": 50608.0,
+            "prefix_cache_queries_total": 100822.0
+          },
+          "prefix_hit_pct": 50.19539386245066
+        },
+        {
+          "attempted": 6,
+          "successful": 6,
+          "planned": 6,
+          "recall": 1,
+          "agents": 1,
+          "statuses": {
+            "stop": 6
+          },
+          "duration_s": 24.32532048225403,
+          "ttft_p95_s": 2.3342428249306977,
+          "slowest_tps": 24.82563395242275,
+          "gate": false,
+          "visible_gaps": 330,
+          "gap_p95_s": 0.04343034187331796,
+          "gap_max_s": 0.04855517204850912,
+          "above_1s_gaps": 0,
+          "opening_ttft_median_s": 0.9010841208510101,
+          "opening_start_spread_s": 0.0,
+          "errors": [],
+          "queue_only_samples": 0,
+          "samples": 24,
+          "peak_waiting": 0.0,
+          "peak_running": 1.0,
+          "peak_kv_fraction": 0.2753547031003678,
+          "preemptions_delta": 0.0,
+          "prefix_counters": {
+            "prefix_cache_hits_total": 50608.0,
+            "prefix_cache_queries_total": 100822.0
+          },
+          "prefix_hit_pct": 50.19539386245066
+        },
+        {
+          "attempted": 6,
+          "successful": 6,
+          "planned": 6,
+          "recall": 1,
+          "agents": 1,
+          "statuses": {
+            "stop": 6
+          },
+          "duration_s": 24.390523672103882,
+          "ttft_p95_s": 2.365841998718679,
+          "slowest_tps": 24.827276666317093,
+          "gate": false,
+          "visible_gaps": 330,
+          "gap_p95_s": 0.04356196988373995,
+          "gap_max_s": 0.044175298884510994,
+          "above_1s_gaps": 0,
+          "opening_ttft_median_s": 0.9000715645961463,
+          "opening_start_spread_s": 0.0,
+          "errors": [],
+          "queue_only_samples": 0,
+          "samples": 24,
+          "peak_waiting": 0.0,
+          "peak_running": 1.0,
+          "peak_kv_fraction": 0.2753547031003678,
+          "preemptions_delta": 0.0,
+          "prefix_counters": {
+            "prefix_cache_queries_total": 100822.0,
+            "prefix_cache_hits_total": 50608.0
+          },
+          "prefix_hit_pct": 50.19539386245066
+        }
+      ],
+      "5": [
+        {
+          "attempted": 30,
+          "successful": 30,
+          "planned": 30,
+          "recall": 5,
+          "agents": 5,
+          "statuses": {
+            "stop": 30
+          },
+          "duration_s": 91.25251650810242,
+          "ttft_p95_s": 20.788777214940637,
+          "slowest_tps": 5.665801710099448,
+          "gate": false,
+          "visible_gaps": 1651,
+          "gap_p95_s": 0.8085414147935808,
+          "gap_max_s": 1.9154330622404814,
+          "above_1s_gaps": 81,
+          "opening_ttft_median_s": 3.189234141726047,
+          "opening_start_spread_s": 0.006886720657348633,
+          "errors": [],
+          "queue_only_samples": 0,
+          "samples": 89,
+          "peak_waiting": 3.0,
+          "peak_running": 5.0,
+          "peak_kv_fraction": 0.9844105797863023,
+          "preemptions_delta": 0.0,
+          "prefix_counters": {
+            "prefix_cache_queries_total": 3889686.0,
+            "prefix_cache_hits_total": 920944.0
+          },
+          "prefix_hit_pct": 23.676564123685047
+        },
+        {
+          "attempted": 30,
+          "successful": 30,
+          "planned": 30,
+          "recall": 5,
+          "agents": 5,
+          "statuses": {
+            "stop": 30
+          },
+          "duration_s": 93.94445466995239,
+          "ttft_p95_s": 18.47935561509803,
+          "slowest_tps": 5.5796751917016065,
+          "gate": false,
+          "visible_gaps": 1592,
+          "gap_p95_s": 1.4585820650681853,
+          "gap_max_s": 1.9115163697861135,
+          "above_1s_gaps": 103,
+          "opening_ttft_median_s": 3.743748472072184,
+          "opening_start_spread_s": 0.00644230842590332,
+          "errors": [],
+          "queue_only_samples": 0,
+          "samples": 91,
+          "peak_waiting": 2.0,
+          "peak_running": 5.0,
+          "peak_kv_fraction": 0.9854615519355404,
+          "preemptions_delta": 0.0,
+          "prefix_counters": {
+            "prefix_cache_hits_total": 738832.0,
+            "prefix_cache_queries_total": 4165405.0
+          },
+          "prefix_hit_pct": 17.737338866208688
+        },
+        {
+          "attempted": 30,
+          "successful": 30,
+          "planned": 30,
+          "recall": 5,
+          "agents": 5,
+          "statuses": {
+            "stop": 30
+          },
+          "duration_s": 87.70619034767151,
+          "ttft_p95_s": 15.488077394198626,
+          "slowest_tps": 5.068168113644054,
+          "gate": false,
+          "visible_gaps": 1401,
+          "gap_p95_s": 1.4857361842878163,
+          "gap_max_s": 1.9051807620562613,
+          "above_1s_gaps": 95,
+          "opening_ttft_median_s": 3.773317979183048,
+          "opening_start_spread_s": 0.0021996498107910156,
+          "errors": [],
+          "queue_only_samples": 0,
+          "samples": 85,
+          "peak_waiting": 2.0,
+          "peak_running": 5.0,
+          "peak_kv_fraction": 0.9831844456121913,
+          "preemptions_delta": 0.0,
+          "prefix_counters": {
+            "prefix_cache_hits_total": 840976.0,
+            "prefix_cache_queries_total": 3165272.0
+          },
+          "prefix_hit_pct": 26.568838317844406
+        }
+      ]
+    }
+  }
+}

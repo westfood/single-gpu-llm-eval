@@ -1,0 +1,310 @@
+{
+  "reference_distributions": {
+    "code": {
+      "requests": 8819,
+      "min": 3,
+      "p50": 1469,
+      "p90": 5194,
+      "p95": 7315,
+      "p99": 7436,
+      "max": 7437,
+      "requests_at_or_below_input_tier": {
+        "1024": 3340,
+        "4096": 7578,
+        "8192": 8819,
+        "16384": 8819,
+        "24576": 8819,
+        "32000": 8819,
+        "65536": 8819,
+        "131072": 8819
+      }
+    },
+    "conv": {
+      "requests": 19366,
+      "min": 2,
+      "p50": 1020,
+      "p90": 2735,
+      "p95": 4083,
+      "p99": 4142,
+      "max": 14050,
+      "requests_at_or_below_input_tier": {
+        "1024": 9838,
+        "4096": 18964,
+        "8192": 19365,
+        "16384": 19366,
+        "24576": 19366,
+        "32000": 19366,
+        "65536": 19366,
+        "131072": 19366
+      }
+    },
+    "prefix-agent-1": {
+      "requests": 6,
+      "min": 5116,
+      "p50": 15315,
+      "p90": 25968,
+      "p95": 25968,
+      "p99": 25968,
+      "max": 25968,
+      "requests_at_or_below_input_tier": {
+        "1024": 0,
+        "4096": 0,
+        "8192": 1,
+        "16384": 3,
+        "24576": 4,
+        "32000": 6,
+        "65536": 6,
+        "131072": 6
+      },
+      "ttft_seconds": {
+        "p50": 0.12940508592873812,
+        "p90": 0.22005761414766312,
+        "p95": 0.22005761414766312,
+        "p99": 0.22005761414766312
+      }
+    },
+    "prefix-agent-20": {
+      "requests": 120,
+      "min": 5074,
+      "p50": 15403,
+      "p90": 25371,
+      "p95": 25800,
+      "p99": 26055,
+      "max": 26079,
+      "requests_at_or_below_input_tier": {
+        "1024": 0,
+        "4096": 0,
+        "8192": 20,
+        "16384": 60,
+        "24576": 87,
+        "32000": 120,
+        "65536": 120,
+        "131072": 120
+      },
+      "ttft_seconds": {
+        "p50": 0.24304774403572083,
+        "p90": 0.8298909608274698,
+        "p95": 1.500487294048071,
+        "p99": 1.8401494533754885
+      }
+    },
+    "prefix-agent-5": {
+      "requests": 30,
+      "min": 5074,
+      "p50": 15392,
+      "p90": 25629,
+      "p95": 25968,
+      "p99": 26079,
+      "max": 26079,
+      "requests_at_or_below_input_tier": {
+        "1024": 0,
+        "4096": 0,
+        "8192": 5,
+        "16384": 15,
+        "24576": 21,
+        "32000": 30,
+        "65536": 30,
+        "131072": 30
+      },
+      "ttft_seconds": {
+        "p50": 0.20431665796786547,
+        "p90": 0.4369718241505325,
+        "p95": 0.4857400031760335,
+        "p99": 0.49378048395738006
+      }
+    },
+    "prefix-chat": {
+      "requests": 5,
+      "min": 106,
+      "p50": 117,
+      "p90": 128,
+      "p95": 128,
+      "p99": 128,
+      "max": 128,
+      "requests_at_or_below_input_tier": {
+        "1024": 5,
+        "4096": 5,
+        "8192": 5,
+        "16384": 5,
+        "24576": 5,
+        "32000": 5,
+        "65536": 5,
+        "131072": 5
+      },
+      "ttft_seconds": {
+        "p50": 0.014837226364761591,
+        "p90": 0.020259071607142687,
+        "p95": 0.020259071607142687,
+        "p99": 0.020259071607142687
+      }
+    }
+  },
+  "single_user": {
+    "review": [
+      {
+        "input_tokens": 1024,
+        "attempts": 3,
+        "exact_inputs": 3,
+        "ordered_recall_passes": 3,
+        "median_ttft_s": 0.02056067017838359,
+        "min_ttft_s": 0.01941485982388258,
+        "max_ttft_s": 0.020654039923101664,
+        "median_elapsed_s": 0.19296031398698688
+      },
+      {
+        "input_tokens": 4096,
+        "attempts": 3,
+        "exact_inputs": 3,
+        "ordered_recall_passes": 3,
+        "median_ttft_s": 0.07448468916118145,
+        "min_ttft_s": 0.07385703735053539,
+        "max_ttft_s": 0.07486772397533059,
+        "median_elapsed_s": 0.2548086130991578
+      },
+      {
+        "input_tokens": 8192,
+        "attempts": 3,
+        "exact_inputs": 3,
+        "ordered_recall_passes": 3,
+        "median_ttft_s": 0.16298937518149614,
+        "min_ttft_s": 0.16223160782828927,
+        "max_ttft_s": 0.16527451295405626,
+        "median_elapsed_s": 0.35152549110352993
+      },
+      {
+        "input_tokens": 16384,
+        "attempts": 3,
+        "exact_inputs": 3,
+        "ordered_recall_passes": 3,
+        "median_ttft_s": 0.3876527068205178,
+        "min_ttft_s": 0.3822596650570631,
+        "max_ttft_s": 0.38837889581918716,
+        "median_elapsed_s": 0.5841358457691967
+      },
+      {
+        "input_tokens": 24576,
+        "attempts": 3,
+        "exact_inputs": 3,
+        "ordered_recall_passes": 3,
+        "median_ttft_s": 0.6712836460210383,
+        "min_ttft_s": 0.6619743383489549,
+        "max_ttft_s": 0.6730110179632902,
+        "median_elapsed_s": 0.8803572859615088
+      },
+      {
+        "input_tokens": 32000,
+        "attempts": 3,
+        "exact_inputs": 3,
+        "ordered_recall_passes": 0,
+        "median_ttft_s": 0.9808661541901529,
+        "min_ttft_s": 0.9740345329046249,
+        "max_ttft_s": 0.9816574710421264,
+        "median_elapsed_s": 1.1224720841273665
+      }
+    ],
+    "native": [
+      {
+        "input_tokens": 1024,
+        "attempts": 3,
+        "exact_inputs": 3,
+        "ordered_recall_passes": 3,
+        "median_ttft_s": 0.06351771298795938,
+        "min_ttft_s": 0.06343026179820299,
+        "max_ttft_s": 0.23336745100095868,
+        "median_elapsed_s": 0.6646218937821686
+      },
+      {
+        "input_tokens": 4096,
+        "attempts": 3,
+        "exact_inputs": 3,
+        "ordered_recall_passes": 3,
+        "median_ttft_s": 0.2021711217239499,
+        "min_ttft_s": 0.19891205336898565,
+        "max_ttft_s": 0.2037710826843977,
+        "median_elapsed_s": 0.8013033238239586
+      },
+      {
+        "input_tokens": 8192,
+        "attempts": 3,
+        "exact_inputs": 3,
+        "ordered_recall_passes": 3,
+        "median_ttft_s": 0.41064953804016113,
+        "min_ttft_s": 0.4073985619470477,
+        "max_ttft_s": 0.41435472667217255,
+        "median_elapsed_s": 1.0125113101676106
+      },
+      {
+        "input_tokens": 16384,
+        "attempts": 3,
+        "exact_inputs": 3,
+        "ordered_recall_passes": 3,
+        "median_ttft_s": 0.8752001309767365,
+        "min_ttft_s": 0.8651166148483753,
+        "max_ttft_s": 0.8814768576994538,
+        "median_elapsed_s": 1.4733298886567354
+      },
+      {
+        "input_tokens": 24576,
+        "attempts": 3,
+        "exact_inputs": 3,
+        "ordered_recall_passes": 3,
+        "median_ttft_s": 1.3841045727021992,
+        "min_ttft_s": 1.3604905479587615,
+        "max_ttft_s": 1.3926764712668955,
+        "median_elapsed_s": 1.9806776358745992
+      },
+      {
+        "input_tokens": 32000,
+        "attempts": 3,
+        "exact_inputs": 3,
+        "ordered_recall_passes": 3,
+        "median_ttft_s": 1.8679991587996483,
+        "min_ttft_s": 1.8622806873172522,
+        "max_ttft_s": 1.8759259330108762,
+        "median_elapsed_s": 2.4675108599476516
+      },
+      {
+        "input_tokens": 65536,
+        "attempts": 3,
+        "exact_inputs": 3,
+        "ordered_recall_passes": 3,
+        "median_ttft_s": 4.600574178155512,
+        "min_ttft_s": 4.571497217752039,
+        "max_ttft_s": 4.650372756645083,
+        "median_elapsed_s": 5.1903029922395945
+      },
+      {
+        "input_tokens": 131072,
+        "attempts": 3,
+        "exact_inputs": 3,
+        "ordered_recall_passes": 3,
+        "median_ttft_s": 12.392022802028805,
+        "min_ttft_s": 12.256779723335057,
+        "max_ttft_s": 12.398745110724121,
+        "median_elapsed_s": 12.971172189805657
+      }
+    ],
+    "review-tail": [
+      {
+        "input_tokens": 25800,
+        "attempts": 3,
+        "exact_inputs": 3,
+        "ordered_recall_passes": 3,
+        "median_ttft_s": 0.729422717820853,
+        "min_ttft_s": 0.7279009348712862,
+        "max_ttft_s": 0.7352015278302133,
+        "median_elapsed_s": 0.9395373179577291
+      },
+      {
+        "input_tokens": 26080,
+        "attempts": 3,
+        "exact_inputs": 3,
+        "ordered_recall_passes": 2,
+        "median_ttft_s": 0.7315516220405698,
+        "min_ttft_s": 0.7308442811481655,
+        "max_ttft_s": 0.7367997858673334,
+        "median_elapsed_s": 0.9439870128408074
+      }
+    ]
+  }
+}

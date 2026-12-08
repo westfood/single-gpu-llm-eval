@@ -1,0 +1,106 @@
+# Context per agent on one L40S
+
+Highest verified 20-agent starting context: **1,536 input tokens each** on 35b-bf16kv, 35b-fp8, with 400 output tokens reserved per request.
+
+Cold start: 1,536 starting input tokens per agent on 35b-bf16kv, 35b-fp8 passed this phase and its concurrent quality gate.
+
+Warm follow-up: 16,000 starting input tokens per agent on 35b-bf16kv, 35b-fp8 passed this phase and its concurrent quality gate.
+
+The highest qualifying loaded mean was 97.02% on 35b-bf16kv at 1,536 tokens. The fastest qualifying point delivered 35.15 correct tasks/minute on 35b-bf16kv at 1,536.
+
+The highest offered concurrency with every task correct and uncapped across three repeats was 5 on 35b-bf16kv at 16,000 starting tokens.
+
+The first call submits an independently seeded Czech archive sized with the native chat template. Its API usage must equal the tier exactly. Five linked log lookups and a ticket lookup follow. History grows through the remaining eleven requests. Every repetition starts with a fresh cache salt. All figures below are measured on the L40S.
+
+| Model and cache | Input per agent | Agents | Repeats | Cold p95 s | Follow-up p95 s | Cold slowest tok/s | Follow-up slowest tok/s | Correct / tasks | Correct uncapped | Correct/min |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 35b-bf16kv | 1,024 | 20 | 3 | 1.21 | 1.27 | 67.42 | 24.92 | 48/60 | 48 | 38.02 |
+| 35b-bf16kv | 1,536 | 20 | 3 | 1.95 | 0.72 | 65.09 | 24.28 | 47/60 | 47 | 35.15 |
+| 35b-bf16kv | 1,792 | 20 | 3 | 2.04 | 0.77 | 52.81 | 25.79 | 51/60 | 51 | 39.38 |
+| 35b-bf16kv | 2,048 | 20 | 3 | 2.27 | 1.05 | 52.29 | 24.41 | 42/60 | 42 | 30.85 |
+| 35b-bf16kv | 4,096 | 20 | 3 | 4.49 | 0.76 | 11.55 | 24.00 | 52/60 | 52 | 35.09 |
+| 35b-bf16kv | 8,192 | 1 | 3 | 0.53 | 0.17 | 138.52 | 120.88 | 3/3 | 3 | 9.20 |
+| 35b-bf16kv | 8,192 | 5 | 3 | 2.34 | 0.40 | 81.61 | 53.73 | 12/15 | 12 | 16.35 |
+| 35b-bf16kv | 8,192 | 10 | 3 | 4.64 | 0.44 | 18.15 | 35.51 | 27/30 | 27 | 23.26 |
+| 35b-bf16kv | 8,192 | 20 | 3 | 9.33 | 0.68 | 3.21 | 23.01 | 46/60 | 46 | 24.87 |
+| 35b-bf16kv | 16,000 | 1 | 3 | 1.07 | 0.24 | 135.18 | 116.20 | 2/3 | 2 | 5.00 |
+| 35b-bf16kv | 16,000 | 5 | 3 | 4.82 | 0.38 | 52.03 | 53.20 | 15/15 | 15 | 16.90 |
+| 35b-bf16kv | 16,000 | 10 | 3 | 9.57 | 0.51 | 3.99 | 33.76 | 28/30 | 28 | 19.11 |
+| 35b-bf16kv | 16,000 | 20 | 3 | 19.46 | 0.83 | 2.69 | 19.90 | 50/60 | 50 | 19.95 |
+| 35b-bf16kv | 26,000 | 1 | 3 | 1.74 | 0.28 | 130.59 | 114.32 | 3/3 | 3 | 7.01 |
+| 35b-bf16kv | 26,000 | 5 | 3 | 8.34 | 0.46 | 7.06 | 47.85 | 14/15 | 14 | 12.03 |
+| 35b-bf16kv | 26,000 | 10 | 3 | 16.94 | 0.70 | 2.51 | 28.84 | 29/30 | 29 | 14.54 |
+| 35b-bf16kv | 26,000 | 20 | 3 | 36.09 | 20.42 | 2.44 | 2.17 | 55/60 | 55 | 2.68 |
+| 35b-fp8 | 1,024 | 20 | 3 | 1.22 | 1.23 | 70.41 | 19.58 | 45/60 | 45 | 29.83 |
+| 35b-fp8 | 1,536 | 20 | 3 | 1.72 | 1.25 | 66.47 | 19.47 | 42/60 | 42 | 24.93 |
+| 35b-fp8 | 1,792 | 20 | 3 | 2.00 | 1.69 | 55.32 | 21.77 | 45/60 | 45 | 29.95 |
+| 35b-fp8 | 2,048 | 20 | 3 | 2.24 | 1.49 | 53.53 | 19.88 | 42/60 | 42 | 26.85 |
+| 35b-fp8 | 4,096 | 20 | 3 | 4.51 | 0.93 | 9.62 | 19.97 | 48/60 | 48 | 27.80 |
+| 35b-fp8 | 8,192 | 1 | 3 | 0.53 | 0.23 | 140.61 | 121.44 | 3/3 | 3 | 8.08 |
+| 35b-fp8 | 8,192 | 5 | 3 | 2.39 | 0.60 | 83.32 | 51.20 | 13/15 | 13 | 17.02 |
+| 35b-fp8 | 8,192 | 10 | 3 | 4.72 | 0.76 | 12.50 | 30.79 | 19/30 | 19 | 14.79 |
+| 35b-fp8 | 8,192 | 20 | 3 | 9.82 | 0.85 | 3.50 | 18.53 | 44/60 | 44 | 20.89 |
+| 35b-fp8 | 16,000 | 1 | 3 | 1.07 | 0.26 | 137.34 | 119.82 | 3/3 | 3 | 7.39 |
+| 35b-fp8 | 16,000 | 5 | 3 | 5.01 | 0.58 | 34.64 | 45.50 | 15/15 | 15 | 15.22 |
+| 35b-fp8 | 16,000 | 10 | 3 | 10.06 | 0.84 | 3.49 | 26.44 | 24/30 | 24 | 14.08 |
+| 35b-fp8 | 16,000 | 20 | 3 | 21.18 | 1.63 | 2.66 | 15.58 | 53/60 | 53 | 17.76 |
+| 35b-fp8 | 26,000 | 1 | 3 | 1.86 | 0.31 | 136.05 | 118.69 | 3/3 | 3 | 6.70 |
+| 35b-fp8 | 26,000 | 5 | 3 | 9.01 | 0.82 | 5.04 | 43.68 | 14/15 | 14 | 11.14 |
+| 35b-fp8 | 26,000 | 10 | 3 | 18.62 | 1.18 | 2.62 | 23.49 | 27/30 | 27 | 12.15 |
+| 35b-fp8 | 26,000 | 20 | 3 | 37.34 | 4.14 | 2.52 | 13.56 | 56/60 | 56 | 14.11 |
+
+Timing takes the worst p95 and the lowest per-user rate across repeats. A dash means the stream did not expose a measurable decode interval for every user. Qualification requires three complete repeats, p95 ≤2.0 s and ≥15 tokens/s per user in both phases, and the concurrent quality gate at that tier.
+
+## Quality under 20-agent load
+
+| Deployment | Context | Math | Instructions | Tools | Retrieval | Czech | Mean | Gate |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 35b-bf16kv | 1536 | 98.00 | 93.10 | 96.00 | 100.00 | 98.00 | 97.02 | pass |
+| 35b-bf16kv | 16000 | 98.00 | 91.72 | 94.00 | 100.00 | 96.00 | 95.94 | pass |
+| 35b-fp8 | 1536 | 99.00 | 88.97 | 96.00 | 100.00 | 96.00 | 95.99 | pass |
+| 35b-fp8 | 16000 | 97.00 | 89.66 | 96.00 | 100.00 | 98.00 | 96.13 | pass |
+
+## Device allocation
+
+| Deployment | Loaded model GiB | Cache budget GiB | Attention block tokens | State page bytes | Recurrent SSM dtype |
+|---|---:|---:|---:|---:|---|
+| 35b-bf16kv | 22.03 | 15.99 | 1056 | 2162688 | float32 |
+| 35b-fp8 | 22.03 | 15.99 | 2096 | None | float32 |
+
+The checkpoint recipe applies symmetric four-bit AWQ to routed expert linear weights with groups of 32. It excludes the attention layers, shared experts, routing gates, embeddings and output head. Startup metrics record the recurrent state independently of the attention-cache precision. The checkpoint recipe does not identify a calibration dataset.
+
+## Cache and queue at 20 agents
+
+| Deployment | Start tokens | Repeats | Prefix tokens reused | Mean queue s | Mean prefill s | Preemptions |
+|---|---:|---:|---:|---:|---:|---:|
+| 35b-bf16kv | 1,024 | 3 | 64.15% | 0.02 | 0.26 | 0 |
+| 35b-bf16kv | 1,536 | 3 | 67.50% | 0.02 | 0.25 | 0 |
+| 35b-bf16kv | 1,792 | 3 | 75.73% | 0.03 | 0.25 | 0 |
+| 35b-bf16kv | 2,048 | 3 | 72.29% | 0.04 | 0.28 | 0 |
+| 35b-bf16kv | 4,096 | 3 | 78.73% | 0.12 | 0.27 | 0 |
+| 35b-bf16kv | 8,192 | 3 | 80.90% | 0.29 | 0.28 | 0 |
+| 35b-bf16kv | 16,000 | 3 | 77.39% | 0.72 | 0.36 | 0 |
+| 35b-bf16kv | 26,000 | 3 | 1.16% | 9.27 | 3.02 | 0 |
+| 35b-fp8 | 1,024 | 3 | 42.76% | 0.02 | 0.29 | 0 |
+| 35b-fp8 | 1,536 | 3 | 46.92% | 0.04 | 0.29 | 0 |
+| 35b-fp8 | 1,792 | 3 | 61.79% | 0.07 | 0.29 | 0 |
+| 35b-fp8 | 2,048 | 3 | 59.32% | 0.06 | 0.30 | 0 |
+| 35b-fp8 | 4,096 | 3 | 70.15% | 0.13 | 0.29 | 0 |
+| 35b-fp8 | 8,192 | 3 | 75.45% | 0.29 | 0.32 | 0 |
+| 35b-fp8 | 16,000 | 3 | 73.03% | 0.81 | 0.45 | 0 |
+| 35b-fp8 | 26,000 | 3 | 67.77% | 1.92 | 0.57 | 0 |
+
+The FP8 launch requested calculated E4M3 scales. vLLM disabled runtime calibration for this recurrent architecture and used its default scale of 1.0. The FP8 quality rows correspond to that effective setting.
+
+## Timing while the scorer shares the GPU
+
+These rows use agent requests submitted and finished inside the official scoring interval. The scorer adds one concurrent client to the 20 renewing agent slots.
+
+| Deployment | Start tokens | Cold p95 s | Follow-up p95 s | Follow-up slowest tok/s | Correct / tasks across offered load |
+|---|---:|---:|---:|---:|---:|
+| 35b-bf16kv | 1,536 | 0.62 | 0.63 | 24.34 | 1587/2631 |
+| 35b-bf16kv | 16,000 | 0.63 | 0.63 | 24.32 | 1636/2658 |
+| 35b-fp8 | 1,536 | 0.73 | 0.74 | 21.72 | 1717/2662 |
+| 35b-fp8 | 16,000 | 0.73 | 0.74 | 21.71 | 1756/2718 |
+
+The 35B same-size BF16 weight reference exceeds device memory. Its isolated four-bit quality loss remains unknown. Raw per-request replies, task checks, GPU samples, launch logs and scorer records are in the associated runs directory.

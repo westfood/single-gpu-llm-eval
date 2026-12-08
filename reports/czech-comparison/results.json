@@ -1,0 +1,382 @@
+{
+  "qwen": {
+    "quality": {
+      "gsm8k": 94.0,
+      "ifeval": 86.21,
+      "bfcl": 94.0,
+      "needle": 100.0,
+      "cs": 96.0
+    },
+    "mean": 94.042,
+    "czech_correct": {
+      "math": 20,
+      "instructions": 19,
+      "facts": 9
+    },
+    "scorer_errors": 0,
+    "timing": {
+      "1": {
+        "p50": 0.9126657356973737,
+        "p95": 1.220130693167448,
+        "slowest_tps": 53.41889899625941,
+        "aggregate_tps": 29.41662168311407,
+        "requests": 6,
+        "max_prompt_tokens": 24285,
+        "errors": 0,
+        "caps": 0,
+        "recall": 1,
+        "recall_attempted": 1,
+        "timing_pass": true
+      },
+      "5": {
+        "p50": 1.0260932575911283,
+        "p95": 3.3923033429309726,
+        "slowest_tps": 12.4852700177304,
+        "aggregate_tps": 53.23052686113199,
+        "requests": 30,
+        "max_prompt_tokens": 24639,
+        "errors": 0,
+        "caps": 0,
+        "recall": 5,
+        "recall_attempted": 5,
+        "timing_pass": false
+      }
+    },
+    "client_totals": {
+      "facts": 29,
+      "action": 26,
+      "czech": 20
+    },
+    "send_ready": 1,
+    "client_statuses": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "length",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "length",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "smoke": {
+      "tool_ok": true,
+      "final_ok": true
+    }
+  },
+  "ctu": {
+    "quality": {
+      "gsm8k": 64.0,
+      "ifeval": 65.52,
+      "bfcl": 26.0,
+      "needle": 100.0,
+      "cs": 50.0
+    },
+    "mean": 61.104,
+    "czech_correct": {
+      "math": 6,
+      "instructions": 11,
+      "facts": 8
+    },
+    "scorer_errors": 0,
+    "timing": {
+      "1": {
+        "p50": 0.3583976523950696,
+        "p95": 0.4647199590690434,
+        "slowest_tps": 42.02277943181137,
+        "aggregate_tps": 30.901896325772213,
+        "requests": 6,
+        "max_prompt_tokens": 18324,
+        "errors": 0,
+        "caps": 0,
+        "recall": 1,
+        "recall_attempted": 1,
+        "timing_pass": true
+      },
+      "5": {
+        "p50": 0.8575513151008636,
+        "p95": 1.8852432379499078,
+        "slowest_tps": 18.622487745473634,
+        "aggregate_tps": 65.89099523962368,
+        "requests": 30,
+        "max_prompt_tokens": 18393,
+        "errors": 0,
+        "caps": 0,
+        "recall": 5,
+        "recall_attempted": 5,
+        "timing_pass": true
+      }
+    },
+    "client_totals": {
+      "facts": 22,
+      "action": 15,
+      "czech": 28
+    },
+    "send_ready": 3,
+    "client_statuses": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "smoke": {
+      "tool_ok": true,
+      "final_ok": false
+    }
+  },
+  "llama": {
+    "quality": {
+      "gsm8k": 87.0,
+      "ifeval": 82.07,
+      "bfcl": 36.0,
+      "needle": 100.0,
+      "cs": 88.0
+    },
+    "mean": 78.614,
+    "czech_correct": {
+      "math": 19,
+      "instructions": 15,
+      "facts": 10
+    },
+    "scorer_errors": 0,
+    "timing": {
+      "1": {
+        "p50": 0.3584113521501422,
+        "p95": 0.4595437259413302,
+        "slowest_tps": 43.52814625689223,
+        "aggregate_tps": 25.507873383494097,
+        "requests": 6,
+        "max_prompt_tokens": 18212,
+        "errors": 0,
+        "caps": 0,
+        "recall": 1,
+        "recall_attempted": 1,
+        "timing_pass": true
+      },
+      "5": {
+        "p50": 0.5722159834112972,
+        "p95": 1.402287591714412,
+        "slowest_tps": 17.41798221925414,
+        "aggregate_tps": 50.01261020572711,
+        "requests": 30,
+        "max_prompt_tokens": 18823,
+        "errors": 0,
+        "caps": 0,
+        "recall": 5,
+        "recall_attempted": 5,
+        "timing_pass": true
+      }
+    },
+    "client_totals": {
+      "facts": 30,
+      "action": 24,
+      "czech": 23
+    },
+    "send_ready": 2,
+    "client_statuses": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "smoke": {
+      "tool_ok": true,
+      "final_ok": false
+    }
+  },
+  "mistral": {
+    "quality": {
+      "gsm8k": 98.0,
+      "ifeval": 87.59,
+      "bfcl": 92.0,
+      "needle": 100.0,
+      "cs": 98.0
+    },
+    "mean": 95.118,
+    "czech_correct": {
+      "math": 20,
+      "instructions": 19,
+      "facts": 10
+    },
+    "scorer_errors": 0,
+    "timing": {
+      "1": {
+        "p50": 1.905932875815779,
+        "p95": 2.3539193347096443,
+        "slowest_tps": 24.892382010857858,
+        "aggregate_tps": 12.627762608727028,
+        "requests": 6,
+        "max_prompt_tokens": 25078,
+        "errors": 0,
+        "caps": 0,
+        "recall": 1,
+        "recall_attempted": 1,
+        "timing_pass": false
+      },
+      "5": {
+        "p50": 3.6709100485313684,
+        "p95": 18.328565701842308,
+        "slowest_tps": 6.251426165063177,
+        "aggregate_tps": 18.011363759511212,
+        "requests": 30,
+        "max_prompt_tokens": 25361,
+        "errors": 0,
+        "caps": 0,
+        "recall": 5,
+        "recall_attempted": 5,
+        "timing_pass": false
+      }
+    },
+    "client_totals": {
+      "facts": 26,
+      "action": 27,
+      "czech": 29
+    },
+    "send_ready": 6,
+    "client_statuses": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop"
+    ],
+    "smoke": {
+      "tool_ok": true,
+      "final_ok": true
+    }
+  },
+  "gemma": {
+    "quality": {
+      "gsm8k": 98.0,
+      "ifeval": 95.17,
+      "bfcl": 88.0,
+      "needle": 100.0,
+      "cs": 98.0
+    },
+    "mean": 95.834,
+    "czech_correct": {
+      "math": 20,
+      "instructions": 20,
+      "facts": 9
+    },
+    "scorer_errors": 0,
+    "timing": {
+      "1": {
+        "p50": 2.4838339721318334,
+        "p95": 3.2310566273517907,
+        "slowest_tps": 31.743693964513547,
+        "aggregate_tps": 14.536463655661459,
+        "requests": 6,
+        "max_prompt_tokens": 24673,
+        "errors": 0,
+        "caps": 0,
+        "recall": 1,
+        "recall_attempted": 1,
+        "timing_pass": false
+      },
+      "5": {
+        "p50": 10.146037648664787,
+        "p95": 58.15253707533702,
+        "slowest_tps": 6.1515233073825835,
+        "aggregate_tps": 3.3255560491271217,
+        "requests": 26,
+        "max_prompt_tokens": 24813,
+        "errors": 4,
+        "caps": 0,
+        "recall": 1,
+        "recall_attempted": 1,
+        "timing_pass": false
+      }
+    },
+    "client_totals": {
+      "facts": 31,
+      "action": 29,
+      "czech": 32
+    },
+    "send_ready": 7,
+    "client_statuses": [
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "length",
+      "stop",
+      "length",
+      "stop",
+      "length",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "stop",
+      "length",
+      "stop",
+      "length"
+    ],
+    "smoke": {
+      "tool_ok": true,
+      "final_ok": true
+    }
+  }
+}

@@ -1,0 +1,58 @@
+<section id="serving-tests">
+  <h2>What does each test ask the model to do?</h2>
+  <div class="viz-controls"><label class="form-label">Test or workload<select id="test-choice" class="form-select">
+    <option value="overview">Five quality suites at a glance</option>
+    <optgroup label="Official quality suites"><option value="gsm">GSM8K · arithmetic</option><option value="ifeval">IFEval · instructions</option><option value="bfcl">BFCL · tool calls</option><option value="needle">Needle · retrieval</option><option value="cs">Czech · mixed tasks</option></optgroup>
+    <optgroup label="Serving profiles"><option value="a">Profile A · interactive chat</option><option value="b">Profile B · growing agent sessions</option><option value="load">Quality during 20-agent load</option></optgroup>
+    <optgroup label="Supplemental tests"><option value="job">35B · six-step task completion</option><option value="context">Long context · three-code retrieval</option><option value="client">Czech · customer replies</option></optgroup>
+  </select></label></div>
+  <div id="test-detail" aria-live="polite">
+    <div id="suite-overview"><table class="table table-sm"><thead><tr><th>Suite</th><th>Model task</th><th>Scorer checks</th></tr></thead><tbody>
+      <tr><th>GSM8K · 100</th><td>Solve a word problem</td><td>Exact final number</td></tr>
+      <tr><th>IFEval · 100</th><td>Follow written constraints</td><td>Each checkable instruction</td></tr>
+      <tr><th>BFCL · 50</th><td>Select and call a tool</td><td>Function name and arguments</td></tr>
+      <tr><th>Needle · 20</th><td>Find a buried value</td><td>Exact match</td></tr>
+      <tr><th>Czech · 50</th><td>Calculate, follow rules, recall facts</td><td>Number, form or content</td></tr>
+    </tbody></table><p class="text-small">320 cases. Each suite contributes one fifth of the overall score.</p></div>
+    <div id="test-example" hidden>
+      <h3 id="test-scope"></h3>
+      <ol class="test-flow"><li><strong>Input</strong><span id="test-input"></span></li><li><strong>Model action</strong><span id="test-action"></span></li><li><strong>What counts</strong><span id="test-score"></span></li></ol>
+      <p class="text-small" id="test-meaning"></p>
+    </div>
+  </div>
+</section>
+<style>
+#serving-tests{display:grid;gap:var(--font-size-base)}
+#serving-tests .test-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:var(--font-size-base);padding:0;list-style:none;margin:var(--font-size-base) 0}
+#serving-tests .test-flow li{display:grid;align-content:start;gap:calc(var(--font-size-base)*.4);border-top:2px solid var(--border);padding-top:calc(var(--font-size-base)*.5)}
+#serving-tests strong{font-weight:500}
+#serving-tests #suite-overview p{margin-top:calc(var(--font-size-base)*.5)}
+</style>
+<script>
+(()=>{
+const examples={
+ gsm:["100 school-math problems","Illustration: Three packs cost 24 Kč each. A voucher takes off 12 Kč.","Work out the amount due and give the final number.","60 earns the point. The scorer extracts and compares the number.","Measures numerical accuracy. A correct answer can have an incomplete explanation."],
+ ifeval:["100 prompts · 145 instruction checks","Illustration: Give exactly two bullet points and omit the word “server”.","Generate a response satisfying both constraints.","The checker tests each rule. Two bullets containing the forbidden word would satisfy one of two.","The percentage uses individual instructions as its denominator."],
+ bfcl:["50 tool-selection cases","Illustration: The client asks for ticket 742. The model receives tool definitions.","Return a structured call such as lookup_ticket(id=742).","The simplified scorer matches the expected function name and arguments.","This isolates the call. Completing a workflow after the tool replies is a separate test."],
+ needle:["20 synthetic retrieval cases","A seeded document contains one target value. Ten cases are about 4K tokens and ten about 16K.","Locate the requested value and return it.","An exact match earns the point.","This tests recall at those two lengths. A document can fit in memory even when the model misses the value."],
+ cs:["50 Czech cases · 20 arithmetic, 20 instructions, 10 facts","Illustration: Odpovězte jedním slovem. Jaké je hlavní město Česka?","Read the Czech prompt and answer in the requested form.","A script checks a number, a formal condition or expected content, depending on the case.","A separate review evaluates whether a customer could actually receive the reply."],
+ a:["Profile A · one chat user","Short Czech questions are sent sequentially to the service. A separate control fixes output at 200 tokens.","Stream an answer to one user.","Record time to first meaningful output, generation rate and actual input/output lengths.","This measures interactive responsiveness with an otherwise idle service."],
+ b:["Profile B · 1, 5, 10 or 20 agents","Each agent follows a six-step scenario. Logs accumulate and step two introduces a value needed later.","Continue the conversation, use its growing history and recover the value at the end.","Record p95 first meaningful output, the slowest user's decode rate, recall, errors and output caps.","Timing targets are ≤2 s to first output and ≥15 output tokens/s per user."],
+ load:["Official quality gate · scorer shares the GPU","Keep 20 agent sessions active while the same 320 quality cases run against the endpoint.","Answer quality prompts while the server also streams agent replies.","Compare with the baseline reference: allowable drop is 4 percentage points in the mean, 10 in any suite.","This tests quality under contention. A 97% suite mean and a 97% end-to-end job success rate measure different things."],
+ job:["Hybrid-model comparison · six linked tool steps","Each agent starts with its own Czech archive. Five log lookups and one ticket lookup follow.","Emit each call, consume the linked result, report the observations and produce the final ticket response.","A job passes when all step checks pass, including ticket fields, recalled code and next action. Output caps are tracked separately.","Cold opening and warm follow-up timing are scored separately. A fast request can still belong to a failed job."],
+ context:["Extended context probe · one user","Put three different codes at 10%, 50% and 90% of a synthetic Czech log of known token length.","Return all three in order, within the output budget.","Validate input length, exact ordered recall and elapsed time to first text.","At 1M input tokens the 4B model retrieved all three in one trial and took 424 s to start. Concurrent agents were a separate experiment."],
+ client:["Supplemental writing review · 20 Czech customer situations","Illustration: A customer disputes a bill. The brief says which facts and remedies the agent can confirm.","Draft a reply in natural Czech with an actionable next step.","One blinded AI reviewer grades factual fidelity, action and Czech. A reply is send-ready only with full marks on all three.","This adds a customer-facing judgment. The sample is small and the reviewer can vary between reviews."]
+};
+const root=document.getElementById("serving-tests"), select=root.querySelector("select");
+function show(key){
+  select.value=Object.hasOwn(examples,key)?key:"overview";
+  const values=examples[select.value];
+  root.querySelector("#suite-overview").hidden=!!values;
+  root.querySelector("#test-example").hidden=!values;
+  if(values)["scope","input","action","score","meaning"].forEach((id,i)=>root.querySelector("#test-"+id).textContent=values[i]);
+}
+show(window.openai?.widgetState?.modelContent?.test);
+select.addEventListener("change",()=>{show(select.value);window.openai?.setWidgetState?.({modelContent:{test:select.value}})?.catch(()=>{});});
+window.addEventListener("openai:set_globals",e=>{if(e.detail?.globals?.widgetState)show(e.detail.globals.widgetState.modelContent?.test)});
+})();
+</script>

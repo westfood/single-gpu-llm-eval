@@ -1,0 +1,3204 @@
+{
+  "runtime": {
+    "gpu": "NVIDIA L40S",
+    "driver": "570.211.01",
+    "memory_mib": 46068,
+    "baseline": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "engine": "vLLM 0.10.2",
+      "serving_arguments": [
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "32768",
+        "--gpu-memory-utilization",
+        "0.88",
+        "--max-num-seqs",
+        "32",
+        "--max-num-batched-tokens",
+        "8192",
+        "--enable-chunked-prefill",
+        "--enable-prefix-caching",
+        "--enable-auto-tool-choice",
+        "--tool-call-parser",
+        "hermes",
+        "--generation-config",
+        "vllm",
+        "--disable-log-requests"
+      ]
+    },
+    "w4a8": {
+      "model": "Qwen/Qwen2.5-14B-Instruct",
+      "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+      "engine": "TensorRT-LLM 0.19.0",
+      "build_config": {
+        "max_num_tokens": 8192,
+        "max_batch_size": 32,
+        "max_seq_len": 32768
+      },
+      "kv_cache_tokens": 131072,
+      "kv_cache_dtype": "bfloat16",
+      "engine_sha256": "c758d2625c0e656171d96efd5fe2b3de3b2206f56ff38c2f65c9af53e432c31d"
+    }
+  },
+  "deployments": {
+    "baseline": {
+      "configuration": {
+        "deployment": "Qwen2.5-1.5B-Instruct vLLM review",
+        "model_window": 32768,
+        "tiers": [
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          24576,
+          32768
+        ],
+        "users": [
+          1,
+          5,
+          10,
+          20
+        ],
+        "reply_reserve": 400,
+        "repetitions": 3,
+        "max_ttft_s": 2.0,
+        "min_user_tps": 15.0,
+        "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+        "workload": "independent cold Czech service logs, simultaneous arrivals, retrieval and explanation"
+      },
+      "levels": {
+        "1": {
+          "tested_window": null,
+          "highest_individually_verified_window": 32768,
+          "timing_window": 32768,
+          "usable_input_tokens": null,
+          "reply_reserve": 400,
+          "tiers": {
+            "1024": {
+              "status": "fail",
+              "repetitions": [
+                {
+                  "passed": false,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": false,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.024334333837032318,
+                  "slowest_tps": 170.2173505380443,
+                  "recalled": 0,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    400
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.01870461506769061,
+                  "slowest_tps": 169.94459976618379,
+                  "recalled": 1,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    400
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.023549065925180912,
+                  "slowest_tps": 170.41129296081252,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    376
+                  ]
+                }
+              ]
+            },
+            "2048": {
+              "status": "fail",
+              "repetitions": [
+                {
+                  "passed": false,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": false,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.03604430891573429,
+                  "slowest_tps": 167.7688589558591,
+                  "recalled": 0,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    400
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.03838420985266566,
+                  "slowest_tps": 169.03384300717573,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    290
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.03598850406706333,
+                  "slowest_tps": 168.28899179812618,
+                  "recalled": 1,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    400
+                  ]
+                }
+              ]
+            },
+            "4096": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.07343563809990883,
+                  "slowest_tps": 164.83764767223042,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    355
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.077576391864568,
+                  "slowest_tps": 164.94038690316128,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    222
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.07616784796118736,
+                  "slowest_tps": 164.81144083242214,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    255
+                  ]
+                }
+              ]
+            },
+            "8192": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.16300453897565603,
+                  "slowest_tps": 156.8719668687108,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    329
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.16479364316910505,
+                  "slowest_tps": 157.30208972036218,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    211
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.16055173566564918,
+                  "slowest_tps": 156.99164551589982,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    260
+                  ]
+                }
+              ]
+            },
+            "16384": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.3868540138937533,
+                  "slowest_tps": 143.62410716226853,
+                  "recalled": 1,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    400
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.39265968604013324,
+                  "slowest_tps": 143.7354325750104,
+                  "recalled": 1,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    400
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.38385839480906725,
+                  "slowest_tps": 144.0510785372232,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    330
+                  ]
+                }
+              ]
+            },
+            "24576": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.68082186114043,
+                  "slowest_tps": 139.3527196117508,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    328
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.6763510769233108,
+                  "slowest_tps": 139.75062924974162,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    268
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.6777359042316675,
+                  "slowest_tps": 139.63667276028454,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    328
+                  ]
+                }
+              ]
+            },
+            "32768": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 1.0295982076786458,
+                  "slowest_tps": 131.57008470979167,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    235
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 1.031165265943855,
+                  "slowest_tps": 131.0058686310367,
+                  "recalled": 1,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    400
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 1.0305597209371626,
+                  "slowest_tps": 131.14784884123722,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    157
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "5": {
+          "tested_window": 16384,
+          "highest_individually_verified_window": 16384,
+          "timing_window": 16384,
+          "usable_input_tokens": 15984,
+          "reply_reserve": 400,
+          "tiers": {
+            "1024": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0010962486267089844,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.06091970996931195,
+                  "slowest_tps": 152.17362993043906,
+                  "recalled": 5,
+                  "capped": 2,
+                  "actual_reply_tokens": [
+                    283,
+                    400,
+                    294,
+                    400,
+                    233
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0012786388397216797,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.05760092893615365,
+                  "slowest_tps": 151.6162080310541,
+                  "recalled": 5,
+                  "capped": 4,
+                  "actual_reply_tokens": [
+                    400,
+                    400,
+                    277,
+                    400,
+                    400
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0007965564727783203,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.05866137985140085,
+                  "slowest_tps": 151.66504770974248,
+                  "recalled": 5,
+                  "capped": 3,
+                  "actual_reply_tokens": [
+                    202,
+                    400,
+                    253,
+                    400,
+                    400
+                  ]
+                }
+              ]
+            },
+            "2048": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.001054525375366211,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.15173298260197043,
+                  "slowest_tps": 140.999576058659,
+                  "recalled": 5,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    328,
+                    348,
+                    254,
+                    400,
+                    274
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0009634494781494141,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.14849613374099135,
+                  "slowest_tps": 141.18260190217956,
+                  "recalled": 5,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    315,
+                    326,
+                    280,
+                    341,
+                    400
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0008883476257324219,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.14486736804246902,
+                  "slowest_tps": 147.17224400886784,
+                  "recalled": 5,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    396,
+                    237,
+                    280,
+                    262,
+                    400
+                  ]
+                }
+              ]
+            },
+            "4096": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.001310586929321289,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.3540198542177677,
+                  "slowest_tps": 121.65565290062185,
+                  "recalled": 5,
+                  "capped": 2,
+                  "actual_reply_tokens": [
+                    400,
+                    192,
+                    258,
+                    228,
+                    400
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0013191699981689453,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.35172991594299674,
+                  "slowest_tps": 125.20723056131799,
+                  "recalled": 5,
+                  "capped": 3,
+                  "actual_reply_tokens": [
+                    392,
+                    400,
+                    400,
+                    247,
+                    400
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0013196468353271484,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.34863508865237236,
+                  "slowest_tps": 125.03601354234358,
+                  "recalled": 5,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    400,
+                    242,
+                    301,
+                    294,
+                    313
+                  ]
+                }
+              ]
+            },
+            "8192": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.001771688461303711,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.7821836438961327,
+                  "slowest_tps": 92.23213702076812,
+                  "recalled": 5,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    295,
+                    334,
+                    215,
+                    210,
+                    265
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0014922618865966797,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.8050340740010142,
+                  "slowest_tps": 93.41782287369755,
+                  "recalled": 5,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    368,
+                    292,
+                    341,
+                    330,
+                    223
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0013513565063476562,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.7985070236027241,
+                  "slowest_tps": 100.87725973068602,
+                  "recalled": 5,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    340,
+                    300,
+                    200,
+                    400,
+                    356
+                  ]
+                }
+              ]
+            },
+            "16384": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0014376640319824219,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 1.9290430010296404,
+                  "slowest_tps": 66.24956228062378,
+                  "recalled": 5,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    228,
+                    213,
+                    347,
+                    245,
+                    259
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0014019012451171875,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 1.938909255899489,
+                  "slowest_tps": 67.95938750265272,
+                  "recalled": 5,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    280,
+                    317,
+                    205,
+                    278,
+                    292
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0012240409851074219,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 1.9504299638792872,
+                  "slowest_tps": 64.08199265201611,
+                  "recalled": 5,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    313,
+                    292,
+                    274,
+                    396,
+                    185
+                  ]
+                }
+              ]
+            },
+            "24576": {
+              "status": "fail",
+              "repetitions": [
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.002277374267578125,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 3.4384061372838914,
+                  "slowest_tps": 44.93079009338365,
+                  "recalled": 5,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    271,
+                    265,
+                    343,
+                    328,
+                    236
+                  ]
+                },
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.0023245811462402344,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 3.447454406414181,
+                  "slowest_tps": 40.195794510917636,
+                  "recalled": 5,
+                  "capped": 2,
+                  "actual_reply_tokens": [
+                    400,
+                    336,
+                    400,
+                    191,
+                    396
+                  ]
+                },
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.0017366409301757812,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 3.4504645420238376,
+                  "slowest_tps": 49.62656615471534,
+                  "recalled": 5,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    376,
+                    281,
+                    338,
+                    308,
+                    147
+                  ]
+                }
+              ]
+            },
+            "32768": {
+              "status": "untested",
+              "repetitions": []
+            }
+          }
+        },
+        "10": {
+          "tested_window": 8192,
+          "highest_individually_verified_window": 8192,
+          "timing_window": 8192,
+          "usable_input_tokens": 7792,
+          "reply_reserve": 400,
+          "tiers": {
+            "1024": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.003061056137084961,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.11883652210235596,
+                  "slowest_tps": 149.24145442936586,
+                  "recalled": 10,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    400,
+                    228,
+                    204,
+                    307,
+                    256,
+                    290,
+                    374,
+                    349,
+                    374,
+                    303
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0026197433471679688,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.12098136032000184,
+                  "slowest_tps": 147.56294847775166,
+                  "recalled": 10,
+                  "capped": 5,
+                  "actual_reply_tokens": [
+                    400,
+                    400,
+                    400,
+                    251,
+                    231,
+                    304,
+                    400,
+                    292,
+                    400,
+                    371
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0036149024963378906,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.11598616326227784,
+                  "slowest_tps": 150.0571110488638,
+                  "recalled": 10,
+                  "capped": 2,
+                  "actual_reply_tokens": [
+                    400,
+                    254,
+                    241,
+                    249,
+                    400,
+                    284,
+                    238,
+                    335,
+                    251,
+                    258
+                  ]
+                }
+              ]
+            },
+            "2048": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0024518966674804688,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.2889279299415648,
+                  "slowest_tps": 131.06039833311974,
+                  "recalled": 10,
+                  "capped": 4,
+                  "actual_reply_tokens": [
+                    253,
+                    371,
+                    340,
+                    364,
+                    197,
+                    400,
+                    400,
+                    400,
+                    239,
+                    400
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0020151138305664062,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.2902334090322256,
+                  "slowest_tps": 134.46766651587853,
+                  "recalled": 10,
+                  "capped": 6,
+                  "actual_reply_tokens": [
+                    400,
+                    353,
+                    362,
+                    400,
+                    400,
+                    400,
+                    287,
+                    228,
+                    400,
+                    400
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0023500919342041016,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.2877058549784124,
+                  "slowest_tps": 128.87588462383206,
+                  "recalled": 10,
+                  "capped": 6,
+                  "actual_reply_tokens": [
+                    253,
+                    400,
+                    400,
+                    243,
+                    400,
+                    318,
+                    313,
+                    400,
+                    400,
+                    400
+                  ]
+                }
+              ]
+            },
+            "4096": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.002422809600830078,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.6959468149580061,
+                  "slowest_tps": 99.7947349376612,
+                  "recalled": 10,
+                  "capped": 2,
+                  "actual_reply_tokens": [
+                    313,
+                    183,
+                    400,
+                    212,
+                    400,
+                    253,
+                    334,
+                    305,
+                    241,
+                    270
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.002941131591796875,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.6897396766580641,
+                  "slowest_tps": 101.73431800665146,
+                  "recalled": 10,
+                  "capped": 3,
+                  "actual_reply_tokens": [
+                    278,
+                    400,
+                    240,
+                    368,
+                    400,
+                    400,
+                    243,
+                    246,
+                    256,
+                    231
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.003206968307495117,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.6784027107059956,
+                  "slowest_tps": 107.7016258938746,
+                  "recalled": 10,
+                  "capped": 2,
+                  "actual_reply_tokens": [
+                    400,
+                    353,
+                    302,
+                    400,
+                    301,
+                    371,
+                    254,
+                    245,
+                    292,
+                    240
+                  ]
+                }
+              ]
+            },
+            "8192": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0026454925537109375,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 1.6340192100033164,
+                  "slowest_tps": 70.3533538564028,
+                  "recalled": 10,
+                  "capped": 2,
+                  "actual_reply_tokens": [
+                    400,
+                    282,
+                    279,
+                    356,
+                    242,
+                    229,
+                    275,
+                    400,
+                    381,
+                    209
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0027468204498291016,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 1.6201390107162297,
+                  "slowest_tps": 61.284736386092646,
+                  "recalled": 10,
+                  "capped": 5,
+                  "actual_reply_tokens": [
+                    400,
+                    400,
+                    369,
+                    306,
+                    400,
+                    400,
+                    173,
+                    400,
+                    247,
+                    214
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0038759708404541016,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 1.6052093571051955,
+                  "slowest_tps": 71.34071081850558,
+                  "recalled": 10,
+                  "capped": 2,
+                  "actual_reply_tokens": [
+                    245,
+                    296,
+                    224,
+                    210,
+                    302,
+                    232,
+                    400,
+                    311,
+                    245,
+                    400
+                  ]
+                }
+              ]
+            },
+            "16384": {
+              "status": "fail",
+              "repetitions": [
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.0033752918243408203,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 4.0548094511032104,
+                  "slowest_tps": 42.980621635071856,
+                  "recalled": 10,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    213,
+                    330,
+                    344,
+                    307,
+                    200,
+                    323,
+                    338,
+                    234,
+                    287,
+                    400
+                  ]
+                },
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.0048770904541015625,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 4.0683728493750095,
+                  "slowest_tps": 45.94260817137698,
+                  "recalled": 10,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    400,
+                    293,
+                    301,
+                    200,
+                    343,
+                    306,
+                    251,
+                    347,
+                    239,
+                    316
+                  ]
+                },
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.004027843475341797,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 4.067811980843544,
+                  "slowest_tps": 42.09856148381249,
+                  "recalled": 10,
+                  "capped": 2,
+                  "actual_reply_tokens": [
+                    345,
+                    285,
+                    400,
+                    171,
+                    272,
+                    260,
+                    269,
+                    334,
+                    278,
+                    400
+                  ]
+                }
+              ]
+            },
+            "24576": {
+              "status": "untested",
+              "repetitions": []
+            },
+            "32768": {
+              "status": "untested",
+              "repetitions": []
+            }
+          }
+        },
+        "20": {
+          "tested_window": null,
+          "highest_individually_verified_window": 4096,
+          "timing_window": 4096,
+          "usable_input_tokens": null,
+          "reply_reserve": 400,
+          "tiers": {
+            "1024": {
+              "status": "fail",
+              "repetitions": [
+                {
+                  "passed": false,
+                  "service_pass": true,
+                  "arrival_span_s": 0.004643678665161133,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": false,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.2325678337365389,
+                  "slowest_tps": 132.29113136878829,
+                  "recalled": 19,
+                  "capped": 13,
+                  "actual_reply_tokens": [
+                    273,
+                    400,
+                    392,
+                    241,
+                    261,
+                    255,
+                    400,
+                    212,
+                    400,
+                    400,
+                    391,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400,
+                    400
+                  ]
+                },
+                {
+                  "passed": false,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0035381317138671875,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": false,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.21700751315802336,
+                  "slowest_tps": 127.71013724903173,
+                  "recalled": 18,
+                  "capped": 7,
+                  "actual_reply_tokens": [
+                    270,
+                    228,
+                    400,
+                    266,
+                    370,
+                    288,
+                    400,
+                    400,
+                    338,
+                    373,
+                    238,
+                    400,
+                    299,
+                    400,
+                    400,
+                    263,
+                    400,
+                    228,
+                    246,
+                    270
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.003454923629760742,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.22238845704123378,
+                  "slowest_tps": 123.27825111672425,
+                  "recalled": 20,
+                  "capped": 11,
+                  "actual_reply_tokens": [
+                    400,
+                    243,
+                    400,
+                    339,
+                    255,
+                    300,
+                    333,
+                    400,
+                    400,
+                    400,
+                    269,
+                    400,
+                    400,
+                    400,
+                    191,
+                    265,
+                    254,
+                    400,
+                    400,
+                    400
+                  ]
+                }
+              ]
+            },
+            "2048": {
+              "status": "fail",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0034608840942382812,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.5802534963004291,
+                  "slowest_tps": 99.68929708273481,
+                  "recalled": 20,
+                  "capped": 10,
+                  "actual_reply_tokens": [
+                    400,
+                    400,
+                    400,
+                    205,
+                    188,
+                    400,
+                    400,
+                    400,
+                    400,
+                    353,
+                    284,
+                    228,
+                    379,
+                    289,
+                    400,
+                    400,
+                    400,
+                    353,
+                    244,
+                    277
+                  ]
+                },
+                {
+                  "passed": false,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0036973953247070312,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": false,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.580424880143255,
+                  "slowest_tps": 105.96736191920809,
+                  "recalled": 19,
+                  "capped": 10,
+                  "actual_reply_tokens": [
+                    242,
+                    400,
+                    324,
+                    264,
+                    192,
+                    307,
+                    400,
+                    400,
+                    270,
+                    400,
+                    400,
+                    317,
+                    313,
+                    400,
+                    400,
+                    178,
+                    400,
+                    400,
+                    307,
+                    400
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.003877401351928711,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.569756758864969,
+                  "slowest_tps": 100.24389032828631,
+                  "recalled": 20,
+                  "capped": 7,
+                  "actual_reply_tokens": [
+                    269,
+                    224,
+                    400,
+                    400,
+                    228,
+                    191,
+                    400,
+                    400,
+                    296,
+                    303,
+                    400,
+                    234,
+                    356,
+                    237,
+                    400,
+                    333,
+                    246,
+                    254,
+                    400,
+                    247
+                  ]
+                }
+              ]
+            },
+            "4096": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.004980802536010742,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 1.3833105135709047,
+                  "slowest_tps": 67.91289544660874,
+                  "recalled": 20,
+                  "capped": 4,
+                  "actual_reply_tokens": [
+                    226,
+                    400,
+                    324,
+                    314,
+                    257,
+                    390,
+                    261,
+                    298,
+                    284,
+                    400,
+                    400,
+                    315,
+                    258,
+                    231,
+                    287,
+                    326,
+                    253,
+                    400,
+                    239,
+                    257
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.004251956939697266,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 1.392876642756164,
+                  "slowest_tps": 73.10598825102079,
+                  "recalled": 20,
+                  "capped": 3,
+                  "actual_reply_tokens": [
+                    265,
+                    378,
+                    400,
+                    400,
+                    328,
+                    310,
+                    257,
+                    307,
+                    331,
+                    259,
+                    247,
+                    233,
+                    278,
+                    400,
+                    273,
+                    207,
+                    251,
+                    253,
+                    209,
+                    395
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.006716489791870117,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 1.388953398913145,
+                  "slowest_tps": 74.38101632453385,
+                  "recalled": 20,
+                  "capped": 4,
+                  "actual_reply_tokens": [
+                    400,
+                    246,
+                    223,
+                    298,
+                    246,
+                    400,
+                    296,
+                    305,
+                    248,
+                    400,
+                    275,
+                    312,
+                    306,
+                    300,
+                    300,
+                    238,
+                    383,
+                    178,
+                    269,
+                    400
+                  ]
+                }
+              ]
+            },
+            "8192": {
+              "status": "fail",
+              "repetitions": [
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.0055501461029052734,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 3.3244979358278215,
+                  "slowest_tps": 41.25704216863985,
+                  "recalled": 20,
+                  "capped": 2,
+                  "actual_reply_tokens": [
+                    250,
+                    400,
+                    217,
+                    245,
+                    233,
+                    288,
+                    217,
+                    147,
+                    237,
+                    221,
+                    254,
+                    233,
+                    197,
+                    226,
+                    400,
+                    309,
+                    297,
+                    372,
+                    288,
+                    258
+                  ]
+                },
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.006194114685058594,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 3.337146893143654,
+                  "slowest_tps": 39.412199864084414,
+                  "recalled": 20,
+                  "capped": 3,
+                  "actual_reply_tokens": [
+                    171,
+                    293,
+                    341,
+                    331,
+                    352,
+                    250,
+                    134,
+                    312,
+                    285,
+                    212,
+                    237,
+                    245,
+                    400,
+                    233,
+                    246,
+                    400,
+                    400,
+                    314,
+                    254,
+                    240
+                  ]
+                },
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.005550384521484375,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 3.3156816489063203,
+                  "slowest_tps": 37.48397779762292,
+                  "recalled": 20,
+                  "capped": 2,
+                  "actual_reply_tokens": [
+                    250,
+                    172,
+                    260,
+                    323,
+                    248,
+                    287,
+                    294,
+                    194,
+                    199,
+                    263,
+                    336,
+                    219,
+                    221,
+                    212,
+                    192,
+                    364,
+                    400,
+                    222,
+                    400,
+                    347
+                  ]
+                }
+              ]
+            },
+            "16384": {
+              "status": "untested",
+              "repetitions": []
+            },
+            "24576": {
+              "status": "untested",
+              "repetitions": []
+            },
+            "32768": {
+              "status": "untested",
+              "repetitions": []
+            }
+          }
+        }
+      }
+    },
+    "w4a8": {
+      "configuration": {
+        "deployment": "Qwen2.5-14B-Instruct TRT-LLM W4A8",
+        "model_window": 32768,
+        "tiers": [
+          1024,
+          2048,
+          4096,
+          8192,
+          16384,
+          24576,
+          32768
+        ],
+        "users": [
+          1,
+          5,
+          10,
+          20
+        ],
+        "reply_reserve": 400,
+        "repetitions": 3,
+        "max_ttft_s": 2.0,
+        "min_user_tps": 15.0,
+        "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+        "workload": "independent cold Czech service logs, simultaneous arrivals, retrieval and explanation"
+      },
+      "levels": {
+        "1": {
+          "tested_window": 8192,
+          "highest_individually_verified_window": 8192,
+          "timing_window": 8192,
+          "usable_input_tokens": 7792,
+          "reply_reserve": 400,
+          "tiers": {
+            "1024": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.06484047928825021,
+                  "slowest_tps": 72.48742090254329,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    320
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.05986719485372305,
+                  "slowest_tps": 72.42759691476054,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    381
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.06012996891513467,
+                  "slowest_tps": 72.44097394131838,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    376
+                  ]
+                }
+              ]
+            },
+            "2048": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.16043118806555867,
+                  "slowest_tps": 70.47991677015692,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    379
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.16296589002013206,
+                  "slowest_tps": 70.45676068155926,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    379
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.158606908749789,
+                  "slowest_tps": 70.46434909898278,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    376
+                  ]
+                }
+              ]
+            },
+            "4096": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.38079186901450157,
+                  "slowest_tps": 67.07750299756734,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    327
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.38502626214176416,
+                  "slowest_tps": 67.04507823087475,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    377
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.385026881005615,
+                  "slowest_tps": 67.03663829117501,
+                  "recalled": 1,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    400
+                  ]
+                }
+              ]
+            },
+            "8192": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.9721902720630169,
+                  "slowest_tps": 61.253745553523906,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    328
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.9665796193294227,
+                  "slowest_tps": 61.22211709467518,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    354
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.9646962168626487,
+                  "slowest_tps": 61.19248603767922,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    378
+                  ]
+                }
+              ]
+            },
+            "16384": {
+              "status": "fail",
+              "repetitions": [
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 2.462323831859976,
+                  "slowest_tps": 52.107970952723754,
+                  "recalled": 1,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    400
+                  ]
+                },
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 2.462497616186738,
+                  "slowest_tps": 52.096261886590085,
+                  "recalled": 1,
+                  "capped": 0,
+                  "actual_reply_tokens": [
+                    329
+                  ]
+                },
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.0,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 2.4693089709617198,
+                  "slowest_tps": 52.10352467335979,
+                  "recalled": 1,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    400
+                  ]
+                }
+              ]
+            },
+            "24576": {
+              "status": "untested",
+              "repetitions": []
+            },
+            "32768": {
+              "status": "untested",
+              "repetitions": []
+            }
+          }
+        },
+        "5": {
+          "tested_window": 2048,
+          "highest_individually_verified_window": 2048,
+          "timing_window": 2048,
+          "usable_input_tokens": 1648,
+          "reply_reserve": 400,
+          "tiers": {
+            "1024": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0013325214385986328,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.291535209864378,
+                  "slowest_tps": 58.02208431228163,
+                  "recalled": 5,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    378,
+                    379,
+                    400,
+                    325,
+                    352
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0008807182312011719,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.2912760800682008,
+                  "slowest_tps": 58.96830521409191,
+                  "recalled": 5,
+                  "capped": 2,
+                  "actual_reply_tokens": [
+                    322,
+                    400,
+                    362,
+                    400,
+                    348
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0017483234405517578,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.2909619277343154,
+                  "slowest_tps": 60.27933230270744,
+                  "recalled": 5,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    265,
+                    339,
+                    400,
+                    300,
+                    306
+                  ]
+                }
+              ]
+            },
+            "2048": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0010998249053955078,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.8316321279853582,
+                  "slowest_tps": 49.81681218261777,
+                  "recalled": 5,
+                  "capped": 2,
+                  "actual_reply_tokens": [
+                    368,
+                    371,
+                    400,
+                    400,
+                    350
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0013167858123779297,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.8366352021694183,
+                  "slowest_tps": 49.23533425894468,
+                  "recalled": 5,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    343,
+                    400,
+                    392,
+                    381,
+                    328
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0008938312530517578,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.8331650099717081,
+                  "slowest_tps": 50.81089973117885,
+                  "recalled": 5,
+                  "capped": 3,
+                  "actual_reply_tokens": [
+                    290,
+                    400,
+                    344,
+                    400,
+                    400
+                  ]
+                }
+              ]
+            },
+            "4096": {
+              "status": "fail",
+              "repetitions": [
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.001112222671508789,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 2.0488883410580456,
+                  "slowest_tps": 37.3141247614054,
+                  "recalled": 5,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    324,
+                    379,
+                    389,
+                    363,
+                    400
+                  ]
+                },
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.001043081283569336,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 2.04231513524428,
+                  "slowest_tps": 38.69915685404002,
+                  "recalled": 5,
+                  "capped": 3,
+                  "actual_reply_tokens": [
+                    393,
+                    400,
+                    355,
+                    400,
+                    400
+                  ]
+                },
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.0011286735534667969,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 2.043725908268243,
+                  "slowest_tps": 40.073694767159985,
+                  "recalled": 5,
+                  "capped": 1,
+                  "actual_reply_tokens": [
+                    349,
+                    350,
+                    331,
+                    342,
+                    400
+                  ]
+                }
+              ]
+            },
+            "8192": {
+              "status": "untested",
+              "repetitions": []
+            },
+            "16384": {
+              "status": "untested",
+              "repetitions": []
+            },
+            "24576": {
+              "status": "untested",
+              "repetitions": []
+            },
+            "32768": {
+              "status": "untested",
+              "repetitions": []
+            }
+          }
+        },
+        "10": {
+          "tested_window": 2048,
+          "highest_individually_verified_window": 2048,
+          "timing_window": 2048,
+          "usable_input_tokens": 1648,
+          "reply_reserve": 400,
+          "tiers": {
+            "1024": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0024123191833496094,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.5918355649337173,
+                  "slowest_tps": 51.88550673465714,
+                  "recalled": 10,
+                  "capped": 5,
+                  "actual_reply_tokens": [
+                    355,
+                    400,
+                    400,
+                    304,
+                    396,
+                    400,
+                    400,
+                    400,
+                    322,
+                    382
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0021071434020996094,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.5946573368273675,
+                  "slowest_tps": 52.00594924390853,
+                  "recalled": 10,
+                  "capped": 4,
+                  "actual_reply_tokens": [
+                    400,
+                    380,
+                    344,
+                    354,
+                    395,
+                    318,
+                    400,
+                    400,
+                    333,
+                    400
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.002515077590942383,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 0.5886165890842676,
+                  "slowest_tps": 51.12745841549968,
+                  "recalled": 10,
+                  "capped": 3,
+                  "actual_reply_tokens": [
+                    400,
+                    400,
+                    400,
+                    323,
+                    362,
+                    376,
+                    293,
+                    392,
+                    377,
+                    397
+                  ]
+                }
+              ]
+            },
+            "2048": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0025691986083984375,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 1.6952162804082036,
+                  "slowest_tps": 40.17134794620385,
+                  "recalled": 10,
+                  "capped": 6,
+                  "actual_reply_tokens": [
+                    400,
+                    400,
+                    296,
+                    383,
+                    400,
+                    400,
+                    331,
+                    400,
+                    400,
+                    318
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0037000179290771484,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 1.6993331871926785,
+                  "slowest_tps": 40.320303419458995,
+                  "recalled": 10,
+                  "capped": 3,
+                  "actual_reply_tokens": [
+                    400,
+                    394,
+                    380,
+                    400,
+                    292,
+                    374,
+                    384,
+                    305,
+                    339,
+                    400
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.002744436264038086,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 1.6974013592116535,
+                  "slowest_tps": 38.08975876536884,
+                  "recalled": 10,
+                  "capped": 4,
+                  "actual_reply_tokens": [
+                    381,
+                    400,
+                    306,
+                    400,
+                    363,
+                    286,
+                    400,
+                    387,
+                    347,
+                    400
+                  ]
+                }
+              ]
+            },
+            "4096": {
+              "status": "fail",
+              "repetitions": [
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.0024051666259765625,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 4.192397018894553,
+                  "slowest_tps": 26.954639824435738,
+                  "recalled": 10,
+                  "capped": 7,
+                  "actual_reply_tokens": [
+                    400,
+                    347,
+                    400,
+                    400,
+                    400,
+                    400,
+                    384,
+                    400,
+                    307,
+                    400
+                  ]
+                },
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.002727508544921875,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 4.179408589377999,
+                  "slowest_tps": 25.117123586722908,
+                  "recalled": 10,
+                  "capped": 4,
+                  "actual_reply_tokens": [
+                    400,
+                    317,
+                    350,
+                    341,
+                    400,
+                    378,
+                    400,
+                    400,
+                    364,
+                    327
+                  ]
+                },
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.0032999515533447266,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": false,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 4.159578782971948,
+                  "slowest_tps": 25.761631490475214,
+                  "recalled": 9,
+                  "capped": 5,
+                  "actual_reply_tokens": [
+                    327,
+                    400,
+                    400,
+                    400,
+                    394,
+                    343,
+                    400,
+                    400,
+                    367,
+                    316
+                  ]
+                }
+              ]
+            },
+            "8192": {
+              "status": "untested",
+              "repetitions": []
+            },
+            "16384": {
+              "status": "untested",
+              "repetitions": []
+            },
+            "24576": {
+              "status": "untested",
+              "repetitions": []
+            },
+            "32768": {
+              "status": "untested",
+              "repetitions": []
+            }
+          }
+        },
+        "20": {
+          "tested_window": 1024,
+          "highest_individually_verified_window": 1024,
+          "timing_window": 1024,
+          "usable_input_tokens": 624,
+          "reply_reserve": 400,
+          "tiers": {
+            "1024": {
+              "status": "pass",
+              "repetitions": [
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0050067901611328125,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 1.196665964089334,
+                  "slowest_tps": 40.55946943212175,
+                  "recalled": 20,
+                  "capped": 5,
+                  "actual_reply_tokens": [
+                    347,
+                    390,
+                    353,
+                    359,
+                    400,
+                    289,
+                    385,
+                    384,
+                    377,
+                    400,
+                    301,
+                    333,
+                    321,
+                    352,
+                    400,
+                    345,
+                    400,
+                    301,
+                    400,
+                    364
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.004384756088256836,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 1.199571177829057,
+                  "slowest_tps": 42.02380699586643,
+                  "recalled": 20,
+                  "capped": 11,
+                  "actual_reply_tokens": [
+                    350,
+                    282,
+                    365,
+                    400,
+                    368,
+                    400,
+                    400,
+                    362,
+                    391,
+                    400,
+                    400,
+                    383,
+                    400,
+                    400,
+                    321,
+                    400,
+                    400,
+                    307,
+                    400,
+                    400
+                  ]
+                },
+                {
+                  "passed": true,
+                  "service_pass": true,
+                  "arrival_span_s": 0.0051670074462890625,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": true,
+                    "decode": true
+                  },
+                  "ttft_p95": 1.2038097917102277,
+                  "slowest_tps": 42.157089174051464,
+                  "recalled": 20,
+                  "capped": 11,
+                  "actual_reply_tokens": [
+                    323,
+                    400,
+                    371,
+                    349,
+                    400,
+                    400,
+                    380,
+                    400,
+                    302,
+                    400,
+                    400,
+                    400,
+                    335,
+                    400,
+                    400,
+                    400,
+                    374,
+                    400,
+                    354,
+                    368
+                  ]
+                }
+              ]
+            },
+            "2048": {
+              "status": "fail",
+              "repetitions": [
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.004622459411621094,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 3.442097323946655,
+                  "slowest_tps": 27.790197206392808,
+                  "recalled": 20,
+                  "capped": 9,
+                  "actual_reply_tokens": [
+                    400,
+                    361,
+                    389,
+                    400,
+                    328,
+                    400,
+                    343,
+                    400,
+                    400,
+                    388,
+                    376,
+                    400,
+                    389,
+                    312,
+                    326,
+                    400,
+                    400,
+                    400,
+                    320,
+                    285
+                  ]
+                },
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.004310131072998047,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 3.4208275391720235,
+                  "slowest_tps": 28.42399405514688,
+                  "recalled": 20,
+                  "capped": 8,
+                  "actual_reply_tokens": [
+                    362,
+                    400,
+                    358,
+                    400,
+                    400,
+                    400,
+                    323,
+                    400,
+                    344,
+                    363,
+                    395,
+                    302,
+                    351,
+                    297,
+                    400,
+                    400,
+                    400,
+                    341,
+                    354,
+                    322
+                  ]
+                },
+                {
+                  "passed": false,
+                  "service_pass": false,
+                  "arrival_span_s": 0.005584239959716797,
+                  "checks": {
+                    "complete_batch": true,
+                    "token_counts": true,
+                    "completed": true,
+                    "recall": true,
+                    "ttft": false,
+                    "decode": true
+                  },
+                  "ttft_p95": 3.3992917956784368,
+                  "slowest_tps": 26.349326504128197,
+                  "recalled": 20,
+                  "capped": 9,
+                  "actual_reply_tokens": [
+                    333,
+                    400,
+                    382,
+                    345,
+                    400,
+                    352,
+                    400,
+                    333,
+                    400,
+                    331,
+                    400,
+                    353,
+                    400,
+                    365,
+                    395,
+                    400,
+                    400,
+                    388,
+                    400,
+                    314
+                  ]
+                }
+              ]
+            },
+            "4096": {
+              "status": "untested",
+              "repetitions": []
+            },
+            "8192": {
+              "status": "untested",
+              "repetitions": []
+            },
+            "16384": {
+              "status": "untested",
+              "repetitions": []
+            },
+            "24576": {
+              "status": "untested",
+              "repetitions": []
+            },
+            "32768": {
+              "status": "untested",
+              "repetitions": []
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 [Assignment expectations and delivery evidence](openspec/specs/inference-evaluation/deliverables.md)
 
+[Browse the evaluation reports, model comparisons and visual guides](reports/README.md)
+
 A reproducible one-L40S experiment for chat, growing agent histories and offline quality scoring. The local OpenAI-compatible endpoint serves Qwen2.5-1.5B-Instruct at a fixed revision in BF16. The experiment compares four vLLM configurations with the same model, prompts, seeds and GPU budget.
 
 ## Measured result
