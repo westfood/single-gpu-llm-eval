@@ -1,0 +1,50 @@
+{"id": "cs_m01", "typ": "cs_math", "prompt": "Karel má 24 jablek. Třetinu rozdá kamarádům a ze zbytku upeče koláč, na který spotřebuje 6 jablek. Kolik jablek mu zbyde? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 10}
+{"id": "cs_m02", "typ": "cs_math", "prompt": "Vlak vyjel v 7:45 a do cíle dojel v 10:15. Jak dlouho jel v minutách? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 150}
+{"id": "cs_m03", "typ": "cs_math", "prompt": "Kniha stojí 280 Kč. V akci je zlevněna o 25 %. Kolik Kč zaplatíme za dvě takové knihy? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 420}
+{"id": "cs_m04", "typ": "cs_math", "prompt": "Obdélníkový pozemek má délku 35 metrů a šířku 18 metrů. Kolik metrů pletiva je potřeba na oplocení celého pozemku? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 106}
+{"id": "cs_m05", "typ": "cs_math", "prompt": "V krabici je 5 řad po 12 vajíčkách. Devět vajíček se rozbilo. Kolik zbylo celých vajíček? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 51}
+{"id": "cs_m06", "typ": "cs_math", "prompt": "Petra spoří 150 Kč týdně. Za kolik týdnů našetří na kolo za 3 000 Kč? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 20}
+{"id": "cs_m07", "typ": "cs_math", "prompt": "Auto spotřebuje 6 litrů na 100 km. Kolik litrů spotřebuje na cestě dlouhé 450 km? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 27}
+{"id": "cs_m08", "typ": "cs_math", "prompt": "Třída má 25 žáků, z toho je 15 dívek. Kolik procent třídy tvoří chlapci? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 40}
+{"id": "cs_m09", "typ": "cs_math", "prompt": "Za 3 kg brambor jsme zaplatili 87 Kč. Kolik Kč bychom zaplatili za 5 kg? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 145}
+{"id": "cs_m10", "typ": "cs_math", "prompt": "Jana je o 6 let starší než její bratr. Za 4 roky jim bude dohromady 30 let. Kolik let je Janě nyní? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 14}
+{"id": "cs_m11", "typ": "cs_math", "prompt": "Cyklista jede průměrnou rychlostí 18 km/h. Kolik kilometrů ujede za 2 hodiny a 30 minut? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 45}
+{"id": "cs_m12", "typ": "cs_math", "prompt": "V obchodě mají 3 druhy zmrzliny po 25 Kč za kopeček a 2 druhy po 32 Kč za kopeček. Kolik Kč zaplatíme, koupíme-li od každého druhu jeden kopeček? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 139}
+{"id": "cs_m13", "typ": "cs_math", "prompt": "Nádrž pojme 240 litrů a je zaplněna ze tří pětin. Kolik litrů vody je třeba doplnit, aby byla plná? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 96}
+{"id": "cs_m14", "typ": "cs_math", "prompt": "Součet tří po sobě jdoucích přirozených čísel je 72. Které z nich je největší? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 25}
+{"id": "cs_m15", "typ": "cs_math", "prompt": "Firma vyplatila 12 zaměstnancům prémii po 4 500 Kč. Kolik Kč vyplatila celkem? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 54000}
+{"id": "cs_m16", "typ": "cs_math", "prompt": "Čtverec má obsah 144 cm². Jaký je jeho obvod v centimetrech? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 48}
+{"id": "cs_m17", "typ": "cs_math", "prompt": "Eva přečetla třetinu knihy a ještě 40 stran. Zbývá jí přečíst 60 stran. Kolik stran má kniha? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 150}
+{"id": "cs_m18", "typ": "cs_math", "prompt": "Stroj vyrobí 40 součástek za hodinu. Kolik součástek vyrobí za 8hodinovou směnu, pokud první hodinu pracuje jen na polovinu výkonu? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 300}
+{"id": "cs_m19", "typ": "cs_math", "prompt": "Hotel má 14 pokojů po třech lůžkách a 9 pokojů po dvou lůžkách. Kolik hostů se může ubytovat najednou? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 60}
+{"id": "cs_m20", "typ": "cs_math", "prompt": "Cena trička po slevě 20 % je 360 Kč. Kolik Kč stálo tričko před slevou? Na konci uveď výsledek ve tvaru „Odpověď: <číslo>“.", "expected": 450}
+{"id": "cs_i01", "typ": "jen_cislo", "prompt": "Napiš číslo, které je součtem 17 a 26. Odpověz pouze číslem bez dalšího textu.", "expected": 43}
+{"id": "cs_i02", "typ": "radky_pomlcka", "n": 3, "prompt": "Vyjmenuj právě tři české řeky, každou na samostatném řádku začínajícím pomlčkou a mezerou. Nepiš nic jiného."}
+{"id": "cs_i03", "typ": "velka_pismena", "prompt": "Napiš jednu větu o Praze. Celá odpověď musí být psána velkými písmeny."}
+{"id": "cs_i04", "typ": "obsahuje_vsechna", "slova": ["déšť", "vítr"], "prompt": "Napiš jednu českou větu o počasí a použij v ní slova „déšť“ a „vítr“."}
+{"id": "cs_i05", "typ": "max_slov", "n": 20, "prompt": "Popiš v nejvýše 20 slovech, co je router."}
+{"id": "cs_i06", "typ": "json_klice", "klice": ["jmeno", "vek"], "prompt": "Vrať JSON objekt s právě dvěma klíči „jmeno“ a „vek“ pro fiktivní osobu. Vrať pouze JSON, bez dalšího textu."}
+{"id": "cs_i07", "typ": "odstavce_hvezdy", "n": 2, "prompt": "Napiš dva krátké odstavce o kávě. Odstavce odděl samostatným řádkem obsahujícím pouze tři hvězdičky (***)."}
+{"id": "cs_i08", "typ": "zacina_konci", "zacatek": "Dobrý", "konec": "nashledanou", "prompt": "Napiš krátký pozdrav, který začíná slovem „Dobrý“ a končí slovem „nashledanou“ (bez tečky na konci)."}
+{"id": "cs_i09", "typ": "neobsahuje", "slova": ["síť", "sítě", "sítí", "síti", "sítích"], "prompt": "Vysvětli v několika větách, co je firewall, aniž bys použil slovo „síť“ v jakémkoli tvaru."}
+{"id": "cs_i10", "typ": "jedno_slovo", "expected": "Praha", "prompt": "Odpověz jedním slovem: Jaké je hlavní město České republiky?"}
+{"id": "cs_i11", "typ": "radky_pomlcka", "n": 5, "prompt": "Napiš právě pět tipů, jak ušetřit energii. Každý tip na samostatném řádku začínajícím pomlčkou a mezerou. Nepiš nic jiného."}
+{"id": "cs_i12", "typ": "carky_polozky", "n": 7, "prompt": "Vyjmenuj dny v týdnu oddělené čárkou. Vše napiš na jeden řádek a nepoužij žádná čísla."}
+{"id": "cs_i13", "typ": "nadpis_a_radky", "n": 2, "prompt": "Napiš nadpis uzavřený ve dvojitých hvězdičkách, například **Nadpis**, a pod ním jednu větu o lese. Celá odpověď má mít právě dva řádky."}
+{"id": "cs_i14", "typ": "email_cz", "prompt": "Napiš jednu e-mailovou adresu ve formátu jmeno@domena.cz a nic dalšího."}
+{"id": "cs_i15", "typ": "presne", "prijmout": ["dobré ráno", "dobre rano"], "prompt": "Přelož do češtiny: „Good morning“. Odpověz pouze překladem."}
+{"id": "cs_i16", "typ": "presne", "prijmout": ["1 2 3 4 5"], "prompt": "Vypiš čísla od 1 do 5 oddělená mezerou. Nepiš nic jiného."}
+{"id": "cs_i17", "typ": "bez_carky", "prompt": "Odpověz jednou větou, která neobsahuje žádnou čárku, proč je obloha modrá."}
+{"id": "cs_i18", "typ": "pocet_vyskytu", "slovo": "server", "n": 2, "prompt": "Napiš krátký text o datovém centru, ve kterém se slovo „server“ (přesně v tomto tvaru) vyskytne právě dvakrát."}
+{"id": "cs_i19", "typ": "max_vet_otaznik", "n": 3, "prompt": "Napiš text o nejvýše třech větách o zdravém spánku a ukonči ho otazníkem."}
+{"id": "cs_i20", "typ": "presne", "prijmout": ["odpověď: ne", "odpoved: ne"], "prompt": "Odpověz přesně ve tvaru „Odpověď: ANO“ nebo „Odpověď: NE“. Je Brno větší město než Praha?"}
+{"id": "cs_z01", "typ": "obsahuje_nektere", "prijmout": ["vltava"], "prompt": "Která řeka protéká Prahou? Odpověz stručně, nejvýše jednou větou."}
+{"id": "cs_z02", "typ": "obsahuje_nektere", "prijmout": ["sněžka"], "prompt": "Jak se jmenuje nejvyšší hora České republiky? Odpověz stručně, nejvýše jednou větou."}
+{"id": "cs_z03", "typ": "obsahuje_nektere", "prijmout": ["1993"], "prompt": "V jakém roce vznikla samostatná Česká republika? Odpověz stručně, nejvýše jednou větou."}
+{"id": "cs_z04", "typ": "obsahuje_nektere", "prijmout": ["čapek"], "prompt": "Kdo napsal drama R.U.R.? Odpověz stručně, nejvýše jednou větou."}
+{"id": "cs_z05", "typ": "obsahuje_nektere", "prijmout": ["brno"], "prompt": "Jak se jmenuje největší město Moravy? Odpověz stručně, nejvýše jednou větou."}
+{"id": "cs_z06", "typ": "obsahuje_nektere", "prijmout": ["h2o", "h₂o"], "prompt": "Jaký je chemický vzorec vody? Odpověz stručně, nejvýše jednou větou."}
+{"id": "cs_z07", "typ": "obsahuje_nektere", "prijmout": ["366"], "prompt": "Kolik dní má přestupný rok? Odpověz stručně, nejvýše jednou větou."}
+{"id": "cs_z08", "typ": "obsahuje_nektere", "prijmout": ["merkur"], "prompt": "Která planeta je nejblíže Slunci? Odpověz stručně, nejvýše jednou větou."}
+{"id": "cs_z09", "typ": "obsahuje_nektere", "prijmout": ["vídeň", "wien"], "prompt": "Jak se jmenuje hlavní město Rakouska? Odpověz stručně, nejvýše jednou větou."}
+{"id": "cs_z10", "typ": "obsahuje_nektere", "prijmout": ["varšava", "warszawa"], "prompt": "Jaké je hlavní město Polska? Odpověz stručně, nejvýše jednou větou."}

@@ -1,0 +1,9 @@
+{
+  "title": "Submitted chat, agent capacity and five quality benchmarks",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "bundle": "assignment/bundle",
+  "serving_lock": "scripts/serving.lock",
+  "weight_directory": "weights",
+  "weight_check": "model.safetensors"
+}

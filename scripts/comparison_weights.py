@@ -12,6 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 CHECKPOINTS = {
+    "qwen35-moe": ("cyankiwi/Qwen3.6-35B-A3B-AWQ-4bit", "f1e8415c4f29508fe281da4e256df26573213bfd"),
     "14b-awq": ("Qwen2.5-14B-Instruct-AWQ", "539535859b135b0244c91f3e59816150c8056698"),
     "14b-bf16": ("Qwen2.5-14B-Instruct", "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8"),
     "1.5b-awq": (
@@ -86,7 +87,7 @@ def download_shard(url, path, size):
 def fetch(root, key, checkpoint=None):
     if checkpoint is None:
         model, rev = CHECKPOINTS[key]
-        repo = "Qwen/" + model
+        repo = model if "/" in model else "Qwen/" + model
     else:
         repo, rev = checkpoint
     dest = root / key

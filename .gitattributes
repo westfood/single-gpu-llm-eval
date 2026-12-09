@@ -1,0 +1,2 @@
+# The offline scorer verifies the original bytes, including line endings.
+test-suites/assignment/bundle/** -text

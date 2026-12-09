@@ -1,0 +1,10 @@
+{
+  "title": "Cold and cached Czech tool-use sessions with a quantized 35B model",
+  "model": "cyankiwi/Qwen3.6-35B-A3B-AWQ-4bit",
+  "revision": "f1e8415c4f29508fe281da4e256df26573213bfd",
+  "bundle": "assignment/bundle",
+  "serving_lock": "test-suites/czech-agents/serving.lock",
+  "reference_suite": "assignment",
+  "weight_directory": "qwen35-moe",
+  "weight_check": "provenance.json"
+}

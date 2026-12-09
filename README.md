@@ -6,6 +6,16 @@ At 16,000 starting tokens per agent, cold p95 rose to 19.46 s. Follow-ups with r
 
 **The December 7 assignment used Qwen2.5-1.5B-Instruct.** It served 20 agents on the supplied replay. The 35B follow-up tested independent Czech histories and tool calls. The three-page report explains which workload supports each result. [Assignment report](reports/report.pdf) · [Requirements and evidence](openspec/specs/inference-evaluation/deliverables.md) · [All reports and visual guides](reports/README.md)
 
+## Reproduce an evaluation
+
+| Location | Contents |
+| --- | --- |
+| [Test suites](test-suites/) | Assignment inputs and scorer, 35B Czech-agent workload, setup and run instructions |
+| [Evaluation outputs](eval-outputs/) | Published results by suite and the directory layout for new raw measurements and reports |
+| [Ansible playbook](infra/provision.yml) | Provision a fresh GPU host from a pinned Git revision |
+
+Run `./eval list` to discover suites and `./eval verify assignment` to verify the original bundle offline. On an idle GPU host, `./eval prepare assignment` installs the runtime and `./eval run assignment baseline-01` measures and reports into `eval-outputs/assignment/baseline-01/`. [35B workflow and reference runs](test-suites/README.md#execute-and-review)
+
 ## Submitted 1.5B result
 
 The confirmed targets are p95 first-token latency ≤ 2.0 s and ≥ 15.0 output tok/s for every user. The untuned 1.5B baseline met both through 10 sessions. Prefix caching reached **M = 20** on the L40S. It produced 569.2 output tokens/s with p95 time to first token of 1.50 s. The slowest session generated 36.4 tokens/s. All 20 sessions recalled the hidden value, while 25 of the 120 responses reached the 400-token cap.
@@ -21,9 +31,9 @@ All three reference quality runs scored 72.42%. The complete scorer under contin
 
 Across the configurations that passed unloaded quality, five sessions was the highest tested level where every reply finished below the cap and every session passed final recall. The smaller prefill budget reached that level with p95 first-token latency of 1.40 s and a slowest-session rate of 58.7 tok/s. The selected one-user chat results use the supplied Czech questions and disclose actual reply lengths.
 
-## Reproduce the submitted 1.5B experiment on the GPU host
+## Original hand-in commands for the submitted 1.5B experiment
 
-The target is Linux x86-64 with an NVIDIA L40S, a CUDA 12.8-compatible driver and Python 3.12. All files and processes belong to the invoking user. Put the **extracted private bundle** under `~/llm-eval/private/bundle/` and the repository under `~/llm-eval/src/`. The bundle directory should directly contain its checksum manifest, data, wheels, scorer and scenario builder. Use `EVAL_ROOT` to choose another working directory.
+The target is Linux x86-64 with an NVIDIA L40S, a CUDA 12.8-compatible driver and Python 3.12. All files and processes belong to the invoking user. For the original directory layout, copy `test-suites/assignment/bundle/` to `~/llm-eval/private/bundle/` and the repository under `~/llm-eval/src/`. The bundle directory should directly contain its checksum manifest, data, wheels, scorer and scenario builder. Use `EVAL_ROOT` to choose another working directory.
 
 ```bash
 cd ~/llm-eval/src
@@ -136,6 +146,6 @@ For the assignment hand-in, the original scenario generator and tool request liv
 
 The controlled tool-call envelopes replay the supplied log bodies as linked tool results. The model generates the six measured replies. Actual model-generated tool selection is checked in the separate smoke test. The full concurrent quality benchmark uses the original fixture encoding.
 
-Build the email hand-in with `python3 scripts/package.py . RUN BUNDLE DELIVERY NEW_ARCHIVE` from the committed source. Add `--working-tree` to capture local edits if needed. Verify it from a fresh extraction with `python3 -B source/scripts/validate_delivery.py . --bundle BUNDLE`. Use `--supplements` only for a separate research archive that also contains the custom client-writing and context tests. Keep private inputs and archives outside Git.
+Build the email hand-in with `python3 scripts/package.py . RUN BUNDLE DELIVERY NEW_ARCHIVE` from the committed source. Add `--working-tree` to capture local edits if needed. Verify it from a fresh extraction with `python3 -B source/scripts/validate_delivery.py . --bundle BUNDLE`. Use `--supplements` only for a separate research archive that also contains the custom client-writing and context tests. Local run archives and correspondence stay outside Git. The original test bundle is tracked under `test-suites/assignment/bundle/`.
 
 [Larger-model comparison plan](openspec/changes/refine-evaluation-protocol/larger-model-comparison.md) · [Acceptance criteria](openspec/changes/refine-evaluation-protocol/specs/inference-evaluation/spec.md) · [Experiment design](openspec/changes/refine-evaluation-protocol/design.md) · [Delivery checklist](openspec/changes/refine-evaluation-protocol/tasks.md)

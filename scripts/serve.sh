@@ -23,11 +23,21 @@ fi
 if [[ -n ${EVAL_QUANTIZATION:-} ]]; then
   extra+=(--quantization "$EVAL_QUANTIZATION")
 fi
+if [[ -n ${EVAL_ATTENTION_BACKEND:-} ]]; then
+  extra+=(--attention-backend "$EVAL_ATTENTION_BACKEND")
+fi
+if [[ -n ${EVAL_SCHEDULING_POLICY:-} ]]; then
+  extra+=(--scheduling-policy "$EVAL_SCHEDULING_POLICY")
+fi
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 VLLM_NO_USAGE_STATS=1
 export TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=2
 parser=hermes
 case "${EVAL_FAMILY:-qwen}" in
   qwen) ;;
+  qwen35-moe)
+    parser=qwen3_coder
+    extra+=(--reasoning-parser qwen3 --language-model-only --default-chat-template-kwargs '{"enable_thinking":false}')
+    ;;
   llama)
     parser=llama3_json
     extra+=(--chat-template "${EVAL_LLAMA_TEMPLATE:?set the pinned Llama 3.1 JSON tool template}")
@@ -44,9 +54,15 @@ case "${EVAL_FAMILY:-qwen}" in
 esac
 logging=(--disable-log-requests)
 if [[ -n ${EVAL_VLLM:-} ]]; then logging=(); fi
-exec "${EVAL_VLLM:-$root/runtime/serving/bin/vllm}" serve "${EVAL_WEIGHTS:-$root/runtime/weights}" \
+command=("${EVAL_VLLM:-$root/runtime/serving/bin/vllm}" serve "${EVAL_WEIGHTS:-$root/runtime/weights}" \
   --served-model-name local-model --host 127.0.0.1 --port "${EVAL_PORT:-8141}" \
   --dtype bfloat16 --max-model-len 32768 --gpu-memory-utilization 0.88 \
   --max-num-seqs "$sequences" --max-num-batched-tokens "$prefill" \
   --enable-chunked-prefill "${extra[@]}" --enable-auto-tool-choice --tool-call-parser "$parser" \
-  --generation-config vllm "${logging[@]}"
+  --generation-config vllm "${logging[@]}")
+if [[ ${EVAL_RECORD_LAUNCH:-0} == 1 ]]; then
+  printf 'Launch: ' >&2
+  printf '%q ' "${command[@]}" >&2
+  printf '\n' >&2
+fi
+exec "${command[@]}"

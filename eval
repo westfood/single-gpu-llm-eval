@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Discover evaluation suites, provision their runtimes and retain each run's evidence."""
+import argparse
+from contextlib import contextmanager
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+REPO = Path(__file__).resolve().parent
+SUITES = REPO / "test-suites"
+OUTPUTS = Path(os.environ.get("EVAL_OUTPUTS", REPO / "eval-outputs")).resolve()
+STATE = Path(os.environ.get("EVAL_STATE", REPO / ".eval-state")).resolve()
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write_json(path, data):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, sort_keys=True, indent=2) + "\n")
+    tmp.replace(path)
+
+
+def verify_bundle(bundle):
+    entries = (bundle / "SHA256SUMS").read_text().splitlines()
+    for entry in entries:
+        expected, name = entry.split("  ", 1)
+        if digest(bundle / name) != expected:
+            raise ValueError(f"Checksum mismatch: {bundle / name}")
+    return len(entries)
+
+
+@contextmanager
+def lock(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise ValueError(f"Another evaluation operation holds {path}") from None
+        yield
+
+
+def source_record(suite, bundle, spec):
+    files = [REPO / "eval", REPO / spec["serving_lock"], bundle / "SHA256SUMS",
+             suite / "suite.json", suite / "suite.sh"]
+    files.extend(sorted((REPO / "scripts").glob("*.py")))
+    files.extend(REPO / "scripts" / name for name in ("setup.sh", "serve.sh"))
+    # Use tracked source only, so unrelated local experiments do not affect a run.
+    tracked = set(subprocess.check_output(["git", "ls-files"], cwd=REPO, text=True).splitlines())
+    hashes = {str(f.relative_to(REPO)): digest(f) for f in files
+              if str(f.relative_to(REPO)) in tracked}
+    rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
+    return {"git_commit": rev, "source_sha256": hashes, "suite": suite.name,
+            "model": spec["model"], "model_revision": spec["revision"]}
+
+
+def dispatch(args, suite):
+    spec = json.loads((suite / "suite.json").read_text())
+    bundle = SUITES / spec["bundle"]
+    count = verify_bundle(bundle)
+    if args.command == "verify":
+        print(f"{suite.name}: {count} files match the supplied SHA256SUMS")
+        return
+    root = STATE / suite.name
+    env = {k: v for k, v in os.environ.items() if not k.startswith("EVAL_")}
+    env.update(EVAL_ROOT=str(root), EVAL_SERVING_LOCK=str(REPO / spec["serving_lock"]),
+               PYTHONDONTWRITEBYTECODE="1")
+    command = ["bash", str(suite / "suite.sh")]
+    def execute(action):
+        subprocess.run([*command, action], cwd=REPO, env=env, check=True)
+
+    record = source_record(suite, bundle, spec)
+    ready = root / "prepared.json"
+    if args.command == "prepare":
+        installed = root / "private/bundle"
+        model_directory = root / "runtime" / spec["weight_directory"]
+        expected = [root / "runtime/serving/bin/vllm", installed / ".venv/bin/python",
+                    model_directory / "config.json", model_directory / spec["weight_check"]]
+        if (ready.is_file() and json.loads(ready.read_text()) == record
+                and all(p.is_file() for p in expected)):
+            try:
+                verify_bundle(installed)
+            except (OSError, ValueError):
+                pass  # Restore missing or changed scorer inputs from the verified source.
+            else:
+                print("Already prepared")
+                return
+        ready.unlink(missing_ok=True)
+        shutil.copytree(bundle, installed, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        verify_bundle(installed)
+        execute("prepare")
+        write_json(ready, record)
+        print(f"Prepared {root}")
+        return
+
+    run = OUTPUTS / suite.name / args.run_id
+    env["EVAL_RUN"] = str(run)
+    if args.command == "report":
+        if not (run / "measurements").is_dir():
+            raise ValueError(f"Missing measurements in {run}")
+        with lock(run / ".lock"):
+            execute("report")
+        print(run / "report")
+        return
+
+    if not ready.is_file() or json.loads(ready.read_text())["source_sha256"] != record["source_sha256"]:
+        raise ValueError(f"Prepare this revision first: ./eval prepare {suite.name}")
+    verify_bundle(root / "private/bundle")
+    devices = subprocess.check_output(["nvidia-smi", "--query-compute-apps=pid",
+                                       "--format=csv,noheader,nounits"], text=True).strip()
+    if devices:
+        raise ValueError(f"GPU already has active compute processes: {devices}")
+    reference = spec.get("reference_suite")
+    if bool(args.reference_run) != bool(reference):
+        raise ValueError(f"{suite.name} requires --reference-run" if reference else
+                         f"{suite.name} does not use a reference run")
+    with lock(run / ".lock"):
+        sources = []
+        if reference:
+            directory = OUTPUTS / reference / args.reference_run / "measurements/quality"
+            sources = [directory / f"baseline-{i}.json" for i in (1, 2, 3)]
+            record["reference"] = {"suite": reference, "run": args.reference_run,
+                                   "sha256": {p.name: digest(p) for p in sources}}
+        meta = run / "run.json"
+        if meta.exists() and json.loads(meta.read_text()) != record:
+            raise ValueError("This run ID has different source or reference data. Choose a new ID.")
+        if not meta.exists() and (run / "measurements").exists():
+            raise ValueError("This directory already contains imported evidence. Choose a new ID.")
+        write_json(meta, record)
+        if sources:
+            (run / "references").mkdir(exist_ok=True)
+            for path in sources:
+                shutil.copyfile(path, run / "references" / path.name)
+        execute("run")
+        execute("report")
+        print(run / "report")
+
+
+def run_id(text):
+    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*", text):
+        raise argparse.ArgumentTypeError("Use a single run name containing letters, digits, dot, dash or underscore")
+    return text
+
+
+def main():
+    suites = {p.parent.name: p.parent for p in sorted(SUITES.glob("*/suite.json"))}
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("list")
+    for action in ("verify", "prepare", "run", "report"):
+        cmd = commands.add_parser(action)
+        cmd.add_argument("suite", choices=suites)
+        if action in ("run", "report"):
+            cmd.add_argument("run_id", type=run_id)
+        if action == "run":
+            cmd.add_argument("--reference-run", type=run_id)
+    args = parser.parse_args()
+    if args.command == "list":
+        for name, folder in suites.items():
+            print(f"{name:16} {json.loads((folder / 'suite.json').read_text())['title']}")
+        return
+    if args.command in ("prepare", "run"):
+        with lock(Path.home() / ".cache/single-gpu-llm-eval/device.lock"):
+            dispatch(args, suites[args.suite])
+    else:
+        dispatch(args, suites[args.suite])
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        sys.exit(str(exc))

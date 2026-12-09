@@ -1,0 +1,41 @@
+---
+- name: Provision a single-GPU evaluation workspace
+  hosts: gpu
+  gather_facts: true
+  vars:
+    checkout: "{{ ansible_facts.user_dir }}/single-gpu-llm-eval"
+    revision: "{{ lookup('pipe', 'git -C ' ~ (playbook_dir | dirname | quote) ~ ' rev-parse HEAD') }}"
+    suites: [assignment]
+  tasks:
+    - name: Check platform
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.system == 'Linux'
+          - ansible_facts.architecture == 'x86_64'
+      tags: [checkout, prepare]
+
+    - name: Check out the evaluation revision
+      ansible.builtin.git:
+        repo: https://github.com/westfood/single-gpu-llm-eval.git
+        dest: "{{ checkout }}"
+        version: "{{ revision }}"
+      tags: [checkout, prepare]
+
+    - name: Verify the suite files
+      ansible.builtin.command:
+        argv: ["./eval", "verify", "{{ item }}"]
+        chdir: "{{ checkout }}"
+      changed_when: false
+      loop: "{{ suites }}"
+      tags: [checkout, prepare]
+
+    - name: Install suite environments
+      ansible.builtin.command:
+        argv: ["./eval", "prepare", "{{ item }}"]
+        chdir: "{{ checkout }}"
+      environment:
+        EVAL_STATE: "{{ eval_state | default(checkout ~ '/.eval-state') }}"
+      register: preparation
+      changed_when: "'Already prepared' not in preparation.stdout_lines"
+      loop: "{{ suites }}"
+      tags: [prepare]

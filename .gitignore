@@ -5,3 +5,6 @@ private/
 runs/
 delivery/
 *.pyc
+/.eval-state/
+/eval-outputs/*/
+!/eval-outputs/published/
