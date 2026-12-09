@@ -136,7 +136,7 @@ def render(out, dest):
         * inv["kv_bytes_per_token"]
         / 2**30
     )
-    page1 = "<h1>Serving Czech chat and twenty agents</h1><p>Single-GPU evaluation • NVIDIA L40S • Qwen2.5-1.5B-Instruct</p>"
+    page1 = "<h1>Assignment 1 · Model deployment</h1><p><strong>Úloha 1 · Provoz modelu</strong> • Single-GPU evaluation • NVIDIA L40S • Qwen2.5-1.5B-Instruct</p>"
     comparison_path = out / "validation/model-comparison.json"
     comparison = read(comparison_path) if comparison_path.is_file() else None
     primary = perf[overlap["profile"] + "-agent-20"]
@@ -228,7 +228,7 @@ def render(out, dest):
             f"Four-bit AWQ changed the five-suite mean from {small['mean']:.2f}% to {quant['mean']:.2f}%, Czech from {statistics.mean(small['suites']['cs']):g}% to {statistics.mean(quant['suites']['cs']):g}%, and tool calls from {statistics.mean(small['suites']['bfcl']):g}% to {statistics.mean(quant['suites']['bfcl']):g}%. "
             f"The three fixed-seed baseline runs spanned {max(small['suites']['cs']) - min(small['suites']['cs']):g} points on Czech. The measured mean and Czech losses both exceed the allowed degradation. Retain BF16.",
         )
-    page2 = "<h1>Serving trade-offs</h1><p>Each row changes one baseline setting. Same inputs, seeds, sampling and model revision throughout.</p>"
+    page2 = "<h1>Assignment 2 · Capacity and trade-offs</h1><p>Each row changes one baseline setting. Same inputs, seeds, sampling and model revision throughout.</p>"
     page2 += table(
         [
             "20 agents",
@@ -357,7 +357,7 @@ def render(out, dest):
             chat_rows,
         )
         page2 += "<p class='note'>Selected prefix configuration, one sequential user, fresh conversation per request. Five verbatim prose/list prompts and twenty verbatim arithmetic prompts came from the supplied Czech file. The ten pairs join consecutive arithmetic items. Normal generation allowed 400 tokens. Only the last row fixes generation at 200 tokens to measure a repeatable response length. The delivered ZIP lists no separate chat file.</p>"
-    page3 = "<h1>Capacity decision</h1>"
+    page3 = "<h1>Assignment 2 · Capacity decision</h1>"
     page3 += mdsec(
         f"Profile B capacity: M = {capacity} ({chosen})",
         f"The targets are p95 first-token latency ≤ {verdict['limit_ttft_seconds']:g} s and ≥ {verdict['min_per_user_tps']:g} output tok/s for every user. The untuned baseline qualified at {verdicts['baseline']['highest_capacity'] or 'no tested level'} sessions. At 20 sessions the {chosen} profile measured {fmt(r['ttft_p95'])} s p95 first-token latency and {fmt(slowest, 1)} tok/s for its slowest session. It retrieved the target in {r['recall_pass']}/{r['sessions_attempted']} sessions, capped {caps} responses and recorded {failures} request failures. Loaded quality {load_gate} the gate.",
