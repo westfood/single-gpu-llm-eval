@@ -422,7 +422,7 @@
       "tasks": 60,
       "correct_per_min": 19.950794912344712,
       "timing": false,
-      "loaded_quality": null,
+      "loaded_quality": 95.194,
       "smallest_session_peak_input": 18548,
       "largest_session_peak_input": 18908,
       "session_slowest_tps": 15.929197965083723,
@@ -1187,30 +1187,30 @@
     },
     {
       "model": "35b-bf16kv",
-      "tier": 597,
+      "tier": 16000,
       "requested_tier": 16000,
       "accepted": true,
-      "gsm8k": 98.0,
-      "ifeval": 91.72,
+      "gsm8k": 97.0,
+      "ifeval": 88.97,
       "bfcl": 94.0,
       "needle": 100.0,
       "cs": 96.0,
-      "mean": 95.944,
+      "mean": 95.194,
       "measured_during_scorer": {
         "cold": {
-          "p95": 0.6259065517224371,
-          "slowest_tps": 27.417530186515695,
-          "requests": 2636
+          "p95": 4.70647919876501,
+          "slowest_tps": 10.51981700036667,
+          "requests": 2500
         },
         "followup": {
-          "p95": 0.6345109739340842,
-          "slowest_tps": 24.320331632603633,
-          "requests": 29101
+          "p95": 3.6110171382315457,
+          "slowest_tps": 9.884933885208564,
+          "requests": 27582
         }
       },
-      "sustained_tasks": 2658,
-      "sustained_correct": 1636,
-      "sustained_uncapped": 1636
+      "sustained_tasks": 2520,
+      "sustained_correct": 2301,
+      "sustained_uncapped": 2301
     },
     {
       "model": "35b-fp8",

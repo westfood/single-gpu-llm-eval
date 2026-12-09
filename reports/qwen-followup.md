@@ -31,7 +31,7 @@ Verified both Qwen4 shards; ready for inference.
 
 ## Measurement isolation and storage
 
-The 2026-12-08 19:32 UTC sample saw GPU clients: VLLM::EngineCor. The host had 3.5 GiB free on the persistent volume and 58.2 GiB of available RAM. GPU-process sampling runs every ten seconds from 8 December at 11:28 UTC.
+The 2026-12-09 18:32 UTC sample saw GPU clients: VLLM::EngineCor. The host had 3.5 GiB free on the persistent volume and 39.3 GiB of available RAM. GPU-process sampling runs every ten seconds from 8 December at 11:28 UTC.
 
 Standalone latency runs use the GPU exclusively for the selected deployment. In the loaded-quality test the official scorer shares the same deployment with the agent traffic by design. During the original 14B AWQ KV comparison, CPU compilation overlapped the BF16-cache 16K workload, and checkpoint staging overlapped the FP8-cache burst. The two configurations are scheduled for separate repeats after staging, preserving the original measurements.
 
@@ -50,8 +50,8 @@ The Czech column covers 50 supplied checks.
 
 | Deployment | Starting tokens per agent | Math | Instructions | Tool calls | Retrieval | Czech | Mean | Quality gate |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Qwen3.6 BF16 cache, existing 8,192 budget | 597 | 98.00 | 93.10 | 96.00 | 100.00 | 98.00 | 97.02 | pass |
-| Qwen3.6 BF16 cache, existing 8,192 budget | 597 | 98.00 | 91.72 | 94.00 | 100.00 | 96.00 | 95.94 | pass |
+| Qwen3.6 BF16 cache, existing 8,192 budget | 1536 | 99.00 | 89.66 | 96.00 | 100.00 | 96.00 | 96.13 | pass |
+| Qwen3.6 BF16 cache, existing 8,192 budget | 16000 | 97.00 | 88.97 | 94.00 | 100.00 | 96.00 | 95.19 | pass |
 | qwen4-off bounded memory | 498 | 98.00 | 84.14 | 90.00 | 100.00 | 100.00 | 94.43 | pass |
 
 The official scorer sent one request at a time alongside the 20-agent workload. The table uses opening lengths from actual traffic. The original Qwen4 score used 498-token agent openings and the original Qwen3.6 runs used 597. The synchronized timing trials independently verified their longer inputs.
