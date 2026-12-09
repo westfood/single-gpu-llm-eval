@@ -1,0 +1,17 @@
+{
+  "result": "hybrid/runs/35b-bf16kv/loaded-1536/score-1796827768783013529.json",
+  "case": "ifeval_2908",
+  "instructions": [
+    "detectable_content:postscript",
+    "change_case:english_capital"
+  ],
+  "saved": {
+    "instr_total": 2,
+    "instr_ok": 2
+  },
+  "repeat_count": 100,
+  "credited_instruction_counts": {
+    "2": 84,
+    "1": 16
+  }
+}

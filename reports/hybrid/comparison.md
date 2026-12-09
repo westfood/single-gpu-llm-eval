@@ -1,6 +1,12 @@
 # Context per agent on one L40S
 
-No 20-agent starting context has qualified on both latency and loaded quality in the evidence collected so far.
+Highest verified 20-agent starting context: **1,536 input tokens each** on 35b-bf16kv, with 400 output tokens reserved per request.
+
+Cold start: 1,536 starting input tokens per agent on 35b-bf16kv passed this phase and its concurrent quality gate.
+
+Warm follow-up: 1,536 starting input tokens per agent on 35b-bf16kv passed this phase and its concurrent quality gate.
+
+The highest qualifying loaded mean was 96.13% on 35b-bf16kv at 1,536 tokens. The fastest qualifying point delivered 35.15 correct tasks/minute on 35b-bf16kv at 1,536.
 
 The highest offered concurrency with every task correct and uncapped across three repeats was 5 on 35b-bf16kv at 16,000 starting tokens.
 
@@ -51,7 +57,7 @@ Context is the opening token count from the traffic API records. Earlier runs re
 
 | Deployment | Context | Math | Instructions | Tools | Retrieval | Czech | Mean | Gate |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| 35b-bf16kv | 597 | 98.00 | 93.10 | 96.00 | 100.00 | 98.00 | 97.02 | pass |
+| 35b-bf16kv | 1536 | 99.00 | 89.66 | 96.00 | 100.00 | 96.00 | 96.13 | pass |
 | 35b-bf16kv | 597 | 98.00 | 91.72 | 94.00 | 100.00 | 96.00 | 95.94 | pass |
 | 35b-fp8 | 597 | 99.00 | 88.97 | 96.00 | 100.00 | 96.00 | 95.99 | pass |
 | 35b-fp8 | 597 | 97.00 | 89.66 | 96.00 | 100.00 | 98.00 | 96.13 | pass |
@@ -94,9 +100,13 @@ These rows use agent requests submitted and finished inside the official scoring
 
 | Deployment | Start tokens | Cold p95 s | Follow-up p95 s | Follow-up slowest tok/s | Correct / tasks across offered load |
 |---|---:|---:|---:|---:|---:|
-| 35b-bf16kv | 597 | 0.62 | 0.63 | 24.34 | 1587/2631 |
+| 35b-bf16kv | 1536 | 0.76 | 0.64 | 22.91 | 2030/2737 |
 | 35b-bf16kv | 597 | 0.63 | 0.63 | 24.32 | 1636/2658 |
 | 35b-fp8 | 597 | 0.73 | 0.74 | 21.72 | 1717/2662 |
 | 35b-fp8 | 597 | 0.73 | 0.74 | 21.71 | 1756/2718 |
 
 The 35B same-size BF16 weight reference exceeds device memory. Its isolated four-bit quality loss remains unknown. Raw per-request replies, task checks, GPU samples, launch logs and scorer records are in the associated runs directory.
+
+## Offline scorer check
+
+One independent replay reproduced the saved BF16 result at 1,536 tokens. Another changed one of 145 IFEval instruction verdicts. In 100 checks of case 2908 on the same saved reply, the language-sensitive checker awarded both instructions 84 times and one instruction 16 times. The original five-suite mean is 96.13%. Either verdict passes the assignment quality threshold.

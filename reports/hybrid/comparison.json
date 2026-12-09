@@ -48,7 +48,7 @@
       "tasks": 60,
       "correct_per_min": 35.146601431165,
       "timing": true,
-      "loaded_quality": null,
+      "loaded_quality": 96.132,
       "smallest_session_peak_input": 4036,
       "largest_session_peak_input": 4297,
       "session_slowest_tps": 24.96804165376788,
@@ -66,7 +66,7 @@
       "prefix_hit_fraction": 0.6749550849738105,
       "queue_mean_s": 0.024414085960274355,
       "prefill_mean_s": 0.2536590720526874,
-      "qualifies": false
+      "qualifies": true
     },
     {
       "model": "35b-bf16kv",
@@ -1160,30 +1160,30 @@
   "quality": [
     {
       "model": "35b-bf16kv",
-      "tier": 597,
+      "tier": 1536,
       "requested_tier": 1536,
       "accepted": true,
-      "gsm8k": 98.0,
-      "ifeval": 93.1,
+      "gsm8k": 99.0,
+      "ifeval": 89.66,
       "bfcl": 96.0,
       "needle": 100.0,
-      "cs": 98.0,
-      "mean": 97.02,
+      "cs": 96.0,
+      "mean": 96.132,
       "measured_during_scorer": {
         "cold": {
-          "p95": 0.6196123100817204,
-          "slowest_tps": 27.17864450960505,
-          "requests": 2611
+          "p95": 0.7590856091119349,
+          "slowest_tps": 25.716911333301585,
+          "requests": 2717
         },
         "followup": {
-          "p95": 0.6303049419075251,
-          "slowest_tps": 24.33866257063598,
-          "requests": 28796
+          "p95": 0.6406540656462312,
+          "slowest_tps": 22.911913204762474,
+          "requests": 29970
         }
       },
-      "sustained_tasks": 2631,
-      "sustained_correct": 1587,
-      "sustained_uncapped": 1587
+      "sustained_tasks": 2737,
+      "sustained_correct": 2030,
+      "sustained_uncapped": 2030
     },
     {
       "model": "35b-bf16kv",
