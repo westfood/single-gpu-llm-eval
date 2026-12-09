@@ -1,6 +1,6 @@
 # Single-L40S evaluation reports
 
-The [three-page assignment report](report.pdf) covers the selected Qwen2.5-1.5B deployment and the supplied chat and agent workloads. For the larger-model experiments, start with the [approach comparison](pdf/l40s-approach-comparison.pdf) or open the [complete PDF with all 44 approach reports](pdf/l40s-all-approach-reports.pdf).
+Start with the [updated three-page assignment report](report.pdf). **Qwen3.6-35B-A3B with four-bit expert weights and a BF16 KV cache is our current choice for responsive Czech agents** at up to 1,536 tested starting tokens each with 20 simultaneous cold starts. The [December 7 hand-in](https://github.com/westfood/single-gpu-llm-eval/blob/5a7d89d385577448b136eed714cde2e3f94cdfb3/reports/report.pdf) documents Qwen2.5-1.5B on the supplied workloads. The [35B measurements](hybrid/comparison.md) cover independent Czech histories and tool use. The [approach comparison](pdf/l40s-approach-comparison.pdf) and [all 44 approach reports](pdf/l40s-all-approach-reports.pdf) cover the wider evaluation.
 
 ## What the capacity figures mean
 

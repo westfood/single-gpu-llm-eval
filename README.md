@@ -4,9 +4,11 @@
 
 [Browse the evaluation reports, model comparisons and visual guides](reports/README.md)
 
-A reproducible one-L40S experiment for chat, growing agent histories and offline quality scoring. The local OpenAI-compatible endpoint serves Qwen2.5-1.5B-Instruct at a fixed revision in BF16. The experiment compares four vLLM configurations with the same model, prompts, seeds and GPU budget.
+A reproducible one-L40S experiment for chat, growing agent histories and offline quality scoring. The December 7 assignment deployment served Qwen2.5-1.5B-Instruct at a fixed revision in BF16. The experiment compares four vLLM configurations with the same model, prompts, seeds and GPU budget.
 
-## Measured result
+Our current choice for responsive Czech agents is Qwen3.6-35B-A3B with four-bit expert weights and a BF16 KV cache. The follow-up study met the timing targets at 20 simultaneous cold starts with 1,536 input tokens per agent. [Updated assignment report](reports/report.pdf) · [35B measurements](reports/hybrid/comparison.md)
+
+## Submitted 1.5B result
 
 The confirmed targets are p95 first-token latency ≤ 2.0 s and ≥ 15.0 output tok/s for every user. The untuned 1.5B baseline met both through 10 sessions. Prefix caching reached **M = 20** on the L40S. It produced 569.2 output tokens/s with p95 time to first token of 1.50 s. The slowest session generated 36.4 tokens/s. All 20 sessions recalled the hidden value, while 25 of the 120 responses reached the 400-token cap.
 
