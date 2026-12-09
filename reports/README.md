@@ -18,6 +18,7 @@
 | Question | Report |
 | --- | --- |
 | How does the delivery meet the assignment? | [Assignment report](report.pdf) · [HTML version](report.html) · [Requirement validation](assignment-validation.md) · [Five-minute review notes](review.md) |
+| How much VRAM do the two 35B deployments need for one user or twenty? | [Weight, cache, overhead and reserve calculations](qwen-35b-vram.md) |
 | How do context, concurrency and KV cache change what users experience? What do the tests measure? | [Static visual guide](pdf/l40s-serving-and-tests.pdf) · [Serving diagrams in HTML](visuals/l40s-serving.html) · [Test diagrams in HTML](visuals/serving-tests.html) |
 | How do the smaller Qwen baseline and 14B checkpoint compare? | [Checkpoint comparison](model-comparison.md) |
 | Which models write usable Czech client replies? | [Five-model comparison](czech-comparison/comparison.md) · [Method](czech-comparison/method.md) · [Blind review](czech-comparison/blind-review.md) · [Replies with reviewer notes](czech-comparison/reviewed-replies.md) |
