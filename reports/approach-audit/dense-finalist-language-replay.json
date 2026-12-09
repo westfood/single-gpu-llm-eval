@@ -1,0 +1,136 @@
+[
+  {
+    "result": "frontier/runs/3b-bf16/grid-prefix-2048-32-kv16/final/full-quality.json",
+    "case": "ifeval_2908",
+    "instructions": [
+      "detectable_content:postscript",
+      "change_case:english_capital"
+    ],
+    "saved": {
+      "instr_total": 2,
+      "instr_ok": 1
+    },
+    "repeat_count": 100,
+    "credited_instruction_counts": {
+      "1": 96,
+      "2": 4
+    }
+  },
+  {
+    "result": "frontier/runs/3b-bf16/grid-prefix-2048-32-kv16/final/full-quality.json",
+    "case": "ifeval_3204",
+    "instructions": [
+      "punctuation:no_comma",
+      "change_case:english_capital"
+    ],
+    "saved": {
+      "instr_total": 2,
+      "instr_ok": 1
+    },
+    "repeat_count": 100,
+    "credited_instruction_counts": {
+      "2": 27,
+      "1": 73
+    }
+  },
+  {
+    "result": "frontier/runs/3b-bf16/grid-prefix-2048-32-kv16/final/full-quality.json",
+    "case": "ifeval_3608",
+    "instructions": [
+      "keywords:letter_frequency",
+      "change_case:english_lowercase"
+    ],
+    "saved": {
+      "instr_total": 2,
+      "instr_ok": 2
+    },
+    "repeat_count": 100,
+    "credited_instruction_counts": {
+      "2": 62,
+      "1": 38
+    }
+  },
+  {
+    "result": "frontier/runs/3b-bf16/grid-prefix-2048-32-kv16/final/unloaded.json",
+    "case": "ifeval_2908",
+    "instructions": [
+      "detectable_content:postscript",
+      "change_case:english_capital"
+    ],
+    "saved": {
+      "instr_total": 2,
+      "instr_ok": 1
+    },
+    "repeat_count": 100,
+    "credited_instruction_counts": {
+      "1": 100
+    }
+  },
+  {
+    "result": "frontier/runs/3b-int8/score.json",
+    "case": "ifeval_3608",
+    "instructions": [
+      "keywords:letter_frequency",
+      "change_case:english_lowercase"
+    ],
+    "saved": {
+      "instr_total": 2,
+      "instr_ok": 2
+    },
+    "repeat_count": 100,
+    "credited_instruction_counts": {
+      "1": 23,
+      "2": 77
+    }
+  },
+  {
+    "result": "frontier/runs/7b-awq/score.json",
+    "case": "ifeval_2517",
+    "instructions": [
+      "change_case:english_lowercase"
+    ],
+    "saved": {
+      "instr_total": 1,
+      "instr_ok": 0
+    },
+    "repeat_count": 100,
+    "credited_instruction_counts": {
+      "0": 63,
+      "1": 37
+    }
+  },
+  {
+    "result": "frontier/runs/7b-int4/score.json",
+    "case": "ifeval_3623",
+    "instructions": [
+      "startend:quotation",
+      "language:response_language"
+    ],
+    "saved": {
+      "instr_total": 2,
+      "instr_ok": 1
+    },
+    "repeat_count": 100,
+    "credited_instruction_counts": {
+      "2": 90,
+      "1": 10
+    }
+  },
+  {
+    "result": "frontier/runs/ctu/score.json",
+    "case": "ifeval_1781",
+    "instructions": [
+      "length_constraints:number_words",
+      "change_case:english_lowercase"
+    ],
+    "saved": {
+      "instr_total": 2,
+      "instr_ok": 1
+    },
+    "repeat_count": 100,
+    "credited_instruction_counts": {
+      "2": 88,
+      "1": 12
+    }
+  }
+]

@@ -6,10 +6,7 @@
     "Highest loaded Czech score meeting 20-session speed": [
       "1.5b-bf16"
     ],
-    "Fastest quality-eligible by correct tasks/minute": [
-      "1.5b-bf16",
-      "14b-awq"
-    ],
+    "Fastest quality-eligible by positive correct tasks/minute": [],
     "Fastest quality-eligible by raw output tokens/s": [
       "1.5b-bf16"
     ],
@@ -70,6 +67,25 @@
       "useful": 0.0,
       "slow": 2.3809391785109932,
       "raw": 27.35681516486196,
+      "correct": 0,
+      "clean": [],
+      "clean_any_speed": []
+    },
+    {
+      "model": "3b-bf16",
+      "profile": "3b-bf16/grid-prefix-2048-32-kv16/final",
+      "cache": "prefix",
+      "budget": 2048,
+      "slots": 32,
+      "fp8": false,
+      "mean": 79.744,
+      "czech": 24,
+      "tools": 46,
+      "gate": true,
+      "speed": false,
+      "useful": 0.0,
+      "slow": 12.28184790479871,
+      "raw": 211.38334454703377,
       "correct": 0,
       "clean": [],
       "clean_any_speed": []
@@ -1567,6 +1583,1467 @@
         "step6.tool": 0,
         "step6.final_json": 1,
         "step6.ticket": 20,
+        "step6.status": 20,
+        "step6.recall": 0,
+        "step6.next_step": 20
+      },
+      "speed_pass": true
+    },
+    "1.5b-bf16/grid-prefix-8192-32-kv16/extensions/cap-400-False": {
+      "n": 20,
+      "sessions": 20,
+      "correct": 0,
+      "uncapped": 0,
+      "p50": 0.4360056060831994,
+      "p95": 1.8777202758938074,
+      "slow": 31.404154553108445,
+      "task95": 32.284913539886475,
+      "raw": 537.4978382685019,
+      "useful": 0.0,
+      "total_per_min": 33.100091972890745,
+      "max_input": 25696,
+      "peak_mib": 41119,
+      "kv": 0.3442247783369279,
+      "hit": 0.8656992529235356,
+      "queue": 0.07866791883522334,
+      "prefill": 0.15558331146021373,
+      "preemptions": 0.0,
+      "cancellations": 0.0,
+      "rejections": 0,
+      "api_errors": 0,
+      "incomplete": 0,
+      "statuses": {
+        "tool_calls": 99,
+        "stop": 121,
+        "length": 20
+      },
+      "caps": 20,
+      "capped_reviews": [
+        {
+          "session": 3,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "cheduler level=INFO msg=\"request completed status=200 duration=193ms\"\n9. 2026-11-14T23:37:20Z host-36 svc=scheduler level=WARN msg=\"slow response duration=730ms"
+        },
+        {
+          "session": 9,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ost-39 svc=billing level=INFO msg=\"batch 20619 processed in 398 ms\"\n8. 2026-11-12T19:09:07Z host-07 svc=notifier level=INFO msg=\"heartbeat ok queue=27\"\n9. 2026-"
+        },
+        {
+          "session": 15,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ation=865ms\"\n8. 2026-11-23T03:29:53Z host-40 svc=billing level=INFO msg=\"batch 19867 processed in 729 ms\"\n9. 2026-11-13T11:02:34Z host-03 svc=indexer level=INFO"
+        },
+        {
+          "session": 10,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "status=200 duration=22ms\"\n8. 2026-11-22T00:13:13Z host-04 svc=notifier level=INFO msg=\"checkpoint written seq=53091\"\n9. 2026-11-19T20:12:49Z host-18 svc=storage"
+        },
+        {
+          "session": 17,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "026-11-03T15:09:30Z host-10 svc=notifier level=INFO msg=\"checkpoint written seq=13138\"\n9. 2026-11-07T20:25:50Z host-38 svc=ingest level=WARN msg=\"retry attempt="
+        },
+        {
+          "session": 18,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "INFO msg=\"cache refreshed entries=25051\"\n8. 2026-11-03T00:29:24Z host-29 svc=billing level=INFO msg=\"checkpoint written seq=35463\"\n9. 2026-11-10T14:25:18Z host-"
+        },
+        {
+          "session": 2,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ompleted status=200 duration=242ms\"\n8. 2026-11-11T21:58:59Z host-02 svc=auth level=WARN msg=\"retry attempt=21 for upstream\"\n9. 2026-11-18T18:36:06Z host-14 svc="
+        },
+        {
+          "session": 12,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " svc=indexer level=INFO msg=\"request completed status=200 duration=235ms\"\n9. 2026-11-16T22:53:28Z host-17 svc=gateway level=INFO msg=\"checkpoint written seq=339"
+        },
+        {
+          "session": 16,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "26-11-18T17:35:57Z host-09 svc=auth level=INFO msg=\"connection pool size=22\"\n9. 2026-11-04T18:37:50Z host-18 svc=storage level=INFO msg=\"connection pool size=48"
+        },
+        {
+          "session": 7,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "level=INFO msg=\"connection pool size=42\"\n8. 2026-11-27T15:32:39Z host-13 svc=auth level=INFO msg=\"cache refreshed entries=38270\"\n9. 2026-11-03T16:58:44Z host-35"
+        },
+        {
+          "session": 6,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "NFO msg=\"cache refreshed entries=65895\"\n8. 2026-11-15T09:38:04Z host-08 svc=indexer level=INFO msg=\"connection pool size=27\"\n9. 2026-11-02T21:04:48Z host-36 svc"
+        },
+        {
+          "session": 8,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "=INFO msg=\"cache refreshed entries=66108\"\n8. 2026-11-07T13:04:25Z host-13 svc=billing level=INFO msg=\"heartbeat ok queue=47\"\n9. 2026-11-02T01:17:35Z host-39 svc"
+        },
+        {
+          "session": 19,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "l=WARN msg=\"slow response duration=807ms threshold=500ms\"\n9. 2026-11-10T00:51:41Z host-21 svc=indexer level=WARN msg=\"slow response duration=173ms threshold=500"
+        },
+        {
+          "session": 4,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": ":30:45Z host-12 svc=ingest level=INFO msg=\"batch 99277 processed in 371 ms\"\n9. 2026-11-13T00:35:50Z host-27 svc=storage level=INFO msg=\"batch 60352 processed in"
+        },
+        {
+          "session": 14,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "26-11-17T11:05:15Z host-20 svc=auth level=INFO msg=\"checkpoint written seq=42715\"\n9. 2026-11-16T10:55:28Z host-05 svc=auth level=INFO msg=\"batch 89655 processed"
+        },
+        {
+          "session": 5,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "1-05T19:13:53Z host-34 svc=ingest level=INFO msg=\"heartbeat ok queue=22\"\n9. 2026-11-18T21:39:39Z host-20 svc=storage level=INFO msg=\"request completed status=20"
+        },
+        {
+          "session": 1,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "83\"\n8. 2026-11-16T21:14:20Z host-11 svc=auth level=INFO msg=\"request completed status=200 duration=315ms\"\n9. 2026-11-23T16:35:33Z host-33 svc=indexer level=INFO"
+        },
+        {
+          "session": 13,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " in 292 ms\"\n8. 2026-11-01T05:47:26Z host-08 svc=billing level=INFO msg=\"checkpoint written seq=23068\"\n9. 2026-11-15T09:31:29Z host-28 svc=indexer level=INFO msg"
+        },
+        {
+          "session": 0,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "15:15:47Z host-26 svc=indexer level=INFO msg=\"connection pool size=50\"\n9. 2026-11-22T23:23:05Z host-29 svc=billing level=INFO msg=\"cache refreshed entries=52544"
+        },
+        {
+          "session": 9,
+          "step": 2,
+          "phase": "call",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "st-39 svc=billing level=INFO msg=\"batch 20619 processed in 398 ms\"\n8. 2026-11-12T19:09:07Z host-07 svc=notifier level=INFO msg=\"heartbeat ok queue=27\"\n9. 2026-1"
+        }
+      ],
+      "checks": {
+        "step1.tool": 20,
+        "step1.first_host": 20,
+        "step1.brief": 1,
+        "step2.tool": 19,
+        "step2.first_host": 19,
+        "step2.brief": 1,
+        "step3.tool": 20,
+        "step3.first_host": 14,
+        "step3.brief": 1,
+        "step4.tool": 20,
+        "step4.first_host": 11,
+        "step4.brief": 1,
+        "step5.tool": 20,
+        "step5.first_host": 12,
+        "step5.brief": 1,
+        "step6.tool": 0,
+        "step6.final_json": 0,
+        "step6.ticket": 19,
+        "step6.status": 20,
+        "step6.recall": 0,
+        "step6.next_step": 20
+      },
+      "speed_pass": true
+    },
+    "1.5b-bf16/grid-prefix-8192-32-kv16/extensions/cap-400-True": {
+      "n": 20,
+      "sessions": 20,
+      "correct": 0,
+      "uncapped": 0,
+      "p50": 0.4661439552437514,
+      "p95": 1.8451615399681032,
+      "slow": 31.217131260612724,
+      "task95": 33.5853590965271,
+      "raw": 512.1038573501291,
+      "useful": 0.0,
+      "total_per_min": 31.846940251800252,
+      "max_input": 25696,
+      "peak_mib": 41119,
+      "kv": 0.34205607476635513,
+      "hit": 0.8656921847541401,
+      "queue": 0.07778961134220784,
+      "prefill": 0.1573058046885611,
+      "preemptions": 0.0,
+      "cancellations": 0.0,
+      "rejections": 0,
+      "api_errors": 0,
+      "incomplete": 0,
+      "statuses": {
+        "tool_calls": 99,
+        "stop": 121,
+        "length": 20
+      },
+      "caps": 20,
+      "capped_reviews": [
+        {
+          "session": 1,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "83\"\n8. 2026-11-16T21:14:20Z host-11 svc=auth level=INFO msg=\"request completed status=200 duration=315ms\"\n9. 2026-11-23T16:35:33Z host-33 svc=indexer level=INFO"
+        },
+        {
+          "session": 19,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "l=WARN msg=\"slow response duration=807ms threshold=500ms\"\n9. 2026-11-10T00:51:41Z host-21 svc=indexer level=WARN msg=\"slow response duration=173ms threshold=500"
+        },
+        {
+          "session": 17,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "026-11-03T15:09:30Z host-10 svc=notifier level=INFO msg=\"checkpoint written seq=13138\"\n9. 2026-11-07T20:25:50Z host-38 svc=ingest level=WARN msg=\"retry attempt="
+        },
+        {
+          "session": 14,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "26-11-17T11:05:15Z host-20 svc=auth level=INFO msg=\"checkpoint written seq=42715\"\n9. 2026-11-16T10:55:28Z host-05 svc=auth level=INFO msg=\"batch 89655 processed"
+        },
+        {
+          "session": 12,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " svc=indexer level=INFO msg=\"request completed status=200 duration=235ms\"\n9. 2026-11-16T22:53:28Z host-17 svc=gateway level=INFO msg=\"checkpoint written seq=339"
+        },
+        {
+          "session": 2,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ompleted status=200 duration=242ms\"\n8. 2026-11-11T21:58:59Z host-02 svc=auth level=WARN msg=\"retry attempt=21 for upstream\"\n9. 2026-11-18T18:36:06Z host-14 svc="
+        },
+        {
+          "session": 4,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": ":30:45Z host-12 svc=ingest level=INFO msg=\"batch 99277 processed in 371 ms\"\n9. 2026-11-13T00:35:50Z host-27 svc=storage level=INFO msg=\"batch 60352 processed in"
+        },
+        {
+          "session": 9,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ost-39 svc=billing level=INFO msg=\"batch 20619 processed in 398 ms\"\n8. 2026-11-12T19:09:07Z host-07 svc=notifier level=INFO msg=\"heartbeat ok queue=27\"\n9. 2026-"
+        },
+        {
+          "session": 0,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "15:15:47Z host-26 svc=indexer level=INFO msg=\"connection pool size=50\"\n9. 2026-11-22T23:23:05Z host-29 svc=billing level=INFO msg=\"cache refreshed entries=52544"
+        },
+        {
+          "session": 8,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "=INFO msg=\"cache refreshed entries=66108\"\n8. 2026-11-07T13:04:25Z host-13 svc=billing level=INFO msg=\"heartbeat ok queue=47\"\n9. 2026-11-02T01:17:35Z host-39 svc"
+        },
+        {
+          "session": 16,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "26-11-18T17:35:57Z host-09 svc=auth level=INFO msg=\"connection pool size=22\"\n9. 2026-11-04T18:37:50Z host-18 svc=storage level=INFO msg=\"connection pool size=48"
+        },
+        {
+          "session": 13,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " in 292 ms\"\n8. 2026-11-01T05:47:26Z host-08 svc=billing level=INFO msg=\"checkpoint written seq=23068\"\n9. 2026-11-15T09:31:29Z host-28 svc=indexer level=INFO msg"
+        },
+        {
+          "session": 5,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "1-05T19:13:53Z host-34 svc=ingest level=INFO msg=\"heartbeat ok queue=22\"\n9. 2026-11-18T21:39:39Z host-20 svc=storage level=INFO msg=\"request completed status=20"
+        },
+        {
+          "session": 6,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "NFO msg=\"cache refreshed entries=65895\"\n8. 2026-11-15T09:38:04Z host-08 svc=indexer level=INFO msg=\"connection pool size=27\"\n9. 2026-11-02T21:04:48Z host-36 svc"
+        },
+        {
+          "session": 18,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "INFO msg=\"cache refreshed entries=25051\"\n8. 2026-11-03T00:29:24Z host-29 svc=billing level=INFO msg=\"checkpoint written seq=35463\"\n9. 2026-11-10T14:25:18Z host-"
+        },
+        {
+          "session": 7,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "level=INFO msg=\"connection pool size=42\"\n8. 2026-11-27T15:32:39Z host-13 svc=auth level=INFO msg=\"cache refreshed entries=38270\"\n9. 2026-11-03T16:58:44Z host-35"
+        },
+        {
+          "session": 15,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ation=865ms\"\n8. 2026-11-23T03:29:53Z host-40 svc=billing level=INFO msg=\"batch 19867 processed in 729 ms\"\n9. 2026-11-13T11:02:34Z host-03 svc=indexer level=INFO"
+        },
+        {
+          "session": 3,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "cheduler level=INFO msg=\"request completed status=200 duration=193ms\"\n9. 2026-11-14T23:37:20Z host-36 svc=scheduler level=WARN msg=\"slow response duration=730ms"
+        },
+        {
+          "session": 10,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "status=200 duration=22ms\"\n8. 2026-11-22T00:13:13Z host-04 svc=notifier level=INFO msg=\"checkpoint written seq=53091\"\n9. 2026-11-19T20:12:49Z host-18 svc=storage"
+        },
+        {
+          "session": 9,
+          "step": 2,
+          "phase": "call",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "st-39 svc=billing level=INFO msg=\"batch 20619 processed in 398 ms\"\n8. 2026-11-12T19:09:07Z host-07 svc=notifier level=INFO msg=\"heartbeat ok queue=27\"\n9. 2026-1"
+        }
+      ],
+      "checks": {
+        "step1.tool": 20,
+        "step1.first_host": 20,
+        "step1.brief": 1,
+        "step2.tool": 19,
+        "step2.first_host": 19,
+        "step2.brief": 1,
+        "step3.tool": 20,
+        "step3.first_host": 15,
+        "step3.brief": 1,
+        "step4.tool": 20,
+        "step4.first_host": 11,
+        "step4.brief": 1,
+        "step5.tool": 20,
+        "step5.first_host": 13,
+        "step5.brief": 1,
+        "step6.tool": 0,
+        "step6.final_json": 20,
+        "step6.ticket": 20,
+        "step6.status": 20,
+        "step6.recall": 0,
+        "step6.next_step": 20
+      },
+      "speed_pass": true
+    },
+    "1.5b-bf16/grid-prefix-8192-32-kv16/extensions/cap-800-False": {
+      "n": 20,
+      "sessions": 20,
+      "correct": 0,
+      "uncapped": 0,
+      "p50": 0.4184631125535816,
+      "p95": 1.903092092834413,
+      "slow": 39.09842639885039,
+      "task95": 38.14983916282654,
+      "raw": 679.3946086845262,
+      "useful": 0.0,
+      "total_per_min": 31.047111563972727,
+      "max_input": 26027,
+      "peak_mib": 41119,
+      "kv": 0.33539420081476157,
+      "hit": 0.8683586385511686,
+      "queue": 0.09865651393968923,
+      "prefill": 0.15465388014757384,
+      "preemptions": 0.0,
+      "cancellations": 0.0,
+      "rejections": 0,
+      "api_errors": 0,
+      "incomplete": 0,
+      "statuses": {
+        "tool_calls": 100,
+        "stop": 122,
+        "length": 18
+      },
+      "caps": 18,
+      "capped_reviews": [
+        {
+          "session": 0,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "hed entries=25197\"\n17. 2026-11-03T05:10:16Z host-34 svc=gateway level=INFO msg=\"checkpoint written seq=94269\"\n18. 2026-11-23T10:31:30Z host-08 svc=ingest level="
+        },
+        {
+          "session": 17,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "uler level=INFO msg=\"batch 22391 processed in 864 ms\"\n17. 2026-11-23T07:08:59Z host-20 svc=billing level=INFO msg=\"batch 47871 processed in 341 ms\"\n18. 2026-11-"
+        },
+        {
+          "session": 18,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "=ingest level=WARN msg=\"retry attempt=30 for upstream\"\n17. 2026-11-28T03:32:37Z host-07 svc=auth level=INFO msg=\"checkpoint written seq=50709\"\n18. 2026-11-11T11"
+        },
+        {
+          "session": 1,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "35Z host-39 svc=ingest level=WARN msg=\"disk usage at 10 percent\"\n17. 2026-11-16T07:05:42Z host-21 svc=billing level=INFO msg=\"heartbeat ok queue=50\"\n18. 2026-11"
+        },
+        {
+          "session": 7,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "evel=WARN msg=\"retry attempt=28 for upstream\"\n17. 2026-11-15T03:05:12Z host-39 svc=scheduler level=INFO msg=\"request completed status=200 duration=395ms\"\n18. 20"
+        },
+        {
+          "session": 3,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ted status=200 duration=210ms\"\n17. 2026-11-07T07:28:26Z host-32 svc=ingest level=INFO msg=\"request completed status=200 duration=667ms\"\n18. 2026-11-14T06:31:12Z"
+        },
+        {
+          "session": 19,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ost-19 svc=indexer level=WARN msg=\"disk usage at 37 percent\"\n17. 2026-11-16T06:58:00Z host-34 svc=billing level=WARN msg=\"queue depth high depth=94694\"\n18. 2026"
+        },
+        {
+          "session": 13,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "FO msg=\"request completed status=200 duration=402ms\"\n17. 2026-11-18T10:31:58Z host-40 svc=ingest level=INFO msg=\"request completed status=200 duration=797ms\"\n18"
+        },
+        {
+          "session": 6,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "=WARN msg=\"slow response duration=896ms threshold=500ms\"\n17. 2026-11-28T21:51:35Z host-26 svc=indexer level=INFO msg=\"batch 64114 processed in 654 ms\"\n18. 2026-"
+        },
+        {
+          "session": 10,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " svc=auth level=WARN msg=\"retry attempt=11 for upstream\"\n17. 2026-11-24T20:35:12Z host-25 svc=notifier level=INFO msg=\"request completed status=200 duration=111"
+        },
+        {
+          "session": 2,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ost-38 svc=storage level=INFO msg=\"cache refreshed entries=78228\"\n17. 2026-11-02T20:40:21Z host-30 svc=storage level=INFO msg=\"connection pool size=18\"\n18. 2026"
+        },
+        {
+          "session": 4,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "nnection pool size=55\"\n17. 2026-11-14T09:09:29Z host-40 svc=gateway level=WARN msg=\"disk usage at 47 percent\"\n18. 2026-11-11T15:17:18Z host-31 svc=indexer level"
+        },
+        {
+          "session": 12,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "w response duration=848ms threshold=500ms\"\n17. 2026-11-07T09:19:38Z host-25 svc=auth level=INFO msg=\"heartbeat ok queue=32\"\n18. 2026-11-15T18:56:37Z host-28 svc"
+        },
+        {
+          "session": 9,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ier level=INFO msg=\"connection pool size=28\"\n17. 2026-11-11T20:33:58Z host-34 svc=gateway level=INFO msg=\"connection pool size=44\"\n18. 2026-11-07T20:57:37Z host"
+        },
+        {
+          "session": 14,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "st-01 svc=storage level=INFO msg=\"connection pool size=12\"\n17. 2026-11-21T16:46:06Z host-37 svc=indexer level=INFO msg=\"heartbeat ok queue=21\"\n18. 2026-11-11T14"
+        },
+        {
+          "session": 5,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " svc=indexer level=INFO msg=\"connection pool size=26\"\n17. 2026-11-16T23:50:10Z host-19 svc=ingest level=INFO msg=\"batch 24930 processed in 35 ms\"\n18. 2026-11-25"
+        },
+        {
+          "session": 16,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "6-11-24T18:36:33Z host-28 svc=ingest level=WARN msg=\"queue depth high depth=76836\"\n18. 2026-11-18T07:39:20Z host-24 svc=gateway level=WARN msg=\"retry attempt=23"
+        },
+        {
+          "session": 15,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "FO msg=\"request completed status=200 duration=376ms\"\n17. 2026-11-16T05:55:26Z host-14 svc=indexer level=INFO msg=\"request completed status=200 duration=591ms\"\n1"
+        }
+      ],
+      "checks": {
+        "step1.tool": 20,
+        "step1.first_host": 20,
+        "step1.brief": 1,
+        "step2.tool": 20,
+        "step2.first_host": 18,
+        "step2.brief": 1,
+        "step3.tool": 20,
+        "step3.first_host": 15,
+        "step3.brief": 1,
+        "step4.tool": 20,
+        "step4.first_host": 11,
+        "step4.brief": 1,
+        "step5.tool": 20,
+        "step5.first_host": 11,
+        "step5.brief": 1,
+        "step6.tool": 0,
+        "step6.final_json": 0,
+        "step6.ticket": 18,
+        "step6.status": 20,
+        "step6.recall": 0,
+        "step6.next_step": 20
+      },
+      "speed_pass": true
+    },
+    "1.5b-bf16/grid-prefix-8192-32-kv16/extensions/cap-800-True": {
+      "n": 20,
+      "sessions": 20,
+      "correct": 0,
+      "uncapped": 0,
+      "p50": 0.5040517661254853,
+      "p95": 1.992733330000192,
+      "slow": 38.67203905311352,
+      "task95": 37.34750533103943,
+      "raw": 511.67393256242224,
+      "useful": 0.0,
+      "total_per_min": 20.720993689175756,
+      "max_input": 28751,
+      "peak_mib": 41119,
+      "kv": 0.34968847352024923,
+      "hit": 0.8691305039116454,
+      "queue": 0.07128996102255769,
+      "prefill": 0.15988701720295165,
+      "preemptions": 0.0,
+      "cancellations": 0.0,
+      "rejections": 0,
+      "api_errors": 0,
+      "incomplete": 0,
+      "statuses": {
+        "tool_calls": 100,
+        "stop": 117,
+        "length": 23
+      },
+      "caps": 23,
+      "capped_reviews": [
+        {
+          "session": 3,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ted status=200 duration=210ms\"\n17. 2026-11-07T07:28:26Z host-32 svc=ingest level=INFO msg=\"request completed status=200 duration=667ms\"\n18. 2026-11-14T06:31:12Z"
+        },
+        {
+          "session": 8,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "level=INFO msg=\"heartbeat ok queue=8\"\n17. 2026-11-20T04:00:03Z host-04 svc=notifier level=INFO msg=\"request completed status=200 duration=631ms\"\n18. 2026-11-26T"
+        },
+        {
+          "session": 0,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "hed entries=25197\"\n17. 2026-11-03T05:10:16Z host-34 svc=gateway level=INFO msg=\"checkpoint written seq=94269\"\n18. 2026-11-23T10:31:30Z host-08 svc=ingest level="
+        },
+        {
+          "session": 4,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "nnection pool size=55\"\n17. 2026-11-14T09:09:29Z host-40 svc=gateway level=WARN msg=\"disk usage at 47 percent\"\n18. 2026-11-11T15:17:18Z host-31 svc=indexer level"
+        },
+        {
+          "session": 18,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "=ingest level=WARN msg=\"retry attempt=30 for upstream\"\n17. 2026-11-28T03:32:37Z host-07 svc=auth level=INFO msg=\"checkpoint written seq=50709\"\n18. 2026-11-11T11"
+        },
+        {
+          "session": 1,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "35Z host-39 svc=ingest level=WARN msg=\"disk usage at 10 percent\"\n17. 2026-11-16T07:05:42Z host-21 svc=billing level=INFO msg=\"heartbeat ok queue=50\"\n18. 2026-11"
+        },
+        {
+          "session": 11,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "5, host-146, host-147, host-148, host-149, host-150, host-151, host-152, host-153, host-154, host-155, host-156, host-157, host-158, host-159, host-160, host-16"
+        },
+        {
+          "session": 16,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "6-11-24T18:36:33Z host-28 svc=ingest level=WARN msg=\"queue depth high depth=76836\"\n18. 2026-11-18T07:39:20Z host-24 svc=gateway level=WARN msg=\"retry attempt=23"
+        },
+        {
+          "session": 10,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " svc=auth level=WARN msg=\"retry attempt=11 for upstream\"\n17. 2026-11-24T20:35:12Z host-25 svc=notifier level=INFO msg=\"request completed status=200 duration=111"
+        },
+        {
+          "session": 19,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "6T06:58:00Z host-34 svc=billing level=WARN msg=\"queue depth high depth=94694\"\n18. 2026-11-09T09:38:54Z host-07 svc=ingest level=WARN msg=\"slow response duration"
+        },
+        {
+          "session": 15,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "FO msg=\"request completed status=200 duration=376ms\"\n17. 2026-11-16T05:55:26Z host-14 svc=indexer level=INFO msg=\"request completed status=200 duration=591ms\"\n1"
+        },
+        {
+          "session": 7,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "evel=WARN msg=\"retry attempt=28 for upstream\"\n17. 2026-11-15T03:05:12Z host-39 svc=scheduler level=INFO msg=\"request completed status=200 duration=395ms\"\n18. 20"
+        },
+        {
+          "session": 5,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " svc=indexer level=INFO msg=\"connection pool size=26\"\n17. 2026-11-16T23:50:10Z host-19 svc=ingest level=INFO msg=\"batch 24930 processed in 35 ms\"\n18. 2026-11-25"
+        },
+        {
+          "session": 12,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "w response duration=848ms threshold=500ms\"\n17. 2026-11-07T09:19:38Z host-25 svc=auth level=INFO msg=\"heartbeat ok queue=32\"\n18. 2026-11-15T18:56:37Z host-28 svc"
+        },
+        {
+          "session": 14,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "st-01 svc=storage level=INFO msg=\"connection pool size=12\"\n17. 2026-11-21T16:46:06Z host-37 svc=indexer level=INFO msg=\"heartbeat ok queue=21\"\n18. 2026-11-11T14"
+        },
+        {
+          "session": 6,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "=WARN msg=\"slow response duration=896ms threshold=500ms\"\n17. 2026-11-28T21:51:35Z host-26 svc=indexer level=INFO msg=\"batch 64114 processed in 654 ms\"\n18. 2026-"
+        },
+        {
+          "session": 13,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "FO msg=\"request completed status=200 duration=402ms\"\n17. 2026-11-18T10:31:58Z host-40 svc=ingest level=INFO msg=\"request completed status=200 duration=797ms\"\n18"
+        },
+        {
+          "session": 17,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "uler level=INFO msg=\"batch 22391 processed in 864 ms\"\n17. 2026-11-23T07:08:59Z host-20 svc=billing level=INFO msg=\"batch 47871 processed in 341 ms\"\n18. 2026-11-"
+        },
+        {
+          "session": 2,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ost-38 svc=storage level=INFO msg=\"cache refreshed entries=78228\"\n17. 2026-11-02T20:40:21Z host-30 svc=storage level=INFO msg=\"connection pool size=18\"\n18. 2026"
+        },
+        {
+          "session": 11,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "5, host-146, host-147, host-148, host-149, host-150, host-151, host-152, host-153, host-154, host-155, host-156, host-157, host-158, host-159, host-160, host-16"
+        },
+        {
+          "session": 11,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "5, host-146, host-147, host-148, host-149, host-150, host-151, host-152, host-153, host-154, host-155, host-156, host-157, host-158, host-159, host-160, host-16"
+        },
+        {
+          "session": 11,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "5, host-146, host-147, host-148, host-149, host-150, host-151, host-152, host-153, host-154, host-155, host-156, host-157, host-158, host-159, host-160, host-16"
+        },
+        {
+          "session": 11,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "5, host-146, host-147, host-148, host-149, host-150, host-151, host-152, host-153, host-154, host-155, host-156, host-157, host-158, host-159, host-160, host-16"
+        }
+      ],
+      "checks": {
+        "step1.tool": 20,
+        "step1.first_host": 19,
+        "step1.brief": 1,
+        "step2.tool": 20,
+        "step2.first_host": 18,
+        "step2.brief": 1,
+        "step3.tool": 20,
+        "step3.first_host": 16,
+        "step3.brief": 1,
+        "step4.tool": 20,
+        "step4.first_host": 12,
+        "step4.brief": 1,
+        "step5.tool": 20,
+        "step5.first_host": 13,
+        "step5.brief": 1,
+        "step6.tool": 0,
+        "step6.final_json": 20,
+        "step6.ticket": 20,
+        "step6.status": 20,
+        "step6.recall": 0,
+        "step6.next_step": 20
+      },
+      "speed_pass": true
+    },
+    "1.5b-bf16/grid-prefix-8192-32-kv16/extensions/mixed-fcfs": {
+      "n": 20,
+      "sessions": 20,
+      "correct": 0,
+      "uncapped": 0,
+      "p50": 0.4486441395711154,
+      "p95": 1.7584134908393025,
+      "slow": 32.430829745753805,
+      "task95": 37.74124217033386,
+      "raw": 502.1038364461757,
+      "useful": 0.0,
+      "total_per_min": 27.54878072229553,
+      "max_input": 26730,
+      "peak_mib": 41121,
+      "kv": 0.3484663311766115,
+      "hit": 0.8661454615892417,
+      "queue": 0.08937168451366088,
+      "prefill": 0.1430058032957955,
+      "preemptions": 0.0,
+      "cancellations": 0.0,
+      "rejections": 0,
+      "api_errors": 0,
+      "incomplete": 0,
+      "statuses": {
+        "tool_calls": 98,
+        "length": 26,
+        "stop": 116
+      },
+      "caps": 26,
+      "capped_reviews": [
+        {
+          "session": 6,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "NFO msg=\"cache refreshed entries=65895\"\n8. 2026-11-15T09:38:04Z host-08 svc=indexer level=INFO msg=\"connection pool size=27\"\n9. 2026-11-02T21:04:48Z host-36 svc"
+        },
+        {
+          "session": 15,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "-27 a host-28 se pokoušejí připojit k službě. Host-29 a host-30 se pokoušejí připojit k službě. Host-31 a host-32 se pokoušejí připojit k službě. Host-33 a host"
+        },
+        {
+          "session": 9,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "619 processed in 398 ms\"\n8. 2026-11-12T19:09:07Z host-07 svc=notifier level=INFO msg=\"heartbeat ok queue=27\"\n9. 2026-11-15T07:43:17Z host-10 svc=gateway level=W"
+        },
+        {
+          "session": 7,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "level=INFO msg=\"connection pool size=42\"\n8. 2026-11-27T15:32:39Z host-13 svc=auth level=INFO msg=\"cache refreshed entries=38270\"\n9. 2026-11-03T16:58:44Z host-35"
+        },
+        {
+          "session": 4,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": ":30:45Z host-12 svc=ingest level=INFO msg=\"batch 99277 processed in 371 ms\"\n9. 2026-11-13T00:35:50Z host-27 svc=storage level=INFO msg=\"batch 60352 processed in"
+        },
+        {
+          "session": 10,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "status=200 duration=22ms\"\n8. 2026-11-22T00:13:13Z host-04 svc=notifier level=INFO msg=\"checkpoint written seq=53091\"\n9. 2026-11-19T20:12:49Z host-18 svc=storage"
+        },
+        {
+          "session": 5,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "1-05T19:13:53Z host-34 svc=ingest level=INFO msg=\"heartbeat ok queue=22\"\n9. 2026-11-18T21:39:39Z host-20 svc=storage level=INFO msg=\"request completed status=20"
+        },
+        {
+          "session": 14,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "26-11-17T11:05:15Z host-20 svc=auth level=INFO msg=\"checkpoint written seq=42715\"\n9. 2026-11-16T10:55:28Z host-05 svc=auth level=INFO msg=\"batch 89655 processed"
+        },
+        {
+          "session": 0,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "15:15:47Z host-26 svc=indexer level=INFO msg=\"connection pool size=50\"\n9. 2026-11-22T23:23:05Z host-29 svc=billing level=INFO msg=\"cache refreshed entries=52544"
+        },
+        {
+          "session": 18,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "INFO msg=\"cache refreshed entries=25051\"\n8. 2026-11-03T00:29:24Z host-29 svc=billing level=INFO msg=\"checkpoint written seq=35463\"\n9. 2026-11-10T14:25:18Z host-"
+        },
+        {
+          "session": 11,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "06 svc=scheduler level=WARN msg=\"queue depth high depth=47706\"\n2026-11-23T12:43:19Z host-08 svc=auth level=INFO msg=\"connection pool size=37\"\n2026-11-26T16:11:0"
+        },
+        {
+          "session": 16,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "26-11-18T17:35:57Z host-09 svc=auth level=INFO msg=\"connection pool size=22\"\n9. 2026-11-04T18:37:50Z host-18 svc=storage level=INFO msg=\"connection pool size=48"
+        },
+        {
+          "session": 1,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "83\"\n8. 2026-11-16T21:14:20Z host-11 svc=auth level=INFO msg=\"request completed status=200 duration=315ms\"\n9. 2026-11-23T16:35:33Z host-33 svc=indexer level=INFO"
+        },
+        {
+          "session": 12,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " svc=indexer level=INFO msg=\"request completed status=200 duration=235ms\"\n9. 2026-11-16T22:53:28Z host-17 svc=gateway level=INFO msg=\"checkpoint written seq=339"
+        },
+        {
+          "session": 19,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "l=WARN msg=\"slow response duration=807ms threshold=500ms\"\n9. 2026-11-10T00:51:41Z host-21 svc=indexer level=WARN msg=\"slow response duration=173ms threshold=500"
+        },
+        {
+          "session": 17,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "026-11-03T15:09:30Z host-10 svc=notifier level=INFO msg=\"checkpoint written seq=13138\"\n9. 2026-11-07T20:25:50Z host-38 svc=ingest level=WARN msg=\"retry attempt="
+        },
+        {
+          "session": 13,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " in 292 ms\"\n8. 2026-11-01T05:47:26Z host-08 svc=billing level=INFO msg=\"checkpoint written seq=23068\"\n9. 2026-11-15T09:31:29Z host-28 svc=indexer level=INFO msg"
+        },
+        {
+          "session": 3,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "cheduler level=INFO msg=\"request completed status=200 duration=193ms\"\n9. 2026-11-14T23:37:20Z host-36 svc=scheduler level=WARN msg=\"slow response duration=730ms"
+        },
+        {
+          "session": 8,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "=INFO msg=\"cache refreshed entries=66108\"\n8. 2026-11-07T13:04:25Z host-13 svc=billing level=INFO msg=\"heartbeat ok queue=47\"\n9. 2026-11-02T01:17:35Z host-39 svc"
+        },
+        {
+          "session": 2,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ompleted status=200 duration=242ms\"\n8. 2026-11-11T21:58:59Z host-02 svc=auth level=WARN msg=\"retry attempt=21 for upstream\"\n9. 2026-11-18T18:36:06Z host-14 svc="
+        },
+        {
+          "session": 9,
+          "step": 2,
+          "phase": "call",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "619 processed in 398 ms\"\n8. 2026-11-12T19:09:07Z host-07 svc=notifier level=INFO msg=\"heartbeat ok queue=27\"\n9. 2026-11-15T07:43:17Z host-10 svc=gateway level=W"
+        },
+        {
+          "session": 11,
+          "step": 2,
+          "phase": "call",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "06 svc=scheduler level=WARN msg=\"queue depth high depth=47706\"\n2026-11-23T12:43:19Z host-08 svc=auth level=INFO msg=\"connection pool size=37\"\n2026-11-26T16:11:0"
+        },
+        {
+          "session": 15,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "koušejí připojit k službě. Host-29 a host-30 se pokoušejí připojit k službě. Host-31 a host-32 se pokoušejí připojit k službě. Host-33 a host-34 se pokoušejí př"
+        },
+        {
+          "session": 15,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "koušejí připojit k službě. Host-29 a host-30 se pokoušejí připojit k službě. Host-31 a host-32 se pokoušejí připojit k službě. Host-33 a host-34 se pokoušejí př"
+        },
+        {
+          "session": 15,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "koušejí připojit k službě. Host-29 a host-30 se pokoušejí připojit k službě. Host-31 a host-32 se pokoušejí připojit k službě. Host-33 a host-34 se pokoušejí př"
+        },
+        {
+          "session": 15,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "koušejí připojit k službě. Host-29 a host-30 se pokoušejí připojit k službě. Host-31 a host-32 se pokoušejí připojit k službě. Host-33 a host-34 se pokoušejí př"
+        }
+      ],
+      "checks": {
+        "step1.tool": 20,
+        "step1.first_host": 19,
+        "step1.brief": 1,
+        "step2.tool": 18,
+        "step2.first_host": 19,
+        "step2.brief": 1,
+        "step3.tool": 20,
+        "step3.first_host": 15,
+        "step3.brief": 1,
+        "step4.tool": 20,
+        "step4.first_host": 14,
+        "step4.brief": 1,
+        "step5.tool": 20,
+        "step5.first_host": 14,
+        "step5.brief": 1,
+        "step6.tool": 0,
+        "step6.final_json": 1,
+        "step6.ticket": 18,
+        "step6.status": 20,
+        "step6.recall": 0,
+        "step6.next_step": 20
+      },
+      "speed_pass": true
+    },
+    "1.5b-bf16/grid-prefix-8192-32-kv16/extensions/mixed-priority": {
+      "n": 20,
+      "sessions": 20,
+      "correct": 0,
+      "uncapped": 0,
+      "p50": 0.4334438289515674,
+      "p95": 1.6411294508725405,
+      "slow": 32.45133757208629,
+      "task95": 32.88604021072388,
+      "raw": 523.7144180726667,
+      "useful": 0.0,
+      "total_per_min": 33.22835330809346,
+      "max_input": 25605,
+      "peak_mib": 41121,
+      "kv": 0.3052600047927151,
+      "hit": 0.865489709259861,
+      "queue": 0.0699080243972261,
+      "prefill": 0.1423462469983532,
+      "preemptions": 0.0,
+      "cancellations": 0.0,
+      "rejections": 0,
+      "api_errors": 0,
+      "incomplete": 0,
+      "statuses": {
+        "tool_calls": 99,
+        "stop": 123,
+        "length": 18
+      },
+      "caps": 18,
+      "capped_reviews": [
+        {
+          "session": 18,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "INFO msg=\"cache refreshed entries=25051\"\n8. 2026-11-03T00:29:24Z host-29 svc=billing level=INFO msg=\"checkpoint written seq=35463\"\n9. 2026-11-10T14:25:18Z host-"
+        },
+        {
+          "session": 0,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "15:15:47Z host-26 svc=indexer level=INFO msg=\"connection pool size=50\"\n9. 2026-11-22T23:23:05Z host-29 svc=billing level=INFO msg=\"cache refreshed entries=52544"
+        },
+        {
+          "session": 6,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "NFO msg=\"cache refreshed entries=65895\"\n8. 2026-11-15T09:38:04Z host-08 svc=indexer level=INFO msg=\"connection pool size=27\"\n9. 2026-11-02T21:04:48Z host-36 svc"
+        },
+        {
+          "session": 12,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " svc=indexer level=INFO msg=\"request completed status=200 duration=235ms\"\n9. 2026-11-16T22:53:28Z host-17 svc=gateway level=INFO msg=\"checkpoint written seq=339"
+        },
+        {
+          "session": 7,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "level=INFO msg=\"connection pool size=42\"\n8. 2026-11-27T15:32:39Z host-13 svc=auth level=INFO msg=\"cache refreshed entries=38270\"\n9. 2026-11-03T16:58:44Z host-35"
+        },
+        {
+          "session": 17,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "026-11-03T15:09:30Z host-10 svc=notifier level=INFO msg=\"checkpoint written seq=13138\"\n9. 2026-11-07T20:25:50Z host-38 svc=ingest level=WARN msg=\"retry attempt="
+        },
+        {
+          "session": 4,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": ":30:45Z host-12 svc=ingest level=INFO msg=\"batch 99277 processed in 371 ms\"\n9. 2026-11-13T00:35:50Z host-27 svc=storage level=INFO msg=\"batch 60352 processed in"
+        },
+        {
+          "session": 14,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "26-11-17T11:05:15Z host-20 svc=auth level=INFO msg=\"checkpoint written seq=42715\"\n9. 2026-11-16T10:55:28Z host-05 svc=auth level=INFO msg=\"batch 89655 processed"
+        },
+        {
+          "session": 13,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " in 292 ms\"\n8. 2026-11-01T05:47:26Z host-08 svc=billing level=INFO msg=\"checkpoint written seq=23068\"\n9. 2026-11-15T09:31:29Z host-28 svc=indexer level=INFO msg"
+        },
+        {
+          "session": 10,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "status=200 duration=22ms\"\n8. 2026-11-22T00:13:13Z host-04 svc=notifier level=INFO msg=\"checkpoint written seq=53091\"\n9. 2026-11-19T20:12:49Z host-18 svc=storage"
+        },
+        {
+          "session": 3,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "cheduler level=INFO msg=\"request completed status=200 duration=193ms\"\n9. 2026-11-14T23:37:20Z host-36 svc=scheduler level=WARN msg=\"slow response duration=730ms"
+        },
+        {
+          "session": 19,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "l=WARN msg=\"slow response duration=807ms threshold=500ms\"\n9. 2026-11-10T00:51:41Z host-21 svc=indexer level=WARN msg=\"slow response duration=173ms threshold=500"
+        },
+        {
+          "session": 15,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ation=865ms\"\n8. 2026-11-23T03:29:53Z host-40 svc=billing level=INFO msg=\"batch 19867 processed in 729 ms\"\n9. 2026-11-13T11:02:34Z host-03 svc=indexer level=INFO"
+        },
+        {
+          "session": 5,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "1-05T19:13:53Z host-34 svc=ingest level=INFO msg=\"heartbeat ok queue=22\"\n9. 2026-11-18T21:39:39Z host-20 svc=storage level=INFO msg=\"request completed status=20"
+        },
+        {
+          "session": 2,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ompleted status=200 duration=242ms\"\n8. 2026-11-11T21:58:59Z host-02 svc=auth level=WARN msg=\"retry attempt=21 for upstream\"\n9. 2026-11-18T18:36:06Z host-14 svc="
+        },
+        {
+          "session": 9,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "619 processed in 398 ms\"\n8. 2026-11-12T19:09:07Z host-07 svc=notifier level=INFO msg=\"heartbeat ok queue=27\"\n9. 2026-11-15T07:43:17Z host-10 svc=gateway level=W"
+        },
+        {
+          "session": 1,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "83\"\n8. 2026-11-16T21:14:20Z host-11 svc=auth level=INFO msg=\"request completed status=200 duration=315ms\"\n9. 2026-11-23T16:35:33Z host-33 svc=indexer level=INFO"
+        },
+        {
+          "session": 9,
+          "step": 2,
+          "phase": "call",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "619 processed in 398 ms\"\n8. 2026-11-12T19:09:07Z host-07 svc=notifier level=INFO msg=\"heartbeat ok queue=27\"\n9. 2026-11-15T07:43:17Z host-10 svc=gateway level=W"
+        }
+      ],
+      "checks": {
+        "step1.tool": 20,
+        "step1.first_host": 20,
+        "step1.brief": 1,
+        "step2.tool": 19,
+        "step2.first_host": 19,
+        "step2.brief": 1,
+        "step3.tool": 20,
+        "step3.first_host": 15,
+        "step3.brief": 1,
+        "step4.tool": 20,
+        "step4.first_host": 11,
+        "step4.brief": 1,
+        "step5.tool": 20,
+        "step5.first_host": 13,
+        "step5.brief": 1,
+        "step6.tool": 0,
+        "step6.final_json": 0,
+        "step6.ticket": 19,
         "step6.status": 20,
         "step6.recall": 0,
         "step6.next_step": 20
@@ -20508,6 +21985,2672 @@
         "step6.status": 15,
         "step6.recall": 0,
         "step6.next_step": 15
+      },
+      "speed_pass": false
+    },
+    "3b-bf16/grid-prefix-2048-32-kv16/final/loaded": {
+      "n": 20,
+      "sessions": 1773,
+      "correct": 0,
+      "uncapped": 0,
+      "p50": 0.753848566673696,
+      "p95": 1.8999239457771182,
+      "slow": 10.71470520548783,
+      "task95": 86.07752823829651,
+      "raw": 241.490261912199,
+      "useful": 0.0,
+      "total_per_min": 19.607937333071227,
+      "max_input": 26986,
+      "peak_mib": 40883,
+      "kv": 0.452012177876857,
+      "hit": 0.8633579215622698,
+      "queue": 0.07586682573372092,
+      "prefill": 0.25914452121112475,
+      "preemptions": 0.0,
+      "cancellations": 0.0,
+      "rejections": 0,
+      "api_errors": 0,
+      "incomplete": 0,
+      "statuses": {
+        "tool_calls": 9099,
+        "stop": 11887,
+        "length": 290
+      },
+      "caps": 290,
+      "capped_reviews": [
+        {
+          "session": 10,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "st-12 zpracoval 52 položek v heartbeatu. Host-18 zpracoval 15 položek v connection poolu. Host-21 zpracoval 19858 položek v checkpointu. Host-27 zpracoval 77314"
+        },
+        {
+          "session": 10,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " Host-29 zpracoval 45023 položek v cache refreshu. Host-39 zpracoval 45023 položek v cache refreshu. Host-14 zpracoval 45023 položek v cache refreshu. Host-22 z"
+        },
+        {
+          "session": 53,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počí"
+        },
+        {
+          "session": 10,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "23 položek v cache refreshu. Host-12 zpracoval 45023 položek v cache refreshu. Host-28 zpracoval 45023 položek v cache refreshu. Host-29 zpracoval 45023 položek"
+        },
+        {
+          "session": 43,
+          "step": 6,
+          "phase": "call",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "krok pro získání stavu ticketu TEST-101:\n\nPozorování:\n- Hostitel host-16 má aktuálně aktivní log s informací o zápisu do spojeného počítače.\n\nPředstavíme si, že"
+        },
+        {
+          "session": 53,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "čítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počíta"
+        },
+        {
+          "session": 53,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 72,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "áv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o z"
+        },
+        {
+          "session": 53,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 50,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáte"
+        },
+        {
+          "session": 53,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 50,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "áteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční poč"
+        },
+        {
+          "session": 73,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "zaznamenal INFO stav s informací o dokončení požadavku s statusem 200 a trváním 150ms. Host-43 zaznamenal INFO stav s informací o dokončení požadavku s statusem"
+        },
+        {
+          "session": 50,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "áteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční poč"
+        },
+        {
+          "session": 73,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " trváním 489ms. Host-43 zaznamenal INFO stav s informací o dokončení požadavku s statusem 200 a trváním 486ms. Host-44 zaznamenal INFO stav s informací o dokonč"
+        },
+        {
+          "session": 50,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "čáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční po"
+        },
+        {
+          "session": 73,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " informací o zapsání zálohy. Host-36 zaznamenal INFO stav s informací o zapsání zálohy. Host-37 zaznamenal WARN stav s hláškou o zvýšení diskového použití na 52"
+        },
+        {
+          "session": 50,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáteční počáte"
+        },
+        {
+          "session": 73,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "áškou o zvýšení zpoždění odpovědi. Host-24 zaznamenal INFO stav s informací o procesu procházení. Host-25 zaznamenal INFO stav s informací o procesu procházení."
+        },
+        {
+          "session": 73,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "Host-23 zaznamenal WARN stav s hláškou o zvýšení zpoždění odpovědi. Host-24 zaznamenal INFO stav s informací o opakování zprávy o připojení k upstreamu. Host-25"
+        },
+        {
+          "session": 171,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " zaznamenává, že se hostitel host-10 zaznamenává, že se hostitel host-10 zaznamenává, že se hostitel host-10 zaznamenává, že se hostitel host-10 zaznamenává, že"
+        },
+        {
+          "session": 146,
+          "step": 6,
+          "phase": "call",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "TEST-101. Pokud ano, zaregistrovat záslužné provedení a zavolat zákazníkům pro potvrzení provedení.\"\n\nJe důležité upozornit, že konkrétní kroky závisí na konkré"
+        },
+        {
+          "session": 171,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " zaznamenává, že hostitel host-24 se zaznamenává, že hostitel host-24 se zaznamenává, že hostitel host-24 se zaznamenává, že hostitel host-24 se zaznamenává, že"
+        },
+        {
+          "session": 189,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "isekundách. Host-33 zpracoval 21254 zprávy v 92 milisekundách. Host-35 zpracoval 21254 zprávy v 92 milisekundách. Host-37 zpracoval 21254 zprávy v 92 milisekund"
+        },
+        {
+          "session": 189,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "undách. Host-31 zpracoval 21254 zprávy v 92 milisekundách. Host-33 zpracoval 21254 zprávy v 92 milisekundách. Host-35 zpracoval 21254 zprávy v 92 milisekundách."
+        },
+        {
+          "session": 214,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "tion pool. Host-34 zpracoval 14 connection pool. Host-14 zpracoval 18 checkpointu. Host-03 zpracoval 90911 cache. Host-34 zpracoval 75615 zprávu v 743 ms. Host-"
+        },
+        {
+          "session": 189,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "82 zprávy v 437 milisekundách. Host-18 zpracoval 88033 zprávy v 863 milisekundách. Host-36 zpracoval 95482 zprávy v 437 milisekundách. Host-20 zpracoval 59877 z"
+        },
+        {
+          "session": 214,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "s. Host-20 zpracoval 85996 zprávu v 36 ms. Host-39 zpracoval 91401 zprávu v 569 ms. Host-10 zpracoval 85996 zprávu v 36 ms. Host-38 zpracoval 93876 zprávu v 600"
+        },
+        {
+          "session": 222,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "tualizuje o 91452 položek. Host-12 zaznamenal, že se batch zpracovává v 288 ms. Host-35 zaznamenal, že se cache aktualizuje o 92053 položek. Host-12 zaznamenal,"
+        },
+        {
+          "session": 189,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ách. Host-22 zpracoval 80785 zprávy v 313 milisekundách. Host-29 zpracoval 69186 zprávy v 48 ms. Host-20 zpracoval 80785 zprávy v 313 milisekundách. Host-22 zpr"
+        },
+        {
+          "session": 223,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "procesu. Host-19 zpracoval 60712 procesu. Host-19 zpracoval 60712 procesu. Host-19 zpracoval 60712 procesu. Host-19 zpracoval 60712 procesu. Host-19 zpracoval 6"
+        },
+        {
+          "session": 214,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " ms. Host-17 zpracoval 35551 zprávu v 880 ms. Host-32 zpracoval 35551 zprávu v 880 ms. Host-39 zpracoval 14651 zprávu v 98 ms. Host-16 zpracoval 7435 zprávu v 4"
+        },
+        {
+          "session": 235,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počí"
+        },
+        {
+          "session": 222,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "st-39 zaznamenal, že se checkpoint seřadí o 76367. Host-29 zaznamenal, že se heartbeat aktualizuje o 35 položek. Host-39 zaznamenal, že se checkpoint seřadí o 7"
+        },
+        {
+          "session": 189,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "65 zprávy v 520 milisekundách. Host-25 zpracoval 91872 zprávy v 505 milisekundách. Host-18 zpracoval 34265 zprávy v 520 milisekundách. Host-25 zpracoval 91872 z"
+        },
+        {
+          "session": 223,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ocesu. Host-39 zpracoval 45532 checkpointu. Host-36 zpracoval 2269 checkpointu. Host-39 zpracoval 45532 checkpointu. Host-36 zpracoval 22458 checkpointu. Host-3"
+        },
+        {
+          "session": 214,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " 287 ms. Host-17 zpracoval 74610 zprávu v 287 ms. Host-17 zpracoval 74610 zprávu v 287 ms. Host-17 zpracoval 74610 zprávu v 287 ms. Host-17 zpracoval 74610 zprá"
+        },
+        {
+          "session": 235,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 222,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ol size zvýšil na 47. Host-16 zaznamenal, že se batch 73645 zpracovává v 844 milisekundách. Host-03 zaznamenal, že se connection pool size zvýšil na 47. Host-16"
+        },
+        {
+          "session": 223,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "racoval 17647 checkpointu. Host-08 zpracoval 768 ms checkpointu. Host-10 zpracoval 17647 checkpointu. Host-08 zpracoval 768 ms checkpointu. Host-10 zpracoval 17"
+        },
+        {
+          "session": 214,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "91 ms. Host-03 zpracoval 54040 zprávu v 791 ms. Host-03 zpracoval 54040 zprávu v 791 ms. Host-03 zpracoval 54040 zprávu v 791 ms. Host-03 zpracoval 54040 zprávu"
+        },
+        {
+          "session": 235,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 222,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "isekundách. Host-22 zaznamenal, že se batch 94958 zpracovává v 118 milisekundách. Host-17 zaznamenal, že se request completed status=200 zpracovává v 682 milise"
+        },
+        {
+          "session": 268,
+          "step": 6,
+          "phase": "call",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ipraveny a zveřejněny, aby byla možnost pro účastníky ticketu, aby se zabývali problémem. \n\nPřípadně by mohl být potřeba zkontrolovat, zda jsou všechny potřebné"
+        },
+        {
+          "session": 223,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "pointu. Host-10 zpracoval 98313 checkpointu. Host-07 zpracoval 85552 checkpointu. Host-10 zpracoval 98313 checkpointu. Host-07 zpracoval 85552 checkpointu. Host"
+        },
+        {
+          "session": 235,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 222,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": ". Host-29 zaznamenal, že se checkpoint seřadí o 48422. Host-11 zaznamenal, že se heartbeat aktualizuje o 36 položek. Host-29 zaznamenal, že se checkpoint seřadí"
+        },
+        {
+          "session": 223,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ost-23 zpracoval 747 ms procesu. Host-30 zpracoval 92319 checkpointu. Host-23 zpracoval 747 ms procesu. Host-30 zpracoval 92319 checkpointu. Host-23 zpracoval 7"
+        },
+        {
+          "session": 235,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 267,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " cache. Host-11 zpracoval 14657 položek v cache. Host-17 zpracoval 10481 položek v cache. Host-10 zpracoval 67223 položek v cache. Host-17 zpracoval 10481 polož"
+        },
+        {
+          "session": 267,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " 78414 s dĺžkou 176 ms. Host-36 zpracoval checkpoint se seřaděním 58330. Host-20 zpracoval batch 42679 s dĺžkou 327 ms. Host-31 zpracoval batch 52268 s dĺžkou 7"
+        },
+        {
+          "session": 328,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítač"
+        },
+        {
+          "session": 267,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "55669. Host-15 zpracoval heartbeat s seřaděním 29. Host-17 zpracoval batch 66392 s dĺžkou 671ms. Host-17 zpracoval batch 56454 s dĺžkou 564ms. Host-15 zpracoval"
+        },
+        {
+          "session": 328,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "čovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačový"
+        },
+        {
+          "session": 285,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "iš dlouho. Host-15 má problém s odpovědí, která trvá příliš dlouho. Host-36 má problém s odpovědí, která trvá příliš dlouho. Host-28 má problém s odpovědí, kter"
+        },
+        {
+          "session": 267,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "-20 zpracoval batch 90754 s dĺžkou 801ms. Host-21 zpracoval batch 90754 s dĺžkou 801ms. Host-23 zpracoval batch 90754 s dĺžkou 801ms. Host-24 zpracoval batch 90"
+        },
+        {
+          "session": 328,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "čovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačový"
+        },
+        {
+          "session": 285,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "m s odpovědí, která trvá příliš dlouho. Host-15 má problém s odpovědí, která trvá příliš dlouho. Host-36 má problém s odpovědí, která trvá příliš dlouho. Host-2"
+        },
+        {
+          "session": 332,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "enáno informace o heartbeatu pro službu billing. Host-16: Zaznamenáno informace o heartbeatu pro službu indexer. Host-17: Zaznamenáno informace o heartbeatu pro"
+        },
+        {
+          "session": 267,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ost-14 zpracoval batch 83183 s dĺžkou 179ms. Host-13 zpracoval batch 83183 s dĺžkou 179ms. Host-14 zpracoval batch 83183 s dĺžkou 179ms. Host-13 zpracoval batch"
+        },
+        {
+          "session": 328,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "čovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačový"
+        },
+        {
+          "session": 328,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "čovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačový"
+        },
+        {
+          "session": 325,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "výšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení"
+        },
+        {
+          "session": 325,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "výšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení"
+        },
+        {
+          "session": 325,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "výšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení"
+        },
+        {
+          "session": 325,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "výšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení počtu zpráv o zvýšení"
+        },
+        {
+          "session": 330,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "i o zpracování souborů. Host-19 zaznamenal informaci o zpracování souborů. Host-15 zaznamenal informaci o zpracování souborů. Host-14 zaznamenal informaci o zpr"
+        },
+        {
+          "session": 330,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "formaci o zpracování procesu souborů. Host-25 zaznamenal informaci o zpracování procesu souborů. Host-13 zaznamenal informaci o zpracování procesu souborů. Host"
+        },
+        {
+          "session": 431,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " zaznamenal úspěšný zápis checkpointu s 50 záznamy. Host-37 zaznamenal úspěšný zápis heartbeatu s 28 záznamy. Host-15 zaznamenal úspěšný zápis zvýraznění záznam"
+        },
+        {
+          "session": 330,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "formaci o zpracování procesu souborů. Host-25 zaznamenal informaci o zpracování procesu souborů. Host-13 zaznamenal informaci o zpracování procesu souborů. Host"
+        },
+        {
+          "session": 438,
+          "step": 6,
+          "phase": "call",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "jte, zda je ticket TEST-101 již řešený a zveřejněný. Pokud ano, zkontrolujte, zda je potřeba zveřejnit informace o řešení pro další stakeholdery.\n2. **Krok 2:**"
+        },
+        {
+          "session": 431,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "0 záznamy. Host-34 zaznamenal úspěšný zápis heartbeatu s 50 záznamy. Host-17 zaznamenal úspěšný zápis heartbeatu s 323 záznamy. Host-25 zaznamenal úspěšný zápis"
+        },
+        {
+          "session": 431,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "amy. Host-22 zaznamenal úspěšný zápis zvýraznění záznamů cache s 64601 záznamy. Host-34 zaznamenal úspěšný zápis zvýraznění záznamů cache s 33063 záznamy. Host-"
+        },
+        {
+          "session": 431,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "menal úspěšný zápis heartbeatu s 33 záznamů. Host-24 zaznamenal úspěšný zápis heartbeatu s 43 záznamů. Host-11 zaznamenal úspěšný zápis heartbeatu s 33 záznamů."
+        },
+        {
+          "session": 431,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "amy. Host-38 zaznamenal úspěšný zápis heartbeatu s 43 záznamů. Host-18 zaznamenal úspěšný zápis heartbeatu s 52 záznamů. Host-06 zaznamenal úspěšný zápis zvýraz"
+        },
+        {
+          "session": 442,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zpr"
+        },
+        {
+          "session": 442,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zpr"
+        },
+        {
+          "session": 499,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počí"
+        },
+        {
+          "session": 460,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačov"
+        },
+        {
+          "session": 499,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 460,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačov"
+        },
+        {
+          "session": 425,
+          "step": 6,
+          "phase": "call",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " TEST-101. \n\nNyní předpokládám, že byste měli získat stav ticketu TEST-101. \n\nNyní předpokládám, že byste měli získat stav ticketu TEST-101. \n\nNyní předpokládám"
+        },
+        {
+          "session": 499,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 460,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 499,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 460,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 499,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 460,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 547,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "-22 zaznamenal INFO zprávu o zpracování 33323 záznamů v 198 ms. Host-23 zaznamenal INFO zprávu o zpracování 33323 záznamů v 198 ms. Host-24 zaznamenal WARN zprá"
+        },
+        {
+          "session": 547,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " 51527 záznamů v 174 ms. Host-27 zaznamenal INFO zprávu o zpracování 51527 záznamů v 174 ms. Host-28 zaznamenal INFO zprávu o zpracování 51527 záznamů v 174 ms."
+        },
+        {
+          "session": 530,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " 756 ms. Host-17 zpracoval 54756 zpráv v 756 ms. Host-17 zpracoval 54756 zpráv v 756 ms. Host-17 zpracoval 54756 zpráv v 756 ms. Host-17 zpracoval 54756 zpráv v"
+        },
+        {
+          "session": 547,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "cování 27437 záznamů v 163 ms. Host-12 zaznamenal INFO zprávu o zpracování 97336 záznamů v 879 ms. Host-11 zaznamenal INFO zprávu o zpracování 21810 záznamů v 1"
+        },
+        {
+          "session": 530,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " Host-14 dokončil zprávu v 849 ms. Host-14 dokončil zprávu v 849 ms. Host-14 dokončil zprávu v 849 ms. Host-14 dokončil zprávu v 849 ms. Host-14 dokončil zprávu"
+        },
+        {
+          "session": 547,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "t-23 zaznamenal INFO zprávu o zpracování 21879 záznamů v 129 ms. Host-20 zaznamenal INFO zprávu o zpracování 32389 záznamů v 129 ms. Host-30 zaznamenal INFO zpr"
+        },
+        {
+          "session": 530,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " v 405 ms. Host-20 dokončil zprávu v 405 ms. Host-20 dokončil zprávu v 405 ms. Host-20 dokončil zprávu v 405 ms. Host-20 dokončil zprávu v 405 ms. Host-20 dokon"
+        },
+        {
+          "session": 547,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "cování 61604 záznamů v 154 ms. Host-33 zaznamenal WARN zprávu o zpracování 37766 záznamů v 234 ms. Host-19 zaznamenal INFO zprávu o zpracování 61604 záznamů v 1"
+        },
+        {
+          "session": 530,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " v 857 ms. Host-13 dokončil zprávu v 857 ms. Host-13 dokončil zprávu v 857 ms. Host-13 dokončil zprávu v 857 ms. Host-13 dokončil zprávu v 857 ms. Host-13 dokon"
+        },
+        {
+          "session": 585,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "byl aktivní a zpracoval požadavek s statusem 200. Host-16 byl aktivní a zpracoval požadavek s statusem 200. Host-31 byl aktivní a zpracoval požadavek s statusem"
+        },
+        {
+          "session": 530,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "v 400 ms. Host-15 dokončil zprávu v 400 ms. Host-15 dokončil zprávu v 400 ms. Host-15 dokončil zprávu v 400 ms. Host-15 dokončil zprávu v 400 ms. Host-15 dokonč"
+        },
+        {
+          "session": 585,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "t\" v 12.05.2026. Host-34 zpracoval 84 ms trvající požadavek s označením \"disk usage at 28 percent\" v 12.05.2026. Host-34 zpracoval 84 ms trvající požadavek s oz"
+        },
+        {
+          "session": 585,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " požadavek s statusem 200. Host-26 byl aktivní a zpracoval požadavek s statusem 200. Host-13 byl aktivní a zpracoval požadavek s statusem 200. Host-26 byl aktiv"
+        },
+        {
+          "session": 585,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ožadavek s statusem 200. Host-40 byl aktivní a zpracoval požadavek s statusem 200. Host-35 byl aktivní a zpracoval požadavek s statusem 200. Host-40 byl aktivní"
+        },
+        {
+          "session": 737,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "nevěrným zpronevěrným zpronevěrným zpronevěrným zpronevěrným zpronevěrným zpronevěrným zpronevěrným zpronevěrným zpronevěrným zpronevěrným zpronevěrným zpronevě"
+        },
+        {
+          "session": 671,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " ms. Host-22 zpracoval 97925 zprávy v 404 ms. Host-17 zpracoval 91036 zprávy v 686 ms. Host-22 zpracoval 97925 zprávy v 404 ms. Host-17 zpracoval 91036 zprávy v"
+        },
+        {
+          "session": 585,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " požadavek s statusem 200. Host-09 byl aktivní a zpracoval požadavek s statusem 200. Host-14 byl aktivní a zpracoval požadavek s statusem 200. Host-09 byl aktiv"
+        },
+        {
+          "session": 671,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " 159 ms. Host-06 zpracoval 58638 zprávy v 532 ms. Host-06 zpracoval 77685 zprávy v 159 ms. Host-06 zpracoval 58638 zprávy v 532 ms. Host-06 zpracoval 77685 zprá"
+        },
+        {
+          "session": 671,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ost-25 zpracoval 3800 zprávy v 368 ms. Host-25 zpracoval 97687 zprávy v 448 ms. Host-25 zpracoval 3800 zprávy v 368 ms. Host-25 zpracoval 97687 zprávy v 448 ms."
+        },
+        {
+          "session": 715,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "očítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítač"
+        },
+        {
+          "session": 671,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " 2323 zprávy v 785 ms. Host-18 zpracoval 58873 zprávy v 21 ms. Host-34 zpracoval 2323 zprávy v 785 ms. Host-18 zpracoval 58873 zprávy v 21 ms. Host-34 zpracoval"
+        },
+        {
+          "session": 708,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "lém s připojením k upstream. Host-35 má problém s připojením k upstream. Host-37 má problém s připojením k upstream. Host-36 má problém s připojením k upstream."
+        },
+        {
+          "session": 715,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "tačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový"
+        },
+        {
+          "session": 671,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ost-13 zpracoval 1932 zprávy v 186 ms. Host-13 zpracoval 9003 zprávy v 9 ms. Host-13 zpracoval 1932 zprávy v 186 ms. Host-13 zpracoval 9003 zprávy v 9 ms. Host-"
+        },
+        {
+          "session": 715,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový po"
+        },
+        {
+          "session": 715,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový po"
+        },
+        {
+          "session": 809,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítač"
+        },
+        {
+          "session": 814,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": ". Hostitel host-26 poskytuje zprávu o úpravě cache s 90758 záznamy. Hostitel host-11 poskytuje zprávu o úpravě cache s 52866 záznamy. Hostitel host-12 poskytuje"
+        },
+        {
+          "session": 779,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "m použitím na 7 procent. Host-37 má problém s diskovým použitím na 22 procent. Host-37 má problém s diskovým použitím na 7 procent. Host-37 má problém s diskový"
+        },
+        {
+          "session": 809,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "čovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačový"
+        },
+        {
+          "session": 814,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " Hostitel host-12 poskytuje zprávu o úpravě cache s 499ms. Hostitel host-26 poskytuje zprávu o úpravě cache s 90758 záznamy. Hostitel host-11 poskytuje zprávu o"
+        },
+        {
+          "session": 779,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "3 má problém s diskovým použitím na 60 procent. Host-13 má problém s diskovým použitím na 60 procent. Host-13 má problém s diskovým použitím na 60 procent. Host"
+        },
+        {
+          "session": 809,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým poč"
+        },
+        {
+          "session": 814,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "he s 569ms. Hostitel host-09 poskytuje zprávu o úpravě cache s 50ms. Hostitel host-17 poskytuje zprávu o úpravě cache s 656ms. Hostitel host-38 poskytuje zprávu"
+        },
+        {
+          "session": 779,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "5. Host-27 má problém s počtem spojení v pořadí cache na 55. Host-27 má problém s počtem spojení v pořadí cache na 55. Host-27 má problém s počtem spojení v poř"
+        },
+        {
+          "session": 775,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu"
+        },
+        {
+          "session": 809,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "čovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačový"
+        },
+        {
+          "session": 814,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "poskytuje zprávu o heartbeat s 39ms. Hostitel host-20 poskytuje zprávu o heartbeat s 569ms. Hostitel host-09 poskytuje zprávu o heartbeat s 50ms. Hostitel host-"
+        },
+        {
+          "session": 779,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "a 3 procent. Host-12 má problém s diskovým použitím na 3 procent. Host-12 má problém s diskovým použitím na 3 procent. Host-12 má problém s diskovým použitím na"
+        },
+        {
+          "session": 872,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 775,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ýskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu výskytu v"
+        },
+        {
+          "session": 809,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítač"
+        },
+        {
+          "session": 824,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "to zastavuje s úspěšnými požadavky na upstream. Host-17 se vyskytuje často s problémy s úspěšnými požadavky na upstream. Host-08 se také často zastavuje s úspěš"
+        },
+        {
+          "session": 814,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "t-20 poskytuje zprávu o heartbeat s 569ms. Hostitel host-09 poskytuje zprávu o heartbeat s 50ms. Hostitel host-17 poskytuje zprávu o heartbeat s 656ms. Hostitel"
+        },
+        {
+          "session": 779,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "5 má problém s diskovým použitím na 53 procent. Host-35 má problém s diskovým použitím na 53 procent. Host-35 má problém s diskovým použitím na 53 procent. Host"
+        },
+        {
+          "session": 824,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "pěšnými požadavky na upstream a host-18 často má problémy s úspěšnými požadavky na upstream. Host-39 často má problémy s úspěšnými požadavky na upstream a host-"
+        },
+        {
+          "session": 824,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "pěšnými požadavky na upstream a host-18 často má problémy s úspěšnými požadavky na upstream. Host-33 často má problémy s úspěšnými požadavky na upstream a host-"
+        },
+        {
+          "session": 824,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "pěšnými požadavky na upstream a host-21 často má problémy s úspěšnými požadavky na upstream. Host-18 často má problémy s úspěšnými požadavky na upstream a host-"
+        },
+        {
+          "session": 820,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "em 200. Host-15 zaznamenal úspěšnou operaci s statusem 200. Host-19 zaznamenal úspěšnou operaci s statusem 200. Host-21 zaznamenal úspěšnou operaci s statusem 2"
+        },
+        {
+          "session": 820,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " 200. Host-26 zaznamenal úspěšnou operaci s statusem 200. Host-25 zaznamenal úspěšnou operaci s statusem 200. Host-34 zaznamenal úspěšnou operaci s statusem 200"
+        },
+        {
+          "session": 820,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " 200. Host-36 zaznamenal úspěšnou operaci s statusem 200. Host-10 zaznamenal úspěšnou operaci s statusem 200. Host-15 zaznamenal úspěšnou operaci s statusem 200"
+        },
+        {
+          "session": 1046,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "vě connection poolu. Host-06: Zaznamenáno zprávy o úpravě connection poolu. Host-36: Zaznamenáno zprávy o úpravě connection poolu. Host-10: Zaznamenáno zprávy o"
+        },
+        {
+          "session": 887,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ní záznamů. Host-34 zpracoval 533 ms zpracování záznamů. Host-34 zpracoval 533 ms zpracování záznamů. Host-34 zpracoval 533 ms zpracování záznamů. Host-34 zprac"
+        },
+        {
+          "session": 887,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "znamů. Host-15 zpracoval 78595 záznamů v batchu. Host-15 zpracoval 742 ms zpracování záznamů. Host-15 zpracoval 78595 záznamů v batchu. Host-15 zpracoval 742 ms"
+        },
+        {
+          "session": 887,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ní záznamů. Host-36 zpracoval 4443 ms zpracování záznamů. Host-36 zpracoval 300 ms zpracování záznamů. Host-36 zpracoval 4443 ms zpracování záznamů. Host-36 zpr"
+        },
+        {
+          "session": 1078,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "hu. Host-18 zpracoval 57 položek v batchu. Host-24 zpracoval 801 položek v batchu. Host-18 zpracoval 586 položek v batchu. Host-18 zpracoval 745 položek v batch"
+        },
+        {
+          "session": 887,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "coval 800 ms zpracování záznamů. Host-31 zpracoval 294 ms zpracování záznamů. Host-31 zpracoval 800 ms zpracování záznamů. Host-31 zpracoval 294 ms zpracování z"
+        },
+        {
+          "session": 1078,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": ". Host-13 zpracoval 371 položek v batchu. Host-33 zpracoval 74 položek v batchu. Host-17 zpracoval 350 položek v batchu. Host-23 zpracoval 349 položek v batchu."
+        },
+        {
+          "session": 887,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "al 698 ms zpracování záznamů. Host-36 zpracoval 17 ms zpracování záznamů. Host-36 zpracoval 698 ms zpracování záznamů. Host-36 zpracoval 17 ms zpracování záznam"
+        },
+        {
+          "session": 1078,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ožek v batchu. Host-22 zpracoval 21730 položek v checkpointu. Host-17 zpracoval 94 položek v batchu. Host-22 zpracoval 245 položek v batchu. Host-17 zpracoval 4"
+        },
+        {
+          "session": 1078,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "acoval 797 položek v batchu. Host-20 zpracoval 797 položek v batchu. Host-17 zpracoval 797 položek v batchu. Host-20 zpracoval 797 položek v batchu. Host-17 zpr"
+        },
+        {
+          "session": 1034,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ání zprávy o zpracování zprávy o zpracování zprávy o zpracování zprávy o zpracování zprávy o zpracování zprávy o zpracování zprávy o zpracování zprávy o zpracov"
+        },
+        {
+          "session": 1052,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " zprávovací zprávovací zprávovací zprávovací zprávovací zprávovací zprávovací zprávovací zprávovací zprávovací zprávovací zprávovací zprávovací zprávovací zpráv"
+        },
+        {
+          "session": 1078,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ožek v requestu. Host-14 zpracoval 648 položek v requestu. Host-14 zpracoval 648 položek v requestu. Host-14 zpracoval 648 položek v requestu. Host-14 zpracoval"
+        },
+        {
+          "session": 1042,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "má zprávu o zvýšeném počtu zásobníků. Hostitel host-14 má zprávu o úspěšném dokončení požadavku s statusem 200 a trvání 509ms. Hostitel host-13 má zprávu o zvýš"
+        },
+        {
+          "session": 1088,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "92311 záznamy v 305 milisekundách. Host-28 dokončil 92311 záznamy v 305 milisekundách. Host-10 zpracoval 9555 záznamů v 313 milisekundách. Host-29 dokončil 3214"
+        },
+        {
+          "session": 1025,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy"
+        },
+        {
+          "session": 1042,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " Hostitel host-15 má zprávu o zvýšeném počtu zásobníků. Hostitel host-14 má zprávu o úspěšném dokončení požadavku s statusem 200 a trvání 509ms. Hostitel host-1"
+        },
+        {
+          "session": 1088,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "namy v 46 milisekundách. Host-17 zpracoval 92311 záznamy v 305 milisekundách. Host-28 dokončil 92311 záznamy v 305 milisekundách. Host-10 zpracoval 9555 záznamů"
+        },
+        {
+          "session": 1118,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ho počtu záporného počtu záporného počtu záporného počtu záporného počtu záporného počtu záporného počtu záporného počtu záporného počtu záporného počtu záporné"
+        },
+        {
+          "session": 1030,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "int written seq=65393\" za 23 ms. Host-10 zpracoval operaci \"request completed status=200 duration=229ms\" za 229 ms. Host-14 zpracoval operaci \"batch 6331\" za 51"
+        },
+        {
+          "session": 1025,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy"
+        },
+        {
+          "session": 1088,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "il 70105 záznamů v 567 milisekundách. Host-18 dokončil 98069 záznamů v 734 milisekundách. Host-23 dokončil 70105 záznamů v 567 milisekundách. Host-18 dokončil 9"
+        },
+        {
+          "session": 1118,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ho počtu záporného počtu záporného počtu záporného počtu záporného počtu záporného počtu záporného počtu záporného počtu záporného počtu záporného počtu záporné"
+        },
+        {
+          "session": 1030,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "-38 zpracoval operaci \"batch 46683\" za 642 ms. Host-39 zpracoval operaci \"batch 46683\" za 642 ms. Host-40 zpracoval operaci \"batch 46683\" za 642 ms. Host-01 zpr"
+        },
+        {
+          "session": 1025,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy o zapsání zprávy"
+        },
+        {
+          "session": 1088,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "t-27 dokončil 75512 záznamů v 497 milisekundách. Host-11 dokončil 40672 záznamů v 711 milisekundách. Host-27 dokončil 75512 záznamů v 497 milisekundách. Host-11"
+        },
+        {
+          "session": 1030,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "a 174 ms. Host-40 zpracoval operaci \"batch 26462\" za 174 ms. Host-01 zpracoval operaci \"batch 36021\" za 93 ms. Host-02 zpracoval operaci \"batch 36021\" za 93 ms."
+        },
+        {
+          "session": 1088,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "t-30 dokončil 33214 záznamů v 294 milisekundách. Host-13 dokončil 33214 záznamů v 294 milisekundách. Host-30 dokončil 33214 záznamů v 294 milisekundách. Host-13"
+        },
+        {
+          "session": 1030,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": ". Host-20 zpracoval operaci \"batch 48479\" za 237 ms. Host-20 zpracoval operaci \"batch 48479\" za 237 ms. Host-20 zpracoval operaci \"batch 48479\" za 237 ms. Host-"
+        },
+        {
+          "session": 1030,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": ". Host-22 zpracoval operaci \"batch 97312\" za 719 ms. Host-22 zpracoval operaci \"batch 97312\" za 719 ms. Host-22 zpracoval operaci \"batch 97312\" za 719 ms. Host-"
+        },
+        {
+          "session": 1213,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "v batchu. Host-37 zpracoval 538 položek v requestu. Host-30 zpracoval 658 položek v batchu. Host-22 zpracoval 200 položek v requestu. Host-39 zpracoval 61 polož"
+        },
+        {
+          "session": 1277,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "sekund trvání pro požadavek. Host-33 zpracoval 20622 položek v queue. Host-29 zpracoval 637 milisekund trvání pro požadavek. Host-37 zpracoval 17 percent disku."
+        },
+        {
+          "session": 1213,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "žek v retry attempt. Host-39 zpracoval 43 položky v heartbeatu. Host-17 zpracoval 24347 položek v queue depth. Host-31 zpracoval 30729 položek v cache refreshu."
+        },
+        {
+          "session": 1140,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " 83636 záznamů v cache refreshu. Host-20 zpracoval 315 ms na procesování 16279 záznamů. Host-14 zpracoval 786 ms na procesování 21752 záznamů. Host-05 zpracoval"
+        },
+        {
+          "session": 1277,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "cache. Host-37 zpracoval 96071 položek v cache. Host-25 zpracoval 54 položek v queue. Host-08 zpracoval 45 položek v queue. Host-34 zpracoval 830 milisekund trv"
+        },
+        {
+          "session": 1213,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "y attempt. Host-39 zpracoval 43 položky v heartbeatu. Host-17 zpracoval 24347 položek v queue depth. Host-37 zpracoval 56 položek v retry attempt. Host-39 zprac"
+        },
+        {
+          "session": 1277,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "Host-18 zpracoval 38 položek v queue. Host-10 zpracoval 30 položek v queue. Host-36 zpracoval 26 položek v queue. Host-14 zpracoval 679 milisekund trvání pro po"
+        },
+        {
+          "session": 1213,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "t-14 zpracoval 17 položek v retry attempt. Host-28 zpracoval 54762 položky v batchu. Host-07 zpracoval 19382 položek v batchu. Host-29 zpracoval 69545 položek v"
+        },
+        {
+          "session": 1213,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "pt. Host-28 zpracoval 54762 položky v batchu. Host-07 zpracoval 19382 položek v batchu. Host-29 zpracoval 69545 položek v cache refreshu. Host-19 zpracoval 3199"
+        },
+        {
+          "session": 1272,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počíta"
+        },
+        {
+          "session": 1272,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačov"
+        },
+        {
+          "session": 1272,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačov"
+        },
+        {
+          "session": 1248,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "se. Host-25 zpracoval 2 dotazů v čase. Host-26 zpracoval 1 dotaz v čase. Host-27 zpracoval 0 dotazů v čase. Host-28 zpracoval 0 dotazů v čase. Host-29 zpracoval"
+        },
+        {
+          "session": 1272,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počítačový počíta"
+        },
+        {
+          "session": 1248,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "se. Host-05 zpracoval 2 dotazů v čase. Host-06 zpracoval 1 dotaz v čase. Host-07 zpracoval 0 dotazů v čase. Host-08 zpracoval 0 dotazů v čase. Host-09 zpracoval"
+        },
+        {
+          "session": 1248,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "se. Host-15 zpracoval 2 dotazů v čase. Host-16 zpracoval 1 dotaz v čase. Host-17 zpracoval 0 dotazů v čase. Host-18 zpracoval 0 dotazů v čase. Host-19 zpracoval"
+        },
+        {
+          "session": 1248,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "se. Host-15 zpracoval 2 dotazů v čase. Host-16 zpracoval 1 dotaz v čase. Host-17 zpracoval 0 dotazů v čase. Host-18 zpracoval 0 dotazů v čase. Host-19 zpracoval"
+        },
+        {
+          "session": 1309,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "eshu. Host-13 zpracoval 54618 položek v cache refreshu. Host-02 zpracoval 7318 položek v cache refreshu. Host-13 zpracoval 54618 položek v cache refreshu. Host-"
+        },
+        {
+          "session": 1322,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "aznamenal, že zpráva byla úspěšně dokončena s trváním 752 ms. Host-06 zaznamenal, že zpráva byla úspěšně dokončena s trváním 838 ms. Host-02 zaznamenal, že zprá"
+        },
+        {
+          "session": 1313,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "277 sekundové body. Host-20 zpracoval 5507 sekundové body. Host-17 zpracoval 58738 sekundové body. Host-10 zpracoval 56777 sekundové body. Host-15 zpracoval 678"
+        },
+        {
+          "session": 1361,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "áznamu záznamu záznamu záznamu záznamu záznamu záznamu záznamu záznamu záznamu záznamu záznamu záznamu záznamu záznamu záznamu záznamu záznamu záznamu záznamu z"
+        },
+        {
+          "session": 1309,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "st-24 zpracoval 90563 položek v batchu a zpracoval 852 ms. Host-15 zpracoval 94897 položek v batchu a zpracoval 205 ms. Host-24 zpracoval 90563 položek v batchu"
+        },
+        {
+          "session": 1322,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "šně dokončena s trváním 750 ms. Host-12 zaznamenal, že zpráva byla úspěšně dokončena s trváním 630 ms. Host-28 zaznamenal, že zpráva byla úspěšně dokončena s tr"
+        },
+        {
+          "session": 1406,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hláš"
+        },
+        {
+          "session": 1313,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "é body. Host-18 zpracoval 63907 sekundové body. Host-17 zpracoval 96176 sekundové body. Host-16 zpracoval 96176 sekundové body. Host-18 zpracoval 63907 sekundov"
+        },
+        {
+          "session": 1268,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "zapsán checkpoint v 57444. Host-18 zaznamenal, že byl zapsán checkpoint v 8375. Host-13 zaznamenal, že byl zapsán checkpoint v 85024. Host-29 zaznamenal, že byl"
+        },
+        {
+          "session": 1309,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " Host-07 zpracoval 13317 položek v cache refreshu. Host-16 zpracoval 48535 položek v batchu a zpracoval 151 ms. Host-07 zpracoval 13317 položek v cache refreshu"
+        },
+        {
+          "session": 1322,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "šně dokončena s trváním 527 ms. Host-22 zaznamenal, že zpráva byla úspěšně dokončena s trváním 148 ms. Host-15 zaznamenal, že zpráva byla úspěšně dokončena s tr"
+        },
+        {
+          "session": 1406,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hlášení o hláš"
+        },
+        {
+          "session": 1313,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "8 sekundové body. Host-15 zpracoval 464 sekundové body. Host-17 zpracoval 484 sekundové body. Host-14 zpracoval 768 sekundové body. Host-15 zpracoval 464 sekund"
+        },
+        {
+          "session": 1268,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "-16 zaznamenal, že byl zapsán checkpoint v 57. Host-16 zaznamenal, že byl zapsán checkpoint v 57. Host-16 zaznamenal, že byl zapsán checkpoint v 57. Host-16 zaz"
+        },
+        {
+          "session": 1309,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "acoval 68443 položek v cache refreshu. Host-20 zpracoval 5986 položek v batchu a zpracoval 424 ms. Host-05 zpracoval 68443 položek v cache refreshu. Host-20 zpr"
+        },
+        {
+          "session": 1315,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počí"
+        },
+        {
+          "session": 1322,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "šně dokončena s trváním 486 ms. Host-23 zaznamenal, že zpráva byla úspěšně dokončena s trváním 660 ms. Host-40 zaznamenal, že zpráva byla úspěšně dokončena s tr"
+        },
+        {
+          "session": 1268,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "že byl zapsán checkpoint v 59337. Host-05 zaznamenal, že byl zapsán checkpoint v 96150. Host-17 zaznamenal, že byl zapsán checkpoint v 59337. Host-26 zaznamenal"
+        },
+        {
+          "session": 1309,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "l 93608 položek v batchu a zpracoval 627 ms. Host-05 zpracoval 84597 checkpointu. Host-17 zpracoval 93608 položek v batchu a zpracoval 627 ms. Host-05 zpracoval"
+        },
+        {
+          "session": 1247,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "vu o úpravě checkpointu s 31828 záznamy. Host-37 zaznamenal zprávu o úpravě checkpointu s 37066 záznamy. Host-18 zaznamenal zprávu o úpravě checkpointu s 59 záz"
+        },
+        {
+          "session": 1322,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "práva byla úspěšně dokončena s trváním 704 ms. Host-12 zaznamenal, že zpráva byla úspěšně dokončena s trváním 288 ms. Host-32 zaznamenal, že zpráva byla úspěšně"
+        },
+        {
+          "session": 1313,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ndách. Host-19 zpracoval 5635 body v batchu v 150 milisekundách. Host-25 zpracoval 74656 body v batchu v 257 milisekundách. Host-39 zpracoval 92563 body v batch"
+        },
+        {
+          "session": 1268,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "že byl zapsán checkpoint v 11193. Host-19 zaznamenal, že byl zapsán checkpoint v 74005. Host-36 zaznamenal, že byl zapsán checkpoint v 64267. Host-19 zaznamenal"
+        },
+        {
+          "session": 1247,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "zprávu o úpravě checkpointu s 39221 záznamy. Host-39 zaznamenal zprávu o úpravě checkpointu s 85076 záznamy. Host-29 zaznamenal zprávu o úpravě checkpointu s 94"
+        },
+        {
+          "session": 1516,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "výšené počet zpráv o zvýšené počet zpráv o zvýšené počet zpráv o zvýšené počet zpráv o zvýšené počet zpráv o zvýšené počet zpráv o zvýšené počet zpráv o zvýšené"
+        },
+        {
+          "session": 1268,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "že byl zapsán checkpoint v 22915. Host-19 zaznamenal, že byl zapsán checkpoint v 74005. Host-35 zaznamenal, že byl zapsán checkpoint v 22915. Host-19 zaznamenal"
+        },
+        {
+          "session": 1333,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 1247,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " zprávu o úpravě checkpointu s 89111 záznamů. Host-23 zaznamenal zprávu o úpravě checkpointu s 98211 záznamů. Host-17 zaznamenal zprávu o úpravě checkpointu s 1"
+        },
+        {
+          "session": 1247,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "l zprávu o úpravě checkpointu s 73284 záznamů. Host-12 zaznamenal zprávu o úpravě checkpointu s 37 záznamů. Host-13 zaznamenal zprávu o úpravě checkpointu s 908"
+        },
+        {
+          "session": 1247,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "al zprávu o úpravě checkpointu s 41652 záznamů. Host-11 zaznamenal zprávu o úpravě checkpointu s 79285 záznamů. Host-16 zaznamenal zprávu o úpravě checkpointu s"
+        },
+        {
+          "session": 1353,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "al zvýšení hladiny fronty. Host-20 zaznamenal zvýšení hladiny fronty. Host-15 zaznamenal zvýšení hladiny fronty. Host-19 zaznamenal zvýšení hladiny fronty. Host"
+        },
+        {
+          "session": 1353,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "aznamenal informaci o zvýšení hladiny fronty. Host-27 zaznamenal informaci o zvýšení hladiny fronty. Host-28 zaznamenal informaci o zvýšení hladiny fronty. Host"
+        },
+        {
+          "session": 1353,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "namenal informaci o zvýšení hladiny fronty. Host-38 zaznamenal informaci o zvýšení hladiny fronty. Host-39 zaznamenal informaci o zvýšení hladiny fronty. Host-4"
+        },
+        {
+          "session": 1503,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " host-39 zpracoval 68600 položek v batchu. Host-06 zapsal checkpoint a host-28 zpracoval 60697 položek v batchu. Host-15 zapsal checkpoint a host-09 zpracoval 3"
+        },
+        {
+          "session": 1353,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "-21 zaznamenal informaci o zvýšení počtu pořadí pro připojení. Host-22 zaznamenal informaci o zvýšení počtu pořadí pro připojení. Host-23 zaznamenal informaci o"
+        },
+        {
+          "session": 1503,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "batchu. Host-29 zapsal checkpoint a host-39 zpracoval 50091 položky v batchu. Host-13 zapsal checkpoint a host-10 zpracoval 82543 položky v batchu. Host-21 zaps"
+        },
+        {
+          "session": 1353,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "t-28 zaznamenal informaci o zvýšení hladiny fronty. Host-29 zaznamenal informaci o zvýšení hladiny fronty. Host-30 zaznamenal informaci o zvýšení hladiny fronty"
+        },
+        {
+          "session": 1503,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ožky v batchu. Host-16 zapsal checkpoint a host-27 zpracoval 85779 položky v batchu. Host-18 zapsal checkpoint a host-27 zpracoval 85779 položky v batchu. Host-"
+        },
+        {
+          "session": 1503,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "žky v batchu. Host-16 zapsal checkpoint a host-27 zpracoval 85779 položky v batchu. Host-18 zapsal checkpoint a host-27 zpracoval 85779 položky v batchu. Host-1"
+        },
+        {
+          "session": 1503,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "host-34 zpracoval 66475 položky v batchu. Host-16 zapsal checkpoint a host-27 zpracoval 85779 položky v batchu. Host-18 zapsal checkpoint a host-27 zpracoval 85"
+        },
+        {
+          "session": 1393,
+          "step": 6,
+          "phase": "call",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "všechny potřebné kroky dokončeny a zkontrolovat, zda je potřeba vytvořit nový ticket pro další problémy.\n\nPři navrhování dalších kroků byste měli také zvážit, z"
+        },
+        {
+          "session": 1512,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "m počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým po"
+        },
+        {
+          "session": 1512,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 1512,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "m počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým po"
+        },
+        {
+          "session": 1480,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "rvání 251 ms. Host-06 zaznamenal zprávu o dokončení batch s 1376 záznamy a trvání 344 ms. Host-29 zaznamenal zprávu o dokončení batch s 16335 záznamy a trvání 4"
+        },
+        {
+          "session": 1512,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "m počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým po"
+        },
+        {
+          "session": 1480,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "atch s 95934 záznamy a trvání 505 ms. Host-30 zaznamenal zprávu o dokončení batch s 57579 záznamy a trvání 860 ms. Host-35 zaznamenal zprávu o dokončení batch s"
+        },
+        {
+          "session": 1626,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "apsání kontrolního bodu. Host-04 zaznamenal zprávu o zpracování skupiny. Host-23 zaznamenal zprávu o zapsání kontrolního bodu. Host-04 zaznamenal zprávu o zprac"
+        },
+        {
+          "session": 1512,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 1480,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "rávu o dokončení batch s 35481 záznamy a trvání 597 ms. Host-30 zaznamenal zprávu o dokončení batch s 19472 záznamy a trvání 280 ms. Host-35 zaznamenal zprávu o"
+        },
+        {
+          "session": 1626,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ost-04 zaznamenal zprávu o zapsání kontrolního bodu. Host-04 zaznamenal zprávu o zpracování skupiny. Host-04 zaznamenal zprávu o zapsání kontrolního bodu. Host-"
+        },
+        {
+          "session": 1488,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počí"
+        },
+        {
+          "session": 1626,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ost-18 zaznamenal zprávu o zapsání kontrolního bodu. Host-18 zaznamenal zprávu o zpracování skupiny. Host-18 zaznamenal zprávu o zapsání kontrolního bodu. Host-"
+        },
+        {
+          "session": 1480,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " 21682 záznamy a trvání 751 ms. Host-30 zaznamenal zprávu o dokončení batch s 21682 záznamy a trvání 751 ms. Host-19 zaznamenal zprávu o dokončení batch s 54265"
+        },
+        {
+          "session": 1488,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 1626,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "í skupiny. Host-21 zaznamenal zprávu o zpracování skupiny. Host-21 zaznamenal zprávu o zpracování skupiny. Host-21 zaznamenal zprávu o zpracování skupiny. Host-"
+        },
+        {
+          "session": 1488,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 1626,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ost-24 zaznamenal zprávu o zapsání kontrolního bodu. Host-24 zaznamenal zprávu o zpracování skupiny. Host-24 zaznamenal zprávu o zapsání kontrolního bodu. Host-"
+        },
+        {
+          "session": 1555,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "ntů. Host-06 zpracoval 82680 checkpointů. Host-14 zpracoval 282 checkpointů. Host-07 zpracoval 45576 checkpointů. Host-20 zpracoval 9 checkpointů. Host-12 zprac"
+        },
+        {
+          "session": 1488,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 1555,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "val 6682 checkpointy a 643 ms. Host-19 zpracoval 65986 checkpointy a 698 ms. Host-27 zpracoval 57201 checkpointy a 209 ms. Host-17 zpracoval 34875 checkpointy a"
+        },
+        {
+          "session": 1604,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "l 84272 položek v batchu. Host-08 byl v režimu WARN, zpracoval 27125 položek v queue. Host-36 byl v režimu INFO, zpracoval 84272 položek v batchu. Host-08 byl v"
+        },
+        {
+          "session": 1488,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 1555,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "acoval 70211 checkpointy a 375 ms. Host-15 zpracoval 94677 checkpointy a 128 ms. Host-29 zpracoval 73594 zpracování a 835 ms. Host-25 zpracoval 70211 checkpoint"
+        },
+        {
+          "session": 1604,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "položek v batchu. Host-17 byl v režimu WARN, jeho disk usage byl na 24%. Host-25 byl v režimu INFO, zpracoval 69745 položek v batchu. Host-17 byl v režimu WARN,"
+        },
+        {
+          "session": 1555,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "í 23771 zpracování. Host-29 zpracoval 561 ms pro zpracování 88110 zpracování. Host-10 zpracoval 187 ms pro zpracování 19980 zpracování. Host-34 zpracoval 16 zpr"
+        },
+        {
+          "session": 1604,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ost-29 měl problém s queue depth high a jeho depth byla 75721. Host-14 byl v režimu WARN, jeho disk usage byl na 72404. Host-29 měl problém s queue depth high a"
+        },
+        {
+          "session": 1639,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu z"
+        },
+        {
+          "session": 1555,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " 19 ms. Host-22 zpracoval 70484 zpracování a 850 ms. Host-15 zpracoval 66977 zpracování a 177 ms. Host-22 zpracoval 70484 zpracování a 850 ms. Host-15 zpracoval"
+        },
+        {
+          "session": 1604,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "t-28 byl v režimu INFO, zpracoval 59075 položek v batchu. Host-23 byl v režimu INFO, zpracoval 20693 položek v batchu a jeho disk usage byl na 1%. Host-28 byl v"
+        },
+        {
+          "session": 1698,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 1639,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zprá"
+        },
+        {
+          "session": 1604,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "t-28 byl v režimu INFO, zpracoval 59075 položek v batchu. Host-04 byl v režimu INFO, zpracoval 20693 položek v batchu a jeho disk usage byl na 1%. Host-28 byl v"
+        },
+        {
+          "session": 1698,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 1639,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv"
+        },
+        {
+          "session": 1698,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 1639,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "eném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvý"
+        },
+        {
+          "session": 1698,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 1639,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "eném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvýšeném počtu zpráv o zvý"
+        },
+        {
+          "session": 1698,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 1876,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým počítačovým"
+        },
+        {
+          "session": 1664,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " batchu 36449. Host-22 má také problém s procesováním zpráv v batchu 32978. Host-25 má také problém s procesováním zpráv v batchu 32978. Host-21 má také problém"
+        },
+        {
+          "session": 1664,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ocesováním zpráv v batchu 54284. Host-18 má také problém s procesováním zpráv v batchu 56962. Host-17 má také problém s procesováním zpráv v batchu 54284. Host-"
+        },
+        {
+          "session": 1640,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " INFO zprávu o zapisování záznamu zprávy s ID 19996. Host-17 zaznamenal INFO zprávu o zapisování záznamu zprávy s ID 17729. Host-20 zaznamenal WARN zprávu o zvý"
+        },
+        {
+          "session": 1664,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "m s heartbeatem v queue=60. Host-17 má také problém s procesováním zpráv v batchu 44374. Host-33 má také problém s heartbeatem v queue=60. Host-17 má také probl"
+        },
+        {
+          "session": 1699,
+          "step": 6,
+          "phase": "call",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": "  \"name\": \"suggest_next_steps\",\n  \"arguments\": {\n    \"ticket_id\": \"TEST-101\",\n    \"current_status\": \"status získané z get_ticket_status\"\n  }\n}\n```\n\nJe třeba upř"
+        },
+        {
+          "session": 1742,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ysokou hloubkou (connection pool size=50). Host-26 má problém s připojením s vysokou hloubkou (connection pool size=50). Host-26 má problém s připojením s vysok"
+        },
+        {
+          "session": 1664,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "problém s procesováním zpráv v batchu 14967. Host-38 má také problém s diskem s použitím 27%. Host-20 má také problém s procesováním zpráv v batchu 14967. Host-"
+        },
+        {
+          "session": 1806,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " zprávového zprávového zprávového zprávového zprávového zprávového zprávového zprávového zprávového zprávového zprávového zprávového zprávového zprávového zpráv"
+        },
+        {
+          "session": 1742,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "ysokou hloubkou (connection pool size=35). Host-32 má problém s frontou s vysokou hloubkou (batch 77343 processed in 12 ms). Host-38 má problém s připojením s v"
+        },
+        {
+          "session": 1664,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "roblém s diskem s použitím 97208. Host-20 má také problém s procesováním zpráv v batchu 14967. Host-39 má také problém s diskem s použitím 97208. Host-20 má tak"
+        },
+        {
+          "session": 1667,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": false,
+          "tail": " problém s úpravou záznamů v cache. Host-14 má problém s úpravou záznamů v cache. Host-33 má problém s úpravou záznamů v cache. Host-24 má problém s úpravou záz"
+        },
+        {
+          "session": 1742,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": " (connection pool size=60). Host-17 má také problém s připojením s vysokou hloubkou (connection pool size=60). Host-17 má také problém s připojením s vysokou hl"
+        },
+        {
+          "session": 1667,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "0 má problém s úpravou záznamů v cache. Host-17 má problém s úpravou záznamů v cache. Host-10 má problém s úpravou záznamů v cache. Host-37 má problém s úpravou"
+        },
+        {
+          "session": 1742,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "onnection pool size=97). Host-22 má také problém s připojením s vysokou hloubkou (connection pool size=97). Host-22 má také problém s připojením s vysokou hloub"
+        },
+        {
+          "session": 1667,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "-10 má problém s úpravou záznamů v cache. Host-37 má problém s úpravou záznamů v cache. Host-17 má problém s úpravou záznamů v cache. Host-10 má problém s úprav"
+        },
+        {
+          "session": 1680,
+          "step": 1,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "í sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestaven"
+        },
+        {
+          "session": 1742,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "nnection pool size=34). Host-22 má také problém s připojením s vysokou hloubkou (connection pool size=34). Host-22 má také problém s připojením s vysokou hloubk"
+        },
+        {
+          "session": 1667,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "-10 má problém s úpravou záznamů v cache. Host-37 má problém s úpravou záznamů v cache. Host-17 má problém s úpravou záznamů v cache. Host-10 má problém s úprav"
+        },
+        {
+          "session": 1680,
+          "step": 2,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "í sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestaven"
+        },
+        {
+          "session": 1667,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "-10 má problém s úpravou záznamů v cache. Host-37 má problém s úpravou záznamů v cache. Host-17 má problém s úpravou záznamů v cache. Host-10 má problém s úprav"
+        },
+        {
+          "session": 1680,
+          "step": 3,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "í sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestaven"
+        },
+        {
+          "session": 1680,
+          "step": 4,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "í sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestaven"
+        },
+        {
+          "session": 1680,
+          "step": 5,
+          "phase": "answer",
+          "empty": false,
+          "invalid_final_json": null,
+          "repeat_8gram": true,
+          "tail": "í sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestavení sestaven"
+        }
+      ],
+      "checks": {
+        "step1.tool": 1773,
+        "step1.first_host": 1505,
+        "step1.brief": 1501,
+        "step2.tool": 1773,
+        "step2.first_host": 1115,
+        "step2.brief": 1536,
+        "step3.tool": 1773,
+        "step3.first_host": 1147,
+        "step3.brief": 1531,
+        "step4.tool": 1773,
+        "step4.first_host": 1002,
+        "step4.brief": 1534,
+        "step5.tool": 1773,
+        "step5.first_host": 953,
+        "step5.brief": 1535,
+        "step6.tool": 227,
+        "step6.final_json": 1598,
+        "step6.ticket": 1601,
+        "step6.status": 1601,
+        "step6.recall": 0,
+        "step6.next_step": 1590
       },
       "speed_pass": false
     },
@@ -143902,6 +148045,115 @@
         "accepted": false
       }
     },
+    "runs/3b-bf16/grid-prefix-2048-32-kv16/final/full-quality.json": {
+      "suites": {
+        "gsm8k": {
+          "ok": 87,
+          "cases": 100,
+          "score": 87.0,
+          "errors": 0,
+          "gained": [
+            "gsm8k_0066",
+            "gsm8k_0107",
+            "gsm8k_0672"
+          ],
+          "lost": [
+            "gsm8k_0297",
+            "gsm8k_1122"
+          ]
+        },
+        "ifeval": {
+          "ok": 66,
+          "cases": 100,
+          "score": 71.72,
+          "errors": 0,
+          "instructions_ok": 104,
+          "instructions": 145,
+          "gained": [
+            "ifeval_1601",
+            "ifeval_2303",
+            "ifeval_2357",
+            "ifeval_2386",
+            "ifeval_2590",
+            "ifeval_3084"
+          ],
+          "lost": [
+            "ifeval_136",
+            "ifeval_2751",
+            "ifeval_2918",
+            "ifeval_3204"
+          ]
+        },
+        "bfcl": {
+          "ok": 46,
+          "cases": 50,
+          "score": 92.0,
+          "errors": 0,
+          "gained": [],
+          "lost": []
+        },
+        "needle": {
+          "ok": 20,
+          "cases": 20,
+          "score": 100.0,
+          "errors": 0,
+          "gained": [],
+          "lost": []
+        },
+        "cs": {
+          "ok": 24,
+          "cases": 50,
+          "score": 48.0,
+          "errors": 0,
+          "gained": [],
+          "lost": [
+            "cs_m17",
+            "cs_m20",
+            "cs_i07"
+          ]
+        }
+      },
+      "mean": 79.744,
+      "path": "runs/3b-bf16/grid-prefix-2048-32-kv16/final/full-quality.json",
+      "original_gate": {
+        "scores": {
+          "gsm8k": 87.0,
+          "ifeval": 71.72,
+          "bfcl": 92.0,
+          "needle": 100.0,
+          "cs": 48.0
+        },
+        "mean": 79.744,
+        "delta": {
+          "gsm8k": 18.0,
+          "ifeval": 18.62,
+          "bfcl": 2.0,
+          "needle": 0.0,
+          "cs": -2.0
+        },
+        "mean_delta": 7.324,
+        "accepted": true
+      },
+      "same_size_gate": {
+        "scores": {
+          "gsm8k": 87.0,
+          "ifeval": 71.72,
+          "bfcl": 92.0,
+          "needle": 100.0,
+          "cs": 48.0
+        },
+        "mean": 79.744,
+        "delta": {
+          "gsm8k": 1.0,
+          "ifeval": 1.38,
+          "bfcl": 0.0,
+          "needle": 0.0,
+          "cs": -6.0
+        },
+        "mean_delta": -0.724,
+        "accepted": true
+      }
+    },
     "runs/3b-bf16/grid-prefix-2048-32-kv16/final/unloaded.json": {
       "suites": {
         "gsm8k": {
@@ -146779,6 +151031,97 @@
       "time": 1796820318.963668,
       "experiment": "final/3b-bf16",
       "status": "starting"
+    },
+    {
+      "time": 1796826938.8475895,
+      "experiment": "final/3b-bf16",
+      "status": "complete"
+    },
+    {
+      "time": 1796826965.74686,
+      "experiment": "cap-400-False",
+      "status": "starting"
+    },
+    {
+      "time": 1796827002.1887033,
+      "experiment": "cap-400-False",
+      "status": "complete"
+    },
+    {
+      "time": 1796827002.18875,
+      "experiment": "cap-400-True",
+      "status": "starting"
+    },
+    {
+      "time": 1796827040.0513911,
+      "experiment": "cap-400-True",
+      "status": "complete"
+    },
+    {
+      "time": 1796827040.0514386,
+      "experiment": "cap-800-False",
+      "status": "starting"
+    },
+    {
+      "time": 1796827078.8824887,
+      "experiment": "cap-800-False",
+      "status": "complete"
+    },
+    {
+      "time": 1796827078.8825378,
+      "experiment": "cap-800-True",
+      "status": "starting"
+    },
+    {
+      "time": 1796827136.9841251,
+      "experiment": "cap-800-True",
+      "status": "complete"
+    },
+    {
+      "time": 1796827136.984173,
+      "experiment": "mixed-fcfs",
+      "status": "starting"
+    },
+    {
+      "time": 1796827182.1046374,
+      "experiment": "mixed-fcfs",
+      "status": "complete"
+    },
+    {
+      "time": 1796827182.1046827,
+      "experiment": "context-by-turn",
+      "status": "starting"
+    },
+    {
+      "time": 1796827266.9872024,
+      "experiment": "context-by-turn",
+      "status": "complete"
+    },
+    {
+      "time": 1796827293.6997626,
+      "experiment": "mixed-priority",
+      "status": "starting"
+    },
+    {
+      "time": 1796827330.4438736,
+      "experiment": "mixed-priority",
+      "status": "complete"
+    },
+    {
+      "time": 1796827331.0787332,
+      "experiment": "vllm matrix",
+      "status": "complete"
+    },
+    {
+      "time": 1796827369.4382799,
+      "experiment": "llama.cpp",
+      "status": "starting"
+    },
+    {
+      "time": 1796827380.7977364,
+      "experiment": "llama.cpp",
+      "status": "failed",
+      "reason": "HTTP Error 503: Service Unavailable"
     }
   ]
 }

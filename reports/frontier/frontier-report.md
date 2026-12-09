@@ -4,13 +4,13 @@ A decision requires three repeated 20-session bursts, the same deployment’s co
 
 ## Decision among completed finalists
 
-3 of 4 selected deployments have results from the concurrent scorer and all three 20-agent bursts.
+4 of 4 selected deployments have results from the concurrent scorer and all three 20-agent bursts.
 
 | Question | Measured result |
 |---|---|
 | Highest loaded mean meeting 20-session speed | 1.5b-bf16 |
 | Highest loaded Czech score meeting 20-session speed | 1.5b-bf16 |
-| Fastest quality-eligible by correct tasks/minute | 1.5b-bf16, 14b-awq |
+| Fastest quality-eligible by positive correct tasks/minute | Undemonstrated |
 | Fastest quality-eligible by raw output tokens/s | 1.5b-bf16 |
 | Highest repeated all-correct, uncapped concurrency within targets | Undemonstrated |
 | Highest repeated all-correct, uncapped concurrency at any speed | Undemonstrated |
@@ -31,8 +31,11 @@ These are exact counts of distinct sessions in the original logs. The uncapped c
 | Offered | Configuration | Mean under 20-agent scoring | Czech / 50 | Tools / 50 | Worst burst p95 s | Slowest tok/s | Median correct/min | Uncapped correct |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 14b-awq | 93.50 | 47 | 47 | 1.32 | 53.51 | 0.00 | 0/3 |
+| 1 | 3b-bf16 | 79.74 | 24 | 46 | 0.38 | 89.36 | 0.00 | 0/3 |
 | 1 | 1.5b-bf16 | 73.08 | 25 | 45 | 0.22 | 152.21 | 0.00 | 0/3 |
+| 5 | 3b-bf16 | 79.74 | 24 | 46 | 0.78 | 38.25 | 0.00 | 0/15 |
 | 5 | 1.5b-bf16 | 73.08 | 25 | 45 | 0.61 | 87.95 | 0.00 | 0/15 |
+| 10 | 3b-bf16 | 79.74 | 24 | 46 | 1.43 | 23.65 | 0.00 | 0/30 |
 | 10 | 1.5b-bf16 | 73.08 | 25 | 45 | 0.99 | 58.80 | 0.00 | 0/30 |
 | 20 | 1.5b-bf16 | 73.08 | 25 | 45 | 1.91 | 30.95 | 0.00 | 0/60 |
 
@@ -43,6 +46,7 @@ Each displayed load met both speed targets in all three repetitions. Official qu
 | 1.5b-bf16 | 73.08 | 25/50 | 45/50 | True | 30.95 | 0 | 0.00 | [] |
 | 7b-int8 | 5.41 | 2/50 | 0/50 | False | 24.59 | 0 | 0.00 | [] |
 | 14b-awq | 93.50 | 47/50 | 47/50 | False | 2.38 | 0 | 0.00 | [] |
+| 3b-bf16 | 79.74 | 24/50 | 46/50 | False | 12.28 | 0 | 0.00 | [] |
 
 ## Official quality
 
@@ -58,6 +62,7 @@ Each displayed load met both speed targets in all three repetitions. Official qu
 | runs/14b-awq/grid-prefix-8192-32-kv16/final/full-quality.json | 93.50 | 94/100 | 124/145 | 47/50 | 20/20 | 47/50 | True |
 | runs/14b-awq/grid-prefix-8192-32-kv16/final/unloaded.json | 92.95 | 94/100 | 120/145 | 47/50 | 20/20 | 47/50 | True |
 | runs/3b-awq/score.json | 79.40 | 83/100 | 87/145 | 48/50 | 20/20 | 29/50 | False |
+| runs/3b-bf16/grid-prefix-2048-32-kv16/final/full-quality.json | 79.74 | 87/100 | 104/145 | 46/50 | 20/20 | 24/50 | True |
 | runs/3b-bf16/grid-prefix-2048-32-kv16/final/unloaded.json | 80.47 | 86/100 | 102/145 | 46/50 | 20/20 | 27/50 | True |
 | runs/3b-bf16/ref-1.json | 80.47 | 86/100 | 102/145 | 46/50 | 20/20 | 27/50 | True |
 | runs/3b-bf16/score.json | 80.47 | 86/100 | 102/145 | 46/50 | 20/20 | 27/50 | True |
@@ -84,6 +89,12 @@ IFEval uses satisfied instructions. The JSON reports prompt-level decisions gain
 | 1.5b-bf16/grid-baseline-8192-32-kv16/burst20 | 1.93/6.67 | 11.07 | 117.15 | 26773 | 0/20 | 0 | 0.00 | 161.10 | 24 |
 | 1.5b-bf16/grid-prefix-2048-32-kv16/burst20 | 0.39/1.64 | 31.77 | 32.91 | 25696 | 0/20 | 0 | 0.00 | 518.38 | 19 |
 | 1.5b-bf16/grid-prefix-8192-32-kv16/burst20 | 0.49/1.74 | 32.03 | 32.70 | 25553 | 0/20 | 0 | 0.00 | 576.39 | 18 |
+| 1.5b-bf16/grid-prefix-8192-32-kv16/extensions/cap-400-False | 0.44/1.88 | 31.40 | 32.28 | 25696 | 0/20 | 0 | 0.00 | 537.50 | 20 |
+| 1.5b-bf16/grid-prefix-8192-32-kv16/extensions/cap-400-True | 0.47/1.85 | 31.22 | 33.59 | 25696 | 0/20 | 0 | 0.00 | 512.10 | 20 |
+| 1.5b-bf16/grid-prefix-8192-32-kv16/extensions/cap-800-False | 0.42/1.90 | 39.10 | 38.15 | 26027 | 0/20 | 0 | 0.00 | 679.39 | 18 |
+| 1.5b-bf16/grid-prefix-8192-32-kv16/extensions/cap-800-True | 0.50/1.99 | 38.67 | 37.35 | 28751 | 0/20 | 0 | 0.00 | 511.67 | 23 |
+| 1.5b-bf16/grid-prefix-8192-32-kv16/extensions/mixed-fcfs | 0.45/1.76 | 32.43 | 37.74 | 26730 | 0/20 | 0 | 0.00 | 502.10 | 26 |
+| 1.5b-bf16/grid-prefix-8192-32-kv16/extensions/mixed-priority | 0.43/1.64 | 32.45 | 32.89 | 25605 | 0/20 | 0 | 0.00 | 523.71 | 18 |
 | 1.5b-bf16/grid-prefix-8192-32-kv16/final/loaded | 0.31/0.85 | 25.29 | 70.97 | 26871 | 0/1310 | 0 | 0.00 | 583.22 | 1592 |
 | 1.5b-bf16/grid-prefix-8192-32-kv16/final/n1-r1 | 0.14/0.22 | 152.72 | 7.68 | 25404 | 0/1 | 0 | 0.00 | 128.16 | 1 |
 | 1.5b-bf16/grid-prefix-8192-32-kv16/final/n10-r1 | 0.25/0.83 | 59.24 | 22.68 | 25696 | 0/10 | 0 | 0.00 | 443.75 | 10 |
@@ -117,6 +128,7 @@ IFEval uses satisfied instructions. The JSON reports prompt-level decisions gain
 | 3b-bf16/grid-baseline-2048-32-kv16/burst20 | 8.17/21.42 | 8.45 | 215.49 | 26428 | 0/20 | 0 | 0.00 | 70.56 | 6 |
 | 3b-bf16/grid-baseline-8192-32-kv16/burst20 | 2.82/9.82 | 3.82 | 209.68 | 26571 | 0/20 | 0 | 0.00 | 67.52 | 3 |
 | 3b-bf16/grid-prefix-2048-32-kv16/burst20 | 0.66/2.53 | 13.01 | 54.74 | 26685 | 0/20 | 0 | 0.00 | 212.92 | 5 |
+| 3b-bf16/grid-prefix-2048-32-kv16/final/loaded | 0.75/1.90 | 10.71 | 86.08 | 26986 | 0/1773 | 0 | 0.00 | 241.49 | 290 |
 | 3b-bf16/grid-prefix-2048-32-kv16/final/n1-r1 | 0.22/0.37 | 89.50 | 7.42 | 24907 | 0/1 | 0 | 0.00 | 66.88 | 0 |
 | 3b-bf16/grid-prefix-2048-32-kv16/final/n10-r1 | 0.44/1.35 | 24.71 | 31.19 | 25352 | 0/10 | 0 | 0.00 | 219.43 | 0 |
 | 3b-bf16/grid-prefix-2048-32-kv16/final/n20-r1 | 0.71/2.36 | 12.78 | 54.78 | 26685 | 0/20 | 0 | 0.00 | 202.65 | 6 |
@@ -175,6 +187,12 @@ p95 uses nearest rank. First output is the first nonempty text or tool-argument 
 | 1.5b-bf16/grid-baseline-8192-32-kv16/burst20 | 41153 | 0.32 | — | 1.079 | 0.608 | 0 | 0 | 0 | 0 | 0 |
 | 1.5b-bf16/grid-prefix-2048-32-kv16/burst20 | 40865 | 0.32 | 0.87 | 0.152 | 0.128 | 0 | 0 | 0 | 0 | 0 |
 | 1.5b-bf16/grid-prefix-8192-32-kv16/burst20 | 41121 | 0.35 | 0.87 | 0.123 | 0.160 | 0 | 0 | 0 | 0 | 0 |
+| 1.5b-bf16/grid-prefix-8192-32-kv16/extensions/cap-400-False | 41119 | 0.34 | 0.87 | 0.079 | 0.156 | 0 | 0 | 0 | 0 | 0 |
+| 1.5b-bf16/grid-prefix-8192-32-kv16/extensions/cap-400-True | 41119 | 0.34 | 0.87 | 0.078 | 0.157 | 0 | 0 | 0 | 0 | 0 |
+| 1.5b-bf16/grid-prefix-8192-32-kv16/extensions/cap-800-False | 41119 | 0.34 | 0.87 | 0.099 | 0.155 | 0 | 0 | 0 | 0 | 0 |
+| 1.5b-bf16/grid-prefix-8192-32-kv16/extensions/cap-800-True | 41119 | 0.35 | 0.87 | 0.071 | 0.160 | 0 | 0 | 0 | 0 | 0 |
+| 1.5b-bf16/grid-prefix-8192-32-kv16/extensions/mixed-fcfs | 41121 | 0.35 | 0.87 | 0.089 | 0.143 | 0 | 0 | 0 | 0 | 0 |
+| 1.5b-bf16/grid-prefix-8192-32-kv16/extensions/mixed-priority | 41121 | 0.31 | 0.87 | 0.070 | 0.142 | 0 | 0 | 0 | 0 | 0 |
 | 1.5b-bf16/grid-prefix-8192-32-kv16/final/loaded | 41285 | 0.36 | 0.87 | 0.003 | 0.111 | 0 | 0 | 0 | 0 | 0 |
 | 1.5b-bf16/grid-prefix-8192-32-kv16/final/n1-r1 | 40999 | 0.02 | 0.86 | 0.000 | 0.069 | 0 | 0 | 0 | 0 | 0 |
 | 1.5b-bf16/grid-prefix-8192-32-kv16/final/n1-r2 | 41001 | 0.02 | 0.86 | 0.000 | 0.067 | 0 | 0 | 0 | 0 | 0 |
@@ -224,6 +242,7 @@ p95 uses nearest rank. First output is the first nonempty text or tool-argument 
 | 3b-bf16/grid-baseline-2048-32-kv16/burst20 | 40877 | 0.31 | — | 7.538 | 0.958 | 0 | 0 | 0 | 0 | 0 |
 | 3b-bf16/grid-baseline-8192-32-kv16/burst20 | 41141 | 0.48 | — | 1.007 | 1.116 | 0 | 0 | 0 | 0 | 0 |
 | 3b-bf16/grid-prefix-2048-32-kv16/burst20 | 40883 | 0.49 | 0.86 | 0.237 | 0.225 | 0 | 0 | 0 | 0 | 0 |
+| 3b-bf16/grid-prefix-2048-32-kv16/final/loaded | 40883 | 0.45 | 0.86 | 0.076 | 0.259 | 0 | 0 | 0 | 0 | 0 |
 | 3b-bf16/grid-prefix-2048-32-kv16/final/n1-r1 | 40881 | 0.03 | 0.86 | 0.000 | 0.125 | 0 | 0 | 0 | 0 | 0 |
 | 3b-bf16/grid-prefix-2048-32-kv16/final/n1-r2 | 40881 | 0.03 | 0.86 | 0.000 | 0.123 | 0 | 0 | 0 | 0 | 0 |
 | 3b-bf16/grid-prefix-2048-32-kv16/final/n1-r3 | 40881 | 0.03 | 0.86 | 0.000 | 0.125 | 0 | 0 | 0 | 0 | 0 |
@@ -284,6 +303,43 @@ p95 uses nearest rank. First output is the first nonempty text or tool-argument 
 
 Queue and prefill means are computed from server histogram deltas. A dash means the engine did not expose a counter. Peak VRAM is sampled at one-second intervals.
 
+## Raising the cap from 400 to 800
+
+| Model | Final schema | Sessions capped at 400 | Previously capped failures now correct | Correct tasks lost | Δ task p95 s | Δ raw tok/s |
+|---|---|---|---|---|---|---|
+| 1.5b-bf16 | False | 19 | 0 | 0 | 5.86 | 141.90 |
+| 1.5b-bf16 | True | 19 | 0 | 0 | 3.76 | -0.43 |
+
+## Cold distinct histories and warm follow-up turns
+
+| Turn | Offered | Input tier | Actual input | p95 s | Slowest tok/s | Recall | Hit fraction | Queue s | Prefill s |
+|---|---|---|---|---|---|---|---|---|---|
+| cold | 1 | 1000 | 978–978 | 0.03 | 168.08 | 0 | 0.00 | 0.000 | 0.017 |
+| followup | 1 | 1000 | 1400–1400 | 0.02 | 168.04 | 0 | 0.98 | 0.000 | 0.008 |
+| cold | 20 | 1000 | 958–997 | 0.22 | 91.78 | 0 | 0.43 | 0.000 | 0.088 |
+| followup | 20 | 1000 | 1016–1380 | 0.06 | 135.87 | 8 | 0.97 | 0.000 | 0.016 |
+| cold | 1 | 16384 | 16350–16350 | 0.43 | 146.64 | 0 | 0.00 | 0.000 | 0.393 |
+| followup | 1 | 16384 | 16772–16772 | 0.04 | 146.80 | 0 | 1.00 | 0.000 | 0.018 |
+| cold | 20 | 16384 | 16339–16384 | 8.60 | 4.80 | 0 | 0.03 | 3.538 | 0.646 |
+| followup | 20 | 16384 | 16403–16800 | 0.46 | 53.02 | 0 | 1.00 | 0.000 | 0.070 |
+| cold | 1 | 26000 | 25994–25994 | 0.81 | 154.35 | 0 | 0.00 | 0.000 | 0.753 |
+| followup | 1 | 26000 | 26023–26023 | 0.06 | 161.27 | 0 | 1.00 | 0.000 | 0.024 |
+| cold | 20 | 26000 | 25962–25999 | 16.49 | 3.56 | 0 | 0.02 | 7.013 | 1.121 |
+| followup | 20 | 26000 | 25999–26415 | 0.70 | 54.50 | 0 | 1.00 | 0.000 | 0.064 |
+| cold | 1 | 8192 | 8164–8164 | 0.18 | 155.04 | 0 | 0.00 | 0.000 | 0.161 |
+| followup | 1 | 8192 | 8586–8586 | 0.04 | 159.13 | 0 | 1.00 | 0.000 | 0.014 |
+| cold | 20 | 8192 | 8153–8191 | 3.43 | 11.12 | 0 | 0.05 | 1.345 | 0.333 |
+| followup | 20 | 8192 | 8218–8613 | 0.24 | 82.89 | 1 | 1.00 | 0.000 | 0.042 |
+
+A fresh salt isolates each trial. The first turn retrieves from distinct logs sharing the same system and tools. The warm follow-up also sees the previous answer. Full end-to-end sessions independently grade recall.
+
+## One Czech chat sharing the GPU with twenty agents
+
+| Policy | Chats | Chat p95 s | Agent p95 s | Slowest agent tok/s | Correct tasks |
+|---|---|---|---|---|---|
+| mixed-fcfs | 12 | 0.24 | 1.76 | 32.43 | 0 |
+| mixed-priority | 9 | 0.59 | 1.64 | 32.45 | 0 |
+
 ## Checkpoints
 
 | Deployment | Publisher revision | Activation type | Kernel or backend from startup |
@@ -300,6 +356,21 @@ Queue and prefill means are computed from server histogram deltas. A dash means 
 | ctu | 6087c9ab5d24c4b716994d9e38c51a983ddf507b | BF16 (vLLM configuration) | Using Flash Attention backend on V1 engine. |
 
 The quantizer metadata and startup messages are preserved in the raw run directory. Calibration examples are undisclosed unless recorded in the publisher metadata.
+
+## Offline replay of variable IFEval cases
+
+The frozen evaluator uses a language detector for some instruction checks. Identical replies can receive different verdicts. The table keeps the original scores and shows 100 new checks per affected reply. The counts give the number of times each instruction-credit total occurred.
+
+| Saved run | Case | Saved credit | Repeat counts by credit |
+|---|---|---|---|
+| 3b-bf16/grid-prefix-2048-32-kv16/final/full-quality.json | ifeval_2908 | 1 | 1: 96, 2: 4 |
+| 3b-bf16/grid-prefix-2048-32-kv16/final/full-quality.json | ifeval_3204 | 1 | 1: 73, 2: 27 |
+| 3b-bf16/grid-prefix-2048-32-kv16/final/full-quality.json | ifeval_3608 | 2 | 1: 38, 2: 62 |
+| 3b-bf16/grid-prefix-2048-32-kv16/final/unloaded.json | ifeval_2908 | 1 | 1: 100 |
+| 3b-int8/score.json | ifeval_3608 | 2 | 1: 23, 2: 77 |
+| 7b-awq/score.json | ifeval_2517 | 0 | 0: 63, 1: 37 |
+| 7b-int4/score.json | ifeval_3623 | 1 | 1: 10, 2: 90 |
+| ctu/score.json | ifeval_1781 | 1 | 1: 12, 2: 88 |
 
 ## Finalist launch commands
 
@@ -325,6 +396,14 @@ Raw trial files: `runs/14b-awq/grid-prefix-8192-32-kv16/final/`.
 
 ```bash
 "${EVAL_ROOT}"/runtime/serving/bin/vllm serve "${EVAL_ROOT}"/comparison/models/14b-awq --served-model-name local-model --host 127.0.0.1 --port 8142 --dtype bfloat16 --max-model-len 32768 --gpu-memory-utilization 0.88 --max-num-seqs 32 --max-num-batched-tokens 8192 --enable-chunked-prefill --enable-prefix-caching --quantization awq_marlin --enable-auto-tool-choice --tool-call-parser hermes --generation-config vllm --disable-log-requests
+```
+
+### 3b-bf16
+
+Raw trial files: `runs/3b-bf16/grid-prefix-2048-32-kv16/final/`.
+
+```bash
+"${EVAL_ROOT}"/runtime/serving/bin/vllm serve "${MODEL_STAGE}"/3b-bf16 --served-model-name local-model --host 127.0.0.1 --port 8142 --dtype bfloat16 --max-model-len 32768 --gpu-memory-utilization 0.88 --max-num-seqs 32 --max-num-batched-tokens 2048 --enable-chunked-prefill --enable-prefix-caching --enable-auto-tool-choice --tool-call-parser hermes --generation-config vllm --disable-log-requests
 ```
 
 ## Execution ledger
@@ -370,5 +449,15 @@ Raw trial files: `runs/14b-awq/grid-prefix-8192-32-kv16/final/`.
 - final/1.5b-bf16 — complete
 - final/7b-int8 — complete
 - final/14b-awq — complete
+- final/3b-bf16 — complete
+- cap-400-False — complete
+- cap-400-True — complete
+- cap-800-False — complete
+- cap-800-True — complete
+- mixed-fcfs — complete
+- context-by-turn — complete
+- mixed-priority — complete
+- vllm matrix — complete
+- llama.cpp — failed · HTTP Error 503: Service Unavailable
 - Initial 3B BF16 reference · 3/3 full scorer runs collected.
-- Second engine · CUDA llama.cpp built for the L40S at revision 3d07caa. Timed runs follow finalist selection.
+- Second engine · CUDA llama.cpp built at revision 3d07caa. Latest trial status: failed.
