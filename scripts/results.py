@@ -139,23 +139,22 @@ def render(out, dest):
     page1 = "<h1>Assignment 1 · Model deployment</h1><p><strong>Úloha 1 · Provoz modelu</strong> • Single-GPU evaluation • NVIDIA L40S • Qwen2.5-1.5B-Instruct</p>"
     comparison_path = out / "validation/model-comparison.json"
     comparison = read(comparison_path) if comparison_path.is_file() else None
-    primary = perf[overlap["profile"] + "-agent-20"]
-    page1 += (
-        f"<p class='decision'><strong>Operating decision.</strong> Enable prefix caching for concurrent agents. "
-        f"At twenty sessions, p95 time to first output was {fmt(primary['ttft_p95'])} s and the slowest user received "
-        f"{fmt(min(primary['session_decode_tps'].values()), 1)} tokens/s. Czech quality and replies reaching the output cap limit this choice.</p>"
-    )
+    page1 += "<p class='decision'><strong>Deployment acceptance.</strong> Demonstrate a responding OpenAI-compatible API and reconcile the VRAM calculation with a GPU measurement. Up to 20 agents is the design target for memory sizing. Assignment 2 measures achieved concurrency.</p>"
     tool_result = "passed" if smoke["tool_ok"] else "failed"
     json_result = "passed" if smoke["final_ok"] else "failed"
     page1 += mdsec(
         "Deployment",
-        f"{inv['model']} in BF16, vLLM 0.10.2, driver {inv['driver']}. The 1.5B model leaves memory for long conversations and avoids weight quantization. Across three reference runs, mean BFCL was {statistics.mean(v['bfcl'] for v in refs):g}% and mean Czech was {statistics.mean(v['cs'] for v in refs):g}%. The tool-call name and argument check {tool_result}. The initial unconstrained follow-up missed strict JSON. Requesting JSON-object mode for that turn {json_result} the final keys and status check.",
+        f"{inv['model']} in BF16, vLLM 0.10.2, driver {inv['driver']}. The 1.5B model leaves memory for long conversations and avoids weight quantization. The tool-call name and argument check {tool_result}. The initial unconstrained follow-up missed strict JSON. Requesting JSON-object mode for that turn {json_result} the final keys and status check.",
+    )
+    page1 += mdsec(
+        "Reproduce the deployment",
+        "Run <code>./eval prepare assignment</code> on the GPU host. From the repository root, run <code>EVAL_ROOT=&quot;$PWD/.eval-state/assignment&quot; bash scripts/serve.sh baseline</code> with the default state directory. vLLM serves <code>local-model</code> at <code>127.0.0.1:8141/v1</code>. The baseline sets a 32,768-token window, 32 sequence slots, an 8,192-token scheduling budget, chunked prefill and prefix caching disabled.",
     )
     page1 += mdsec(
         "VRAM budget",
-        f"Weights occupy {w:.2f} GiB. Keys and values use 2 × 28 layers × 2 KV heads × 128 dimensions × 2 bytes = {inv['kv_bytes_per_token']:,} bytes/token. Twenty independent 16,000-token histories require {kv:.2f} GiB before output and block rounding. With 88% allocation, the runtime budget is {budget:.2f} GiB, leaving {inv['memory_total_mib'] / 1024 - budget:.2f} GiB outside it. Startup occupancy was {observed:.2f} GiB. The runtime exposes {allocated_kv:.2f} GiB of KV blocks, leaving about {observed - w - allocated_kv:.2f} GiB for graphs, activations and other runtime allocations. Cache occupancy under load is measured separately.",
+        f"Weights occupy {w:.2f} GiB. Keys and values use 2 × 28 layers × 2 KV heads × 128 dimensions × 2 bytes = {inv['kv_bytes_per_token']:,} bytes/token. The design assumption of twenty independent 16,000-token histories gives a calculated KV requirement of {kv:.2f} GiB before output and block rounding. With 88% allocation, the runtime budget is {budget:.2f} GiB, leaving {inv['memory_total_mib'] / 1024 - budget:.2f} GiB outside it. Measured startup occupancy with nvidia-smi was {observed:.2f} GiB. The runtime exposes {allocated_kv:.2f} GiB of KV blocks, leaving about {observed - w - allocated_kv:.2f} GiB for graphs, activations and other runtime allocations. Cache occupancy under load is measured separately.",
     )
-    page1 += "<h2>Reference workloads</h2>"
+    reference_table = "<h2>Untuned baseline · reference workloads</h2>"
 
     def perfrow(label, r):
         rates = list(r["session_decode_tps"].values())
@@ -190,14 +189,14 @@ def render(out, dest):
         "Peak input/user",
         "Recall",
     ]
-    page1 += table(
+    reference_table += table(
         header,
         [perfrow("Chat · original reference", perf["baseline-chat"])]
         + [
             perfrow(f"Agent × {n}", perf[f"baseline-agent-{n}"]) for n in (1, 5, 10, 20)
         ],
     )
-    page1 += (
+    reference_table += (
         "<p class='note'>¹ Median across sessions of tokens after the first timed output divided by decode seconds. TTFT uses a monotonic clock. p95 is nearest rank. Throughput includes queue time. Original chat reference source: "
         + (
             "five longest prompts from the supplied Czech set. See page 2 for the full Profile A measurements"
@@ -208,19 +207,13 @@ def render(out, dest):
     )
     if comparison:
         quality = comparison["quality"]
-        alt = next(
-            r
-            for r in comparison["performance"]
-            if r["model"] == "14b-awq" and r["task"] == "prefix-agent-20"
-        )
         small = quality["1.5b-bf16"]
         quant = quality["1.5b-awq"]
         larger = quality["14b-awq"]
         page1 += mdsec(
             "Why the 1.5B model",
             f"Matched precision controls used three runs per model. The 14B AWQ model scored {statistics.mean(larger['suites']['cs']):g}% on Czech and {statistics.mean(larger['suites']['bfcl']):g}% on tools. "
-            f"At 20 agents its p95 wait reached {alt['ttft_p95']:.2f} s and its slowest user received {alt['slowest_tps']:.2f} tok/s. "
-            f"Four-bit weights reduced the 14B checkpoint to 9.29 GiB, but twenty independent 16k histories need 58.59 GiB of BF16 KV. "
+            f"The 14B four-bit weights occupy 9.29 GiB. Its calculated BF16 KV requirement for twenty independent 16k histories is 58.59 GiB, exceeding the card before runtime overhead. "
             f"At the baseline's KV and overhead the estimated weight allowance is {budget - kv - (observed - w - allocated_kv):.1f} GiB. A larger architecture needs its own KV budget.",
         )
         page1 += mdsec(
@@ -357,7 +350,7 @@ def render(out, dest):
             chat_rows,
         )
         page2 += "<p class='note'>Selected prefix configuration, one sequential user, fresh conversation per request. Five verbatim prose/list prompts and twenty verbatim arithmetic prompts came from the supplied Czech file. The ten pairs join consecutive arithmetic items. Normal generation allowed 400 tokens. Only the last row fixes generation at 200 tokens to measure a repeatable response length. The delivered ZIP lists no separate chat file.</p>"
-    page3 = "<h1>Assignment 2 · Capacity decision</h1>"
+    page3 = "<h1>Assignment 2 · Capacity decision</h1>" + reference_table
     page3 += mdsec(
         f"Profile B capacity: M = {capacity} ({chosen})",
         f"The targets are p95 first-token latency ≤ {verdict['limit_ttft_seconds']:g} s and ≥ {verdict['min_per_user_tps']:g} output tok/s for every user. The untuned baseline qualified at {verdicts['baseline']['highest_capacity'] or 'no tested level'} sessions. At 20 sessions the {chosen} profile measured {fmt(r['ttft_p95'])} s p95 first-token latency and {fmt(slowest, 1)} tok/s for its slowest session. It retrieved the target in {r['recall_pass']}/{r['sessions_attempted']} sessions, capped {caps} responses and recorded {failures} request failures. Loaded quality {load_gate} the gate.",
@@ -452,7 +445,7 @@ def render(out, dest):
         "Scope and follow-up",
         "Profile A uses documented selections from the supplied Czech data. Czech quality and capped responses are the main limitations. Validate them on representative tasks before rollout. The optional security exercise was omitted.",
     )
-    style = """@page{size:A4;margin:14mm 16mm}*{box-sizing:border-box}body{font:11pt/1.33 Arial,sans-serif;color:#142a35;margin:0}section{break-after:page}section:last-child{break-after:auto}section:nth-of-type(2){font-size:10.4pt;line-height:1.26}section:nth-of-type(2) th,section:nth-of-type(2) td{padding:3px 4px}h1{font-size:23pt;margin:0 0 7px;color:#11463e;letter-spacing:-.4pt}h2{font-size:13pt;margin:11px 0 4px;color:#16473e}p{margin:4px 0 7px}table{width:100%;border-collapse:collapse;font-size:8.8pt;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:5px 4px;border-bottom:1px solid #ccd8d4}th:first-child,td:first-child{text-align:left}th{background:#e8f1ee}.decision{padding:9px 12px;border-left:3px solid #22725e;background:#eff6f3}.note{font-size:9pt;color:#41595e}"""
+    style = """@page{size:A4;margin:14mm 16mm}*{box-sizing:border-box}body{font:11pt/1.33 Arial,sans-serif;color:#142a35;margin:0}section{break-after:page}section:last-child{break-after:auto}section:nth-of-type(3){font-size:10pt;line-height:1.2}section:nth-of-type(3) th,section:nth-of-type(3) td{padding:2px 4px}section:nth-of-type(3) h2{margin:7px 0 2px}section:nth-of-type(2){font-size:10.4pt;line-height:1.26}section:nth-of-type(2) th,section:nth-of-type(2) td{padding:3px 4px}h1{font-size:23pt;margin:0 0 7px;color:#11463e;letter-spacing:-.4pt}h2{font-size:13pt;margin:11px 0 4px;color:#16473e}p{margin:4px 0 7px}table{width:100%;border-collapse:collapse;font-size:8.8pt;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:5px 4px;border-bottom:1px solid #ccd8d4}th:first-child,td:first-child{text-align:left}th{background:#e8f1ee}.decision{padding:9px 12px;border-left:3px solid #22725e;background:#eff6f3}.note{font-size:9pt;color:#41595e}"""
     (dest / "report.html").write_text(
         "<!doctype html><meta charset=utf-8><title>Single-GPU evaluation</title><style>"
         + style

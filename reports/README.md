@@ -1,6 +1,6 @@
 # Single-L40S evaluation reports
 
-**Assignment 1 (Úloha 1 · Provoz modelu)** is on page 1: the submitted deployment, VRAM budget, model and quantization choice, and rejected alternative. **Assignment 2** covers capacity and trade-offs on pages 2–3. [Read the assignment report](report.pdf) · [Launch parameters](../scripts/serve.sh)
+**Assignment 1 (Úloha 1 · Provoz modelu)** is on page 1. It covers the API check, reproducible launch, model and precision choice, and calculated versus measured VRAM. Up to 20 agents is the memory-sizing target. **Assignment 2** measures one chat user and 1, 5, 10 and 20 agent sessions on pages 2–3. [Read the assignment report](report.pdf) · [Launch parameters](../scripts/serve.sh)
 
 **Qwen3.6-35B-A3B with four-bit expert weights and a BF16 KV cache is our current choice for responsive Czech agents** at up to 1,536 tested starting tokens each with 20 simultaneous cold starts. The [December 7 hand-in](https://github.com/westfood/single-gpu-llm-eval/blob/5a7d89d385577448b136eed714cde2e3f94cdfb3/reports/report.pdf) documents Qwen2.5-1.5B on the supplied workloads. The [35B measurements](hybrid/comparison.md) cover independent Czech histories and tool use. The [approach comparison](pdf/l40s-approach-comparison.pdf) and [all 44 approach reports](pdf/l40s-all-approach-reports.pdf) cover the wider evaluation.
 
