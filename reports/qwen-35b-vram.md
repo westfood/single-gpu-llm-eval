@@ -2,6 +2,8 @@
 
 One NVIDIA L40S reported **46,068 MiB (44.99 GiB)**. The sizing example uses 16,000 input tokens and reserves 400 output tokens per independent request. All sizes below are binary GiB. The twenty-request column is a memory-planning scenario. Timing and answer quality have their own measurements.
 
+Qwen3.6 used the AWQ checkpoint on vLLM. Qwen4 used a GGUF checkpoint on llama.cpp with its large per-layer embedding table placed in host RAM. The totals answer how much VRAM each configured service occupied. The difference combines model architecture, weight format, CPU placement and engine cache allocation. A model-only comparison would need those deployment choices controlled. The brief allows either engine.
+
 ## What fits on the card
 
 | Memory component | Qwen3.6-35B-A3B · vLLM | Qwen4-35B-A3B · llama.cpp |
