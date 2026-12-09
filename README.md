@@ -4,6 +4,8 @@
 
 At 16,000 starting tokens per agent, cold p95 rose to 19.46 s. Follow-ups with reusable histories reached 0.83 s p95 with 20 agents alone. Adding the quality scorer to sustained traffic raised follow-up p95 to 3.61 s. [Context and scoring results](reports/hybrid/comparison.md)
 
+**For one-user Czech chat, the matched comparison favors Qwen2.5-14B AWQ over the submitted 1.5B BF16.** On five identical prompts their p95 times to first output were 0.215 s and 0.226 s respectively. On the separate 50-case Czech quality suite they scored 96% and 50%. The 1.5B submission prioritized KV-cache headroom. [Chat timings and quality measurements](reports/model-comparison.json)
+
 **The December 7 assignment used Qwen2.5-1.5B-Instruct.** It served 20 agents on the supplied replay. The 35B follow-up tested independent Czech histories and tool calls. The three-page report explains which workload supports each result. [Assignment report](reports/report.pdf) · [Requirements and evidence](openspec/specs/inference-evaluation/deliverables.md) · [All reports and visual guides](reports/README.md)
 
 ## Reproduce an evaluation

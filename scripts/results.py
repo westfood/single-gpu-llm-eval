@@ -209,10 +209,21 @@ def render(out, dest):
         quality = comparison["quality"]
         small = quality["1.5b-bf16"]
         quant = quality["1.5b-awq"]
-        larger = quality["14b-awq"]
+        page1 += "<h2>One-user Czech chat</h2>"
+        chat_rows = []
+        for model, label in (("1.5b-bf16", "1.5B BF16"), ("14b-awq", "14B AWQ")):
+            chat = next(r for r in comparison["performance"] if r["model"] == model and r["task"] == "baseline-chat")
+            scores = quality[model]
+            chat_rows.append([label, chat["requests"], fmt(chat["ttft_p95"], 3),
+                              fmt(chat["slowest_tps"], 1), fmt(statistics.mean(scores["suites"]["cs"]), 0),
+                              fmt(scores["mean"])])
+        page1 += table(["Model", "Chat prompts", "p95 first output (s)", "Decode tok/s",
+                        "Czech (%)", "Five-suite mean (%)"], chat_rows)
+        page1 += "<p class='note'>Timing uses the same five supplied Czech prompts, one user and prefix caching disabled. Quality comes from three separate unloaded scorer runs. The Czech score covers 50 tasks.</p>"
         page1 += mdsec(
-            "Why the 1.5B model",
-            f"Matched precision controls used three runs per model. The 14B AWQ model scored {statistics.mean(larger['suites']['cs']):g}% on Czech and {statistics.mean(larger['suites']['bfcl']):g}% on tools. "
+            "Model choice and trade-off",
+            "For one-user Czech chat, 14B AWQ is the stronger of these two measured choices. It substantially improves Czech accuracy while retaining interactive response times. "
+            "The submission selected 1.5B to leave KV-cache headroom for the capacity study. That choice trades away answer quality. "
             f"The 14B four-bit weights occupy 9.29 GiB. Its calculated BF16 KV requirement for twenty independent 16k histories is 58.59 GiB, exceeding the card before runtime overhead. "
             f"At the baseline's KV and overhead the estimated weight allowance is {budget - kv - (observed - w - allocated_kv):.1f} GiB. A larger architecture needs its own KV budget.",
         )
