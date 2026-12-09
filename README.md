@@ -1,12 +1,10 @@
 # Single-GPU language model evaluation
 
-[Assignment expectations and delivery evidence](openspec/specs/inference-evaluation/deliverables.md)
+**Qwen3.6-35B-A3B is our current choice for responsive Czech agents on one NVIDIA L40S**, using four-bit expert weights and a BF16 KV cache. With 20 simultaneous agents, 1,536 starting input tokens per agent was the largest tested tier that met both timing targets on fresh histories and follow-ups and passed quality scoring under load. Across three repeats, cold p95 time to first output was 1.95 s, follow-up p95 was 0.72 s, and 47 of 60 six-step jobs finished correctly. The five-suite mean under load was 96.13%. [35B measurements](reports/hybrid/comparison.md)
 
-[Browse the evaluation reports, model comparisons and visual guides](reports/README.md)
+At 16,000 starting tokens per agent, cold p95 rose to 19.46 s. Follow-ups with reusable histories reached 0.83 s p95 with 20 agents alone. Adding the quality scorer to sustained traffic raised follow-up p95 to 3.61 s. [Context and scoring results](reports/hybrid/comparison.md)
 
-A reproducible one-L40S experiment for chat, growing agent histories and offline quality scoring. The December 7 assignment deployment served Qwen2.5-1.5B-Instruct at a fixed revision in BF16. The experiment compares four vLLM configurations with the same model, prompts, seeds and GPU budget.
-
-Our current choice for responsive Czech agents is Qwen3.6-35B-A3B with four-bit expert weights and a BF16 KV cache. The follow-up study met the timing targets at 20 simultaneous cold starts with 1,536 input tokens per agent. [Updated assignment report](reports/report.pdf) · [35B measurements](reports/hybrid/comparison.md)
+**The December 7 assignment used Qwen2.5-1.5B-Instruct.** It served 20 agents on the supplied replay. The 35B follow-up tested independent Czech histories and tool calls. The three-page report explains which workload supports each result. [Assignment report](reports/report.pdf) · [Requirements and evidence](openspec/specs/inference-evaluation/deliverables.md) · [All reports and visual guides](reports/README.md)
 
 ## Submitted 1.5B result
 
@@ -23,7 +21,7 @@ All three reference quality runs scored 72.42%. The complete scorer under contin
 
 Across the configurations that passed unloaded quality, five sessions was the highest tested level where every reply finished below the cap and every session passed final recall. The smaller prefill budget reached that level with p95 first-token latency of 1.40 s and a slowest-session rate of 58.7 tok/s. The selected one-user chat results use the supplied Czech questions and disclose actual reply lengths.
 
-## Run on the GPU host
+## Reproduce the submitted 1.5B experiment on the GPU host
 
 The target is Linux x86-64 with an NVIDIA L40S, a CUDA 12.8-compatible driver and Python 3.12. All files and processes belong to the invoking user. Put the **extracted private bundle** under `~/llm-eval/private/bundle/` and the repository under `~/llm-eval/src/`. The bundle directory should directly contain its checksum manifest, data, wheels, scorer and scenario builder. Use `EVAL_ROOT` to choose another working directory.
 
@@ -50,9 +48,9 @@ Profile A on the selected prefix configuration uses unchanged items from the sup
 
 To reproduce the selected workloads on an otherwise idle prefix endpoint, use `python3 scripts/profile_a.py BUNDLE/data/cs_50.jsonl INPUTS`, then `python3 scripts/load.py --chat INPUTS/prose.jsonl --sessions 1 --profile prefix --out RUN/profile-a-prose`. Repeat with the single and paired fixtures in fresh directories. For the controlled run reuse the paired fixture, add `--fixed-chat-tokens 200` and write to `RUN/profile-a-200`. The normal experiment driver performs these runs automatically on a fresh evaluation without a separate chat file.
 
-## Review the live service
+## Inspect the 1.5B assignment service
 
-The reviewed configuration is `prefix`. On the GPU host, `curl -fsS http://127.0.0.1:8141/v1/models` lists the served model as `local-model`. The review instance runs in the assigned user account and keeps its PID in `~/llm-eval/runtime/demo.pid`. Stop that instance before repeating the benchmark.
+After setup, run `bash scripts/serve.sh prefix` on an idle GPU host. From a second shell, `curl -fsS http://127.0.0.1:8141/v1/models` lists the served model as `local-model` on the default port. Stop the foreground server before starting the experiment driver.
 
 ## Inspect and reproduce the results
 
@@ -92,7 +90,7 @@ On the single L40S, the largest input tier passing all checks in three repetitio
 
 ### Measure context capacity and typical request lengths
 
-The review service offers a configured 32,768-token window shared by input and output. In separate single-user tests on this L40S, Qwen3.5-4B admitted 250,000 input tokens natively and 1,000,000 with positional scaling. The smaller points below represent workload demand within a window. A 4,096-token chat benchmark carries no implication that users need a 4,096-token service limit.
+The submitted 1.5B configuration uses a configured 32,768-token window shared by input and output. In separate single-user tests on this L40S, Qwen3.5-4B admitted 250,000 input tokens natively and 1,000,000 with positional scaling. The smaller points below represent workload demand within a window. A 4,096-token chat benchmark carries no implication that users need a 4,096-token service limit.
 
 Use the length of one complete request, including system instructions, history and tool output. In Azure’s 2023 conversation trace, 4,096 input tokens covered 97.9% of 19,366 requests. In the supplied 20-agent replay, the median was 15,403, p95 was 25,800 and the largest was 26,079. TraceLab’s coding agents carried median reused prefixes of 116k–126k tokens per step. These workloads motivate distinct tiers for conversation, the supplied agents and agents with substantial history. [Azure dataset](https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2023.md) · [TraceLab study](https://arxiv.org/html/2606.30560v1)
 
@@ -119,11 +117,11 @@ Record the checkpoint revision, engine version, positional scaling and actual la
 
 On one L40S, Qwen3.5-4B in BF16 processed **250,000 input tokens** in its native configuration and **1,000,000 input tokens** with 4× YaRN. Server-reported usage matched both full inputs. It returned all three codes in order at both lengths. First output took **34.74 seconds** and **424.35 seconds** respectively. Each result is one single-user retrieval probe with 400 output tokens allowed and 30 actually generated. The 32,768-window Qwen2.5-1.5B review service rejected both long prompts with HTTP 400. [Qwen3.5-4B long-context configuration](https://huggingface.co/Qwen/Qwen3.5-4B/blob/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/README.md)
 
-The results command independently recomputes tables from the raw evidence and writes `recomputed.json` and a three-page print layout in `report.html`. Print the HTML to A4 PDF with browser headers and footers disabled and save it alongside the HTML as `report.pdf`. If Chromium is installed locally, `scripts/print-report.sh ~/llm-eval/delivery` performs this step.
+For the December 7 hand-in, the results command independently recomputes tables from the raw evidence and writes `recomputed.json` and a three-page print layout in `report.html`. Print the HTML to A4 PDF with browser headers and footers disabled and save it alongside the HTML as `report.pdf`. If Chromium is installed locally, `scripts/print-report.sh ~/llm-eval/delivery` performs this step.
 
 ```bash
 python3 scripts/package.py . ~/llm-eval/runs/evaluation ~/llm-eval/private/bundle \
-  ~/llm-eval/delivery ~/llm-eval/delivery/single-gpu-evaluation.tar.gz
+  ~/llm-eval/delivery ~/llm-eval/delivery/single-gpu-hand-in.tar.gz
 ```
 
 The final validated hand-in is `delivery/single-gpu-hand-in.tar.gz`. It includes the source revision, file hashes, raw measurements, recomputed evidence and the matched checkpoint comparison using the supplied scenarios. On fresh extraction, run `python3 -B source/scripts/validate_delivery.py .` to verify the manifest and reproduce the report. Run `python3 source/scripts/results.py measurements regenerated` and compare the regenerated JSON, HTML and defense notes with the packaged copies. For the official item-level scores, run `BUNDLE/.venv/bin/python source/scripts/replay.py BUNDLE measurements/quality/*.json`. Install the original bundle from its supplied wheels.
