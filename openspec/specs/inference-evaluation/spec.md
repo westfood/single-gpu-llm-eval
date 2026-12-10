@@ -4,6 +4,10 @@
 
 Evaluate one selected local deployment for chat and concurrent agents on one GPU. A second model can supply evidence for the choice. Separate benchmark runs do not establish the performance of two models sharing the card. The assignment asks for measured capacity, reproducibility and a defense of the decisions.
 
+## Deployment selection preference
+
+For the proposed Czech service, prioritize factual, usable Czech replies and correctly completed agent tasks at interactive speeds. Use one and five active sessions as representative planning cases until production traffic is known. Compare candidates on the same prompts, output budget and workload. Report cold and follow-up latency separately. If a candidate produces better answers at the expected load, accept a lower sustainable session count. Keep the 1/5/10/20 sweep, the loaded quality check and the original thresholds. Report the highest qualifying concurrency on the supplied workload, including when it falls below 20.
+
 ## Assignment coverage
 
 The [deliverable and evidence index](deliverables.md) maps each expectation to the packaged report, raw measurements or a named outstanding item.

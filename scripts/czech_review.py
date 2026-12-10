@@ -14,10 +14,12 @@ RUBRIC = {
 }
 
 
-def write_packet(runs, cases_path, dest):
+def write_packet(runs, cases_path, dest, models=MODELS):
     cases = [json.loads(line) for line in cases_path.read_text().splitlines()]
     replies = {}
-    for model in MODELS:
+    if not 2 <= len(models) <= 26 or len(set(models)) != len(models):
+        raise ValueError("Choose 2 to 26 distinct deployments")
+    for model in models:
         data = json.loads((runs / model / "clients.json").read_text())
         if [row["id"] for row in data] != [case["id"] for case in cases]:
             raise ValueError(f"{model}: client case order differs")
@@ -25,12 +27,12 @@ def write_packet(runs, cases_path, dest):
     dest.mkdir(parents=True, exist_ok=True)
     packet, key = [], {}
     for case in cases:
-        order = list(MODELS)
+        order = list(models)
         case_id = case["id"]
         seed = hashlib.sha256(("czech-review-v1/" + case_id).encode()).digest()
         random.Random(seed).shuffle(order)
         responses = {}
-        for label, model in zip("ABCDE", order):
+        for label, model in zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", order):
             responses[label] = replies[model][case_id]
             key[case_id + label] = model
         packet.append({**case, "responses": responses})
@@ -45,5 +47,6 @@ if __name__ == "__main__":
     p.add_argument("runs", type=Path)
     p.add_argument("cases", type=Path)
     p.add_argument("dest", type=Path)
+    p.add_argument("--models", nargs="+", default=MODELS)
     args = p.parse_args()
-    write_packet(args.runs, args.cases, args.dest)
+    write_packet(args.runs, args.cases, args.dest, args.models)

@@ -36,7 +36,20 @@ case "${EVAL_FAMILY:-qwen}" in
   qwen) ;;
   qwen35-moe)
     parser=qwen3_coder
-    extra+=(--reasoning-parser qwen3 --language-model-only --default-chat-template-kwargs '{"enable_thinking":false}')
+    case "${EVAL_ENABLE_THINKING:-0}" in
+      0) thinking='{"enable_thinking":false}' ;;
+      1) thinking='{"enable_thinking":true}' ;;
+      *) echo "EVAL_ENABLE_THINKING must be 0 or 1" >&2; exit 2 ;;
+    esac
+    extra+=(--reasoning-parser qwen3 --language-model-only --default-chat-template-kwargs "$thinking")
+    ;;
+  qwen38-low)
+    parser=qwen3_coder
+    extra+=(--reasoning-parser qwen3 --language-model-only
+      --default-chat-template-kwargs '{"enable_thinking":true,"reasoning_effort":"low"}')
+    ;;
+  qwen3-thinking)
+    extra+=(--reasoning-parser qwen3)
     ;;
   llama)
     parser=llama3_json

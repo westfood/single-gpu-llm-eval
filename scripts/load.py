@@ -36,6 +36,10 @@ def complete(payload, session, step):
         stream=True,
         stream_options={"include_usage": True, "continuous_usage_stats": True},
     )
+    if os.environ.get("EVAL_STREAM_BACKEND") == "llamacpp":
+        body.pop("cache_salt", None)
+        body["timings_per_token"] = True
+        body["stream_options"] = {"include_usage": True}
     req = urllib.request.Request(
         URL + "/v1/chat/completions",
         json.dumps(body).encode(),
@@ -58,7 +62,7 @@ def complete(payload, session, step):
     finished = None
     done = False
     try:
-        with OPENER.open(req, timeout=300) as response:
+        with OPENER.open(req, timeout=int(os.environ.get("EVAL_STREAM_TIMEOUT_S", "300"))) as response:
             for line in response:
                 if not line.startswith(b"data:"):
                     continue
@@ -105,7 +109,7 @@ def complete(payload, session, step):
                             first = last
                             record.update(
                                 first_kind=kind,
-                                first_tokens=usage.get("completion_tokens"),
+                                first_tokens=usage.get("completion_tokens", (chunk.get("timings") or {}).get("predicted_n")),
                             )
                     finished = choice.get("finish_reason") or finished
         record["status"] = finished if done and finished else "incomplete"

@@ -110,7 +110,7 @@ def configure_arm(key):
     return cache, configure(key, budget, slots, fp8, runtime["flashinfer"])
 
 
-def loaded_score(out, key, tier, initial):
+def loaded_score(out, key, tier, initial, *, candidate_refs=None):
     d = out / f"loaded-{tier}"
     d.mkdir(exist_ok=True)
     if (d / "overlap.json").is_file():
@@ -162,8 +162,8 @@ def loaded_score(out, key, tier, initial):
             "scorer": score.name,
             "assignment": compare(references("1.5b-bf16"), score),
             "same_size": None
-            if key.startswith("35b-")
-            else compare(references(key), score),
+            if candidate_refs is None and key.startswith("35b-")
+            else compare(candidate_refs or references(key), score),
         },
     )
 

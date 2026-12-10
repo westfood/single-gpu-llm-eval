@@ -36,14 +36,14 @@ def ready():
 
 
 @contextmanager
-def serving(profile, out):
+def serving(profile, out, *, launch=None):
     if ready():
         raise RuntimeError(
             "Port is occupied. Stop the previous evaluation service first."
         )
     with (out / (profile + "-server.log")).open("a") as log:
         proc = subprocess.Popen(
-            [str(SCRIPTS / "serve.sh"), profile],
+            launch if launch is not None else [str(SCRIPTS / "serve.sh"), profile],
             stdout=log,
             stderr=subprocess.STDOUT,
             start_new_session=True,
@@ -109,7 +109,7 @@ def quality(out, label):
 
 
 def load_cmd(path, profile, n):
-    return [
+    cmd = [
         sys.executable,
         str(SCRIPTS / "load.py"),
         "--sessions",
@@ -119,6 +119,9 @@ def load_cmd(path, profile, n):
         "--out",
         str(path),
     ]
+    if os.environ.get("EVAL_LINKED_TOOL_RESULTS") == "1":
+        cmd.append("--tool-results")
+    return cmd
 
 
 def fresh_dir(path):
