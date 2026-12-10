@@ -6,7 +6,7 @@
 
 The [December 7 hand-in](https://github.com/westfood/single-gpu-llm-eval/blob/5a7d89d385577448b136eed714cde2e3f94cdfb3/reports/report.pdf) documents Qwen2.5-1.5B on the supplied workloads. The [35B measurements](hybrid/comparison.md) cover independent Czech histories and tool use. The [approach comparison](pdf/l40s-approach-comparison.pdf) and [all 44 approach reports](pdf/l40s-all-approach-reports.pdf) cover the wider evaluation.
 
-The [35B suite breakdown and Czech review](qwen-35b-test-suite.md), [per-context decisions](../eval-outputs/published/czech-agents/comparison.md#decision-by-starting-context), and [gateway pilot](security-bonus-research.md#measured-cpu-pilot) contain the latest replayed and measured evidence. The [runbook](../openspec/changes/evaluate-hybrid-moe-on-l40s/runbook.md) gives the commands for the scheduled comparison.
+The [matched deployment decision and Czech reply grades](../eval-outputs/published/czech-agents/matched-selection.md), [35B suite breakdown and Czech review](qwen-35b-test-suite.md), [per-context decisions](../eval-outputs/published/czech-agents/comparison.md#decision-by-starting-context), and [gateway pilot](security-bonus-research.md#measured-cpu-pilot) contain the latest replayed and measured evidence. The [runbook](../openspec/changes/evaluate-hybrid-moe-on-l40s/runbook.md) gives the commands for the scheduled comparison.
 
 [Assignment trade-offs, evidence and open comparisons](assignment-tradeoffs.md)
 

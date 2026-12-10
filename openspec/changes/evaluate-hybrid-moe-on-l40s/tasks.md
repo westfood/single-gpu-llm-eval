@@ -1,10 +1,12 @@
 ## Current 35B reasoning evaluation
 
+[Matched Czech customer grades, Qwen4 agent results and deployment selection](../../../eval-outputs/published/czech-agents/matched-selection.md)
+
 - [x] Finish and replay the 14B FP8 reference during 20-agent load. The five-suite mean was 92.55%, with 45/50 Czech and 48/50 tools. [Report and raw evidence](../../../eval-outputs/published/assignment/qwen-14b-fp8-reference/)
 - [x] Confirm that the 14B FP8 reference keeps its slot and the reasoning-enabled 35B runs next.
 - [x] Verify a nonempty 35B reasoning event. Capture the official suites, 20 matched customer replies and three repeats at one and five agents. [Results and replay evidence](../../../eval-outputs/published/czech-agents/35b-awq-thinking/)
-- [ ] Blind and grade customer replies and compare visible-response latency with matching prior measurements.
-- [ ] Include Qwen4 off and low in the model decision. Grade its saved customer replies in the same blind review and collect three matched repeats with one and five sessions at 1,536 and 16,000 starting tokens.
+- [x] Blind and grade customer replies and compare visible-response latency with matching prior measurements.
+- [x] Include Qwen4 off and low in the model decision. Grade its saved customer replies in the same blind review and collect three matched repeats with one and five sessions at 1,536 and 16,000 starting tokens.
 - [ ] Task 1: retain the reproducible launch and ticket/API evidence, reconcile measured and calculated VRAM at the target, and justify the model/quantization against a measured alternative.
 - [ ] Task 2: collect the selected deployment’s Profile A and six-step Profile B at 1/5/10/20, with context growth, exact recall, latency distributions, throughput, failures and GPU/cache samples.
 - [ ] Task 2: collect three baseline scorer repeats, test three independent eligible tuning changes with timing and quality deltas, and capture the full scorer overlapping 20 offered sessions on the selected configuration.
@@ -30,11 +32,11 @@
 - [x] Complete and replay the 27B INT4 screen with BF16 KV. All 12 context bursts passed replay. Official Czech was 49/50 and only 1/36 six-step jobs passed every check. [Timing, quality and evidence](../../../eval-outputs/published/czech-agents/27b-awq-low/)
 
 - [ ] Verify the pinned 27B AWQ INT4 and FP8 checkpoints on the host. Record the engine, kernels, reasoning settings and reconciled GPU memory budget.
-- [ ] Hold BF16 KV fixed and compare both formats with one and five agents at 1,536 and 16,000 input tokens, three repeats, plus official quality and the blind Czech reply review.
+- [x] Hold BF16 KV fixed and compare both formats with one and five agents at 1,536 and 16,000 input tokens, three repeats, plus official quality and the blind Czech reply review.
 - [ ] If cache pressure limits capacity, repeat the limiting point with FP8 KV on the same weights. Validate the strongest smaller configuration at 10 and 20 agents with loaded quality. If 30B advances, also validate the best 27B precision when it preserves Czech quality and five-user responsiveness. Explain any elimination against the measured 35B.
 
 - [x] Run and replay the 30B four-bit thinking MoE on the same matched inputs. Only 1/20 customer prompts received visible text, and 0/36 jobs completed correctly. [30B results and comparisons](../../../eval-outputs/published/czech-agents/30b-awq-thinking/)
-- [ ] Grade the blinded replies, verify the recorded prompt lengths, and link each comparison to its preserved outputs.
+- [x] Grade the blinded replies, verify the recorded prompt lengths, and link each comparison to its preserved outputs.
 
 ## Scheduled security bonus
 
