@@ -10,6 +10,8 @@ Missing, invalid and revoked keys received 401. The replacement key worked. The 
 
 These observations cover the synthetic cases on one worker. A subsequent run closed a client connection after its buffered request reached the synthetic backend. As soon as that backend handler finished, the same key submitted two simultaneous requests. Both returned HTTP 200, demonstrating recovery of its two-slot allowance in this test. The pilot did not measure cancellation of in-flight GPU work. Official security fixtures and overhead with live L40S inference still require evidence. The literal-marker checks cover the tested input, text, tool-argument and reasoning cases. The direct 401 was measured on the synthetic backend. The L40S backend will need its own credential for the protected trial. [Run the pilot](../infra/gateway/README.md) · [Measured outcomes](approach-audit/litellm-cpu-pilot.json)
 
+The paired overhead harness completed a CPU rehearsal with the same 20 Czech cases, an authenticated synthetic upstream, one warm-up per route and the real LiteLLM proxy. Both routes required a credential. All 20 response-hash pairs matched the fixture's constant reply. This verifies request pairing and key handling. GPU overhead remains pending in the exclusive slot after the selected assignment run. [Measurement procedure](../infra/gateway/README.md)
+
 ## Why this tool
 
 | Option | Fit for the brief |

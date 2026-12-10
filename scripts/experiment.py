@@ -11,6 +11,7 @@ import subprocess
 import sys
 import time
 import tempfile
+import urllib.request
 
 from load import BUNDLE, ROOT, URL, OPENER, MODEL, smoke
 from quality import compare, scores
@@ -29,7 +30,10 @@ def save(path, data):
 
 def ready():
     try:
-        with OPENER.open(URL + "/v1/models", timeout=3) as response:
+        req = urllib.request.Request(URL + "/v1/models")
+        if key := os.environ.get("VLLM_API_KEY"):
+            req.add_header("Authorization", "Bearer " + key)
+        with OPENER.open(req, timeout=3) as response:
             return MODEL in [m["id"] for m in json.load(response)["data"]]
     except OSError:
         return False
