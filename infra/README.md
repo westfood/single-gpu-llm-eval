@@ -4,13 +4,13 @@ This playbook checks out a specific Git commit and prepares either or both runna
 
 ## 1. Connect the controller to the host
 
-On the controller, use Git, OpenSSH and Python 3.12 or 3.13. The measured target was Ubuntu 24.04 x86-64 with one NVIDIA L40S, driver 570.211.01 and CUDA toolkit 12.8. The target needs working SSH access, system Python 3.12 at `/usr/bin/python3`, and a driver visible to `nvidia-smi`. The 35B suite also uses the CUDA compiler. Provision these GPU components in the host image.
+On the controller, use Git, OpenSSH and uv. The wrapper uses uv to run the pinned Ansible version with Python 3.13. [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
+
+The measured target was Ubuntu 24.04 x86-64 with one NVIDIA L40S, driver 570.211.01 and CUDA toolkit 12.8. The target needs working SSH access, system Python 3.12 at `/usr/bin/python3`, and a driver visible to `nvidia-smi`. The 35B suite also uses the CUDA compiler. Provision these GPU components in the host image.
 
 ```bash
 git clone https://github.com/westfood/single-gpu-llm-eval.git
 cd single-gpu-llm-eval
-python3.13 -m venv .venv
-.venv/bin/python -m pip install -r infra/requirements.txt
 mkdir -p private
 cp infra/inventory.example.ini private/hosts.ini
 ```
@@ -21,36 +21,31 @@ Replace `evaluation-host` in the inventory with your working SSH alias. If you c
 ssh evaluation-host 'hostname; /usr/bin/python3 --version'
 ```
 
-The remaining controller commands assume the inventory is at `private/hosts.ini`. This directory is ignored by Git. If your controller uses Python 3.12, substitute `python3.12` in the virtual-environment command.
+The wrapper uses the Git-ignored `private/hosts.ini` by default. To use another inventory, pass `-i PATH` after the stage.
 
 ## 2. Check prerequisites and choose the revision
 
-Run these commands in the same controller shell. Use a commit already available from GitHub. To reproduce an older run, check out the commit recorded in its `run.json` before setting `REV`, and use the provisioning instructions from that revision.
+Run the read-only preflight for both suites. The playbook selects the controller checkout’s Git commit. For checkout or preparation on the target, that commit must be available from GitHub. To select a published revision explicitly, pass `-e revision=FULL_COMMIT_SHA`.
 
 ```bash
-REV=$(git rev-parse HEAD)
-SUITES='{"suites":["assignment","czech-agents"]}'
-.venv/bin/ansible-playbook -i private/hosts.ini infra/provision.yml \
-  --tags preflight -e "revision=$REV" -e "$SUITES"
+./infra/provision preflight
 ```
 
 Preflight reads the host architecture, GPU, driver, Python headers and build tools. It also checks for `nvcc` when you select `czech-agents`. It can run while the GPU is busy. For a fresh Ubuntu 24.04 host missing system packages, use the optional command below, then rerun preflight. This is the only step that uses sudo. Omit `--ask-become-pass` on hosts with passwordless sudo.
 
 ```bash
-.venv/bin/ansible-playbook -i private/hosts.ini infra/provision.yml \
-  --tags packages --ask-become-pass
+./infra/provision packages --ask-become-pass
 ```
 
-The host needs outbound HTTPS to GitHub, Hugging Face and the Python package indexes. Allow disk for each selected runtime, its checkpoint, the package download cache and raw measurements. The 35B checkpoint alone is about 23.3 GiB. Downloading its shards also uses temporary disk space. Run on a volume with room for both suites, or select `SUITES='{"suites":["assignment"]}'` for the submitted baseline alone.
+The host needs outbound HTTPS to GitHub, Hugging Face and the Python package indexes. Allow disk for each selected runtime, its checkpoint, the package download cache and raw measurements. The 35B checkpoint alone is about 23.3 GiB. Downloading its shards also uses temporary disk space. Run on a volume with room for both suites. To prepare just the submitted baseline, use `./infra/provision prepare -e '{"suites":["assignment"]}'`.
 
 ## 3. Provision the selected suites
 
 ```bash
-.venv/bin/ansible-playbook -i private/hosts.ini infra/provision.yml \
-  --tags prepare -e "revision=$REV" -e "$SUITES"
+./infra/provision prepare
 ```
 
-The default target checkout is `~/single-gpu-llm-eval`. Ansible verifies the supplied bundle checksums, installs the locked serving packages and pinned checkpoints, and builds the Python 3.13.7 scorer from the bundled wheels. A second invocation at the same revision reuses a complete prepared environment. To fetch and verify just the source and bundle, use `--tags checkout`.
+The default target checkout is `~/single-gpu-llm-eval`. Ansible verifies the supplied bundle checksums, installs the locked serving packages and pinned checkpoints, and builds the Python 3.13.7 scorer from the bundled wheels. A second invocation at the same revision reuses a complete prepared environment. To fetch and verify just the source and bundle, run `./infra/provision checkout`.
 
 To use another disk, pass absolute remote paths such as `-e checkout=/data/eval/repo -e eval_state=/data/eval/state` during provisioning. The SSH user needs write access there. On the target, run from that checkout and export `EVAL_STATE=/data/eval/state` for subsequent runs. You can also export `EVAL_OUTPUTS=/data/eval/outputs` for raw evidence and reports. Keep that value for both the reference run and its dependent 35B run.
 
@@ -67,7 +62,7 @@ git rev-parse HEAD
 ./eval run czech-agents hybrid-01 --reference-run baseline-01
 ```
 
-Compare the displayed commit with `$REV` on the controller. The first run produces the three baseline quality references consumed by the second. Use a new run ID for an independent repetition. Reuse an ID to resume an interrupted run with matching inputs and source. If a service or benchmark already occupies the GPU, the runner will report it. Wait for the device to become idle.
+Compare the displayed commit with the requested revision (by default, `git rev-parse HEAD` on the controller). The first run produces the three baseline quality references consumed by the second. Use a new run ID for an independent repetition. Reuse an ID to resume an interrupted run with matching inputs and source. If a service or benchmark already occupies the GPU, the runner will report it. Wait for the device to become idle.
 
 | Path on the target | Contents |
 | --- | --- |
