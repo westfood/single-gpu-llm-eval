@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage='Usage: ./infra/provision [preflight|checkout|prepare|packages] [ansible-playbook options]'
+stage=${1:-preflight}
+case "$stage" in
+  preflight|checkout|prepare|packages) ;;
+  -h|--help) echo "$usage"; exit 0 ;;
+  *) echo "$usage" >&2; exit 2 ;;
+esac
+if (( $# )); then shift; fi
+
+infra=$(cd "$(dirname "$0")" && pwd)
+export ANSIBLE_INVENTORY="${ANSIBLE_INVENTORY:-$infra/../private/hosts.ini}"
+export ANSIBLE_INVENTORY_UNPARSED_FAILED=True
+exec uv tool run --isolated --python 3.13 --from ansible-core --with-requirements "$infra/requirements.txt" \
+  -- ansible-playbook "$infra/provision.yml" --tags "$stage" \
+  -e '{"suites":["assignment","czech-agents"]}' "$@"
