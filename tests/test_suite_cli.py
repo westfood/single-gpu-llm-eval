@@ -69,6 +69,27 @@ esac
         self.cli("report", "example", "trial")
         self.assertEqual((run / "report/result").read_bytes(), b"case")
 
+    def test_prepare_repairs_missing_checkpoint_shard(self):
+        suite = self.root / "test-suites/example"
+        spec = json.loads((suite / "suite.json").read_text())
+        spec["weight_check"] = "provenance.json"
+        (suite / "suite.json").write_text(json.dumps(spec))
+        script = suite / "suite.sh"
+        data = {"model": "fixture", "revision": "1", "files": [{"path": "part.safetensors", "size": 7}]}
+        (suite / "provenance.json").write_text(json.dumps(data))
+        script.write_text(script.read_text() + """
+if [[ $1 == prepare ]]; then
+  echo weight > "$EVAL_ROOT/runtime/weights/part.safetensors"
+  cp test-suites/example/provenance.json "$EVAL_ROOT/runtime/weights/"
+fi
+""")
+        self.cli("prepare", "example")
+        self.assertIn("Already prepared", self.cli("prepare", "example").stdout)
+        shard = self.root / "state/example/runtime/weights/part.safetensors"
+        shard.unlink()
+        self.assertIn("Prepared ", self.cli("prepare", "example").stdout)
+        self.assertEqual(shard.read_bytes(), b"weight\n")
+
     def test_integrity_and_run_id(self):
         self.assertNotEqual(self.cli("report", "example", "../escape", check=False).returncode, 0)
         self.fixture.write_bytes(b"changed")

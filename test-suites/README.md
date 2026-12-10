@@ -11,18 +11,7 @@ The [assignment bundle](assignment/bundle/) contains the 38 original files from 
 
 Use Linux x86-64 with one L40S, a compatible NVIDIA driver, Python 3.12 at `/usr/bin/python3`, Git, Bash, curl, tar and sha256sum. Preparing downloads pinned model weights, serving dependencies and Python 3.13.7 for the offline scorer. Provide disk space for the environment and checkpoint on the target volume. The 35B path stores the 23.3 GiB checkpoint on disk, including temporary space during download. The original host used temporary RAM storage.
 
-From a checkout on the controller, install Ansible in a virtual environment and provision the target. Replace `evaluation-host` in your inventory with your SSH alias. The default revision is the controller's current Git commit and must be available on the remote. No sudo is used.
-
-```bash
-python3 -m venv .venv
-.venv/bin/pip install -r infra/requirements.txt
-cp infra/inventory.example.ini /tmp/eval-hosts.ini
-# Edit /tmp/eval-hosts.ini to name your target.
-.venv/bin/ansible-playbook -i /tmp/eval-hosts.ini infra/provision.yml --tags checkout
-.venv/bin/ansible-playbook -i /tmp/eval-hosts.ini infra/provision.yml -e '{"suites":["assignment","czech-agents"]}'
-```
-
-The first command using Ansible verifies the source and bundle on the target. The second also prepares both runtimes. You can run `./eval prepare SUITE` directly from a clone on the GPU host instead. Use `EVAL_STATE=/volume/eval-state` and `EVAL_OUTPUTS=/volume/eval-outputs` to choose another volume. For Ansible, pass `-e eval_state=/volume/eval-state` to choose that runtime volume. Set the same `EVAL_STATE` when running the suite, and the same `EVAL_OUTPUTS` when regenerating reports.
+Follow the [Ansible setup guide](../infra/README.md) for controller installation, SSH inventory, host checks, suite selection and storage paths. On an already configured GPU host, you can also prepare an individual suite directly with `./eval prepare SUITE`.
 
 ## Execute and review
 

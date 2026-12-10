@@ -10,6 +10,8 @@ At 16,000 input tokens per independent history, the 35B delivered first output a
 
 ## Reproduce an evaluation
 
+**Start with the [Ansible setup guide](infra/README.md).** It walks through the SSH inventory, a read-only host check, optional Ubuntu packages, a pinned checkout, and preparation of the 1.5B reference and 35B Czech-agent suite. It also shows how to launch the benchmarks and regenerate their reports.
+
 | Location | Contents |
 | --- | --- |
 | [Test suites](test-suites/) | Assignment inputs and scorer, 35B Czech-agent workload, setup and run instructions |

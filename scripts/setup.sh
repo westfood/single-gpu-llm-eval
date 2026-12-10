@@ -8,7 +8,11 @@ runtime="$root/runtime"
 mkdir -p "$runtime/weights" "$root/runs"
 cd "$runtime"
 if [[ ! -x uv-x86_64-unknown-linux-gnu/uv ]]; then
-  curl -fsSL --retry 3 https://github.com/astral-sh/uv/releases/download/0.8.22/uv-x86_64-unknown-linux-gnu.tar.gz | tar xz
+  archive=uv-x86_64-unknown-linux-gnu.tar.gz
+  curl -fsSL --retry 3 "https://github.com/astral-sh/uv/releases/download/0.8.22/$archive" -o "$archive.part"
+  printf '%s  %s\n' 741ff1f5742c5a4a25d2f829e8395355e43f7a5ae2ebc6368e9ae2df0efb69cf "$archive.part" | sha256sum -c -
+  tar -xzf "$archive.part"
+  rm "$archive.part"
 fi
 uv="$runtime/uv-x86_64-unknown-linux-gnu/uv"
 [[ -x serving/bin/python ]] || "$uv" venv --python /usr/bin/python3 serving

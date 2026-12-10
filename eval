@@ -37,6 +37,23 @@ def verify_bundle(bundle):
     return len(entries)
 
 
+def weights_present(directory, spec):
+    marker = directory / spec["weight_check"]
+    if not (directory / "config.json").is_file() or not marker.is_file():
+        return False
+    if marker.name != "provenance.json":
+        return True
+    try:
+        manifest = json.loads(marker.read_text())
+        shards = [f for f in manifest["files"] if f["path"].endswith(".safetensors")]
+        return (manifest["model"] == spec["model"] and manifest["revision"] == spec["revision"]
+                and bool(shards) and all((directory / f["path"]).is_file()
+                                        and (directory / f["path"]).stat().st_size == f["size"]
+                                        for f in shards))
+    except (ValueError, KeyError, TypeError):
+        return False
+
+
 @contextmanager
 def lock(path):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -82,10 +99,9 @@ def dispatch(args, suite):
     if args.command == "prepare":
         installed = root / "private/bundle"
         model_directory = root / "runtime" / spec["weight_directory"]
-        expected = [root / "runtime/serving/bin/vllm", installed / ".venv/bin/python",
-                    model_directory / "config.json", model_directory / spec["weight_check"]]
+        expected = [root / "runtime/serving/bin/vllm", installed / ".venv/bin/python"]
         if (ready.is_file() and json.loads(ready.read_text()) == record
-                and all(p.is_file() for p in expected)):
+                and all(p.is_file() for p in expected) and weights_present(model_directory, spec)):
             try:
                 verify_bundle(installed)
             except (OSError, ValueError):
