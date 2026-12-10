@@ -35,6 +35,8 @@
 
 - [x] Reproduce the private CPU gateway pilot. Check key rotation, contention, input and output limits, benign marker masking and service log files. [Measured results](../../../reports/security-bonus-research.md#measured-cpu-pilot)
 
+- [x] Verify recovery after a buffered CPU client disconnect. Both subsequent same-key requests completed after the synthetic backend handler finished. [Replay results](../../../reports/approach-audit/litellm-cpu-pilot.json)
+
 - [ ] Set up a pinned user-space LiteLLM Proxy and PostgreSQL on loopback. Keep credentials and fixtures private.
 - [ ] Record access, rotation, two-user fairness, request limits, synthetic privacy checks, false blocks and metadata-only logging. Measure direct versus gateway overhead in an exclusive GPU slot.
 - [ ] Run the supplied security fixtures when available. Publish a redacted evidence table that identifies synthetic coverage and outstanding official cases.

@@ -1,6 +1,7 @@
 """Exercise a running private LiteLLM instance with a synthetic loopback upstream."""
 import concurrent.futures
 import json
+from http.client import HTTPConnection
 import os
 import subprocess
 import secrets
@@ -26,6 +27,9 @@ def run():
     public = {}
     received = []
     lock = threading.Lock()
+    cancel_started = threading.Event()
+    release_backend = threading.Event()
+    backend_finished = threading.Event()
 
     class Synthetic(BaseHTTPRequestHandler):
         def log_message(self, fmt, *args):
@@ -39,6 +43,9 @@ def run():
             text = data["messages"][-1]["content"]
             with lock:
                 received.append((text, data.get("max_tokens", data.get("max_completion_tokens"))))
+            if text == "cancel-fixture":
+                cancel_started.set()
+                release_backend.wait(timeout=10)
             if text == "slow":
                 time.sleep(1)
             content = marker if text == "fixture-output" else "Děkuji."
@@ -56,8 +63,15 @@ def run():
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
+            try:
+                self.end_headers()
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError):
+                if text != "cancel-fixture":
+                    raise
+            finally:
+                if text == "cancel-fixture":
+                    backend_finished.set()
 
     class Server(ThreadingHTTPServer):
         request_queue_size = 32
@@ -76,6 +90,30 @@ def run():
     def chat(key, text, **overrides):
         payload = dict(model="local-model", messages=[dict(role="user", content=text)], **overrides)
         return request(base + "/v1/chat/completions", key, payload)
+
+    def cancel_after_admission(key):
+        endpoint = urlparse(base)
+        conn = HTTPConnection(endpoint.hostname, endpoint.port, timeout=10)
+        try:
+            payload = {"model": "local-model", "messages": [
+                {"role": "user", "content": "cancel-fixture"}]}
+            conn.request("POST", "/v1/chat/completions", json.dumps(payload),
+                         {"Content-Type": "application/json", "Authorization": "Bearer " + key})
+            if not cancel_started.wait(timeout=10):
+                raise RuntimeError("Cancel fixture never reached the backend")
+        finally:
+            conn.close()
+            release_backend.set()
+        if not backend_finished.wait(timeout=10):
+            raise RuntimeError("Cancel fixture did not finish")
+        # A synchronized pair checks that both slots can be used after the client leaves.
+        barrier = threading.Barrier(2)
+        def follow_up():
+            barrier.wait(timeout=10)
+            return chat(key, "slow")[0]
+        with concurrent.futures.ThreadPoolExecutor(2) as pool:
+            futures = [pool.submit(follow_up) for _ in range(2)]
+            return sorted(f.result() for f in futures)
 
     issued = []
     audit_values = [master, service, marker, probe]
@@ -145,6 +183,7 @@ def run():
                                          for code in sorted({c for c, _ in wave[:20]})}
             public["b_during_burst_status"], public["b_during_burst_seconds"] = wave[20]
             public["a_after_burst"] = chat(a, probe)[0]
+            public["same_key_pair_after_disconnect"] = cancel_after_admission(issue())
             limited = issue(rpm=1)
             public["rpm_boundary"] = [chat(limited, probe)[0] for _ in range(2)]
             replacement = issue()
@@ -159,6 +198,7 @@ def run():
                         "input_status": 200, "output_status": 200, "ordinary_czech_status": 200,
                         "input_marker_reached_backend": False, "input_fixture_returned_marker": False,
                         "output_fixture_returned_marker": False, "fairness_all_repeats": True,
+                        "same_key_pair_after_disconnect": [200, 200],
                         "a_after_burst": 200, "rpm_boundary": [200, 429],
                         "replacement_key": 200, "revoked_key": 401}
             if os.environ.get("EVAL_PILOT_LOGS"):
