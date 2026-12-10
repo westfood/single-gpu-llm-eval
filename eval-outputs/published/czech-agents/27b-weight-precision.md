@@ -15,4 +15,8 @@ The two launches used different published weight formats. vLLM reported **18.23 
 
 On the 20 Czech customer prompts with 400 output tokens, INT4 returned visible text on 19 and hit the cap on four. FP8 returned visible text on all 20 and hit the cap on five. These counts establish response availability. The blinded review will assess factual correctness, action and Czech wording.
 
-The FP8 timing sweep was still running when the quality results were recorded. The [INT4 screen](27b-awq-low/) gives the completed context trials and end-to-end job checks. The final precision choice also depends on the matched latency, completed jobs and blind review.
+## Completed latency and job comparison
+
+At five agents with independent 16K inputs, the three cold p95 measurements ranged from **28.84–28.95 s for INT4** and **23.27–23.82 s for FP8**. Follow-ups reversed that ordering: **7.38–7.89 s for INT4** and **30.88–34.85 s for FP8**. Neither configuration passed the assignment timing target at this operating point. FP8 peak cache occupancy reached 78.5%, with zero engine preemptions in all three bursts. These counters alone do not establish that cache pressure caused the follow-up slowdown.
+
+Across both input lengths, both loads and three repeats, INT4 completed 1/36 whole jobs correctly and FP8 completed 0/36. The 50/50 official Czech score is therefore insufficient to choose FP8 for agents. The blinded customer-reply review remains open. [FP8 raw evidence](27b-fp8-low/screening-evidence.tar.gz) · [INT4 report](27b-awq-low/)

@@ -117,7 +117,7 @@ def assignment(out, launch):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("capacity", "assignment"))
-    parser.add_argument("model", choices=("35b-awq-thinking", *CHECKPOINTS, "qwen4-off", "qwen4-low"))
+    parser.add_argument("model", choices=("35b-awq-off", "35b-awq-thinking", *CHECKPOINTS, "qwen4-off", "qwen4-low"))
     parser.add_argument("--fp8-kv", action="store_true")
     parser.add_argument("--tiers", nargs="+", type=int, choices=(1536, 16000), default=(1536, 16000))
     args = parser.parse_args()

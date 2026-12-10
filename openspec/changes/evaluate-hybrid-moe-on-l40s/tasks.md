@@ -25,13 +25,15 @@
 
 ## Scheduled smaller-model comparisons
 
+- [x] Complete and replay both 27B formats at one and five agents. Both 16K timing sweeps missed the interactive target. [Precision and latency comparison](../../../eval-outputs/published/czech-agents/27b-weight-precision.md)
+
 - [x] Complete and replay the 27B INT4 screen with BF16 KV. All 12 context bursts passed replay. Official Czech was 49/50 and only 1/36 six-step jobs passed every check. [Timing, quality and evidence](../../../eval-outputs/published/czech-agents/27b-awq-low/)
 
 - [ ] Verify the pinned 27B AWQ INT4 and FP8 checkpoints on the host. Record the engine, kernels, reasoning settings and reconciled GPU memory budget.
 - [ ] Hold BF16 KV fixed and compare both formats with one and five agents at 1,536 and 16,000 input tokens, three repeats, plus official quality and the blind Czech reply review.
 - [ ] If cache pressure limits capacity, repeat the limiting point with FP8 KV on the same weights. Validate the strongest smaller configuration at 10 and 20 agents with loaded quality. If 30B advances, also validate the best 27B precision when it preserves Czech quality and five-user responsiveness. Explain any elimination against the measured 35B.
 
-- [ ] Run the 30B four-bit thinking MoE on the same matched inputs. Compare its short- and long-context costs with 35B and both 27B runs.
+- [x] Run and replay the 30B four-bit thinking MoE on the same matched inputs. Only 1/20 customer prompts received visible text, and 0/36 jobs completed correctly. [30B results and comparisons](../../../eval-outputs/published/czech-agents/30b-awq-thinking/)
 - [ ] Grade the blinded replies, verify the recorded prompt lengths, and link each comparison to its preserved outputs.
 
 ## Scheduled security bonus

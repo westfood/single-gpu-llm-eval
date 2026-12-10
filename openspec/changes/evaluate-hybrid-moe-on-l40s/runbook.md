@@ -20,7 +20,7 @@ bash "$supervisor" bash "$work/qwen_reasoning_queue.sh"
 
 Each screening arm records the launch, ticket exchange, official quality and 20 customer replies. It measures three bursts at each combination of 1/5 sessions and 1,536/16,000 opening tokens. vLLM isolates bursts with a fresh cache salt. llama.cpp erases its slots between bursts. Qwen4 uses a shared staging of the pinned GGUF for its two modes and records file placement.
 
-Generate the blind packet after collecting all client replies. Give the reviewer only `blind.json` until grades are recorded. For the strongest smaller finalist, run `capacity`. Repeat it for a competitive 27B if 30B advances. Add `--fp8-kv --tiers 16000` only when evidence identifies that tier as cache-limited. Run `assignment` on the selected model and cache precision. The commands below illustrate the 27B INT4 deployment.
+Generate the blind packet after collecting all client replies. Give the reviewer only `blind.json` until grades are recorded. For the strongest smaller finalist, run `capacity`. Repeat it for a competitive 27B if 30B advances. Add `--fp8-kv --tiers 16000` only when evidence identifies that tier as cache-limited. Run `assignment` on the selected model and cache precision. The commands below illustrate the 27B INT4 deployment. For the historical 35B direct-answer candidate, pass `35b-awq-off` to the finalist runner. Include its saved customer replies from `qwen-followup/runs/batch-8192` alongside the six new deployments in the blind review when comparing against the incumbent.
 
 ```sh
 python3 "$work/scripts/czech_review.py" "$work/runs" "$HOME/llm-eval/czech-comparison/scenarios/czech-client.jsonl" "$work/blind" --models 35b-awq-thinking 27b-awq-low 27b-fp8-low 30b-awq-thinking qwen4-off qwen4-low

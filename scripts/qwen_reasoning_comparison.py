@@ -27,7 +27,7 @@ CHECKPOINTS = {
 
 @contextmanager
 def checkpoint(key):
-    if key == "35b-awq-thinking":
+    if key in ("35b-awq-thinking", "35b-awq-off"):
         with weights_for("35b-bf16kv") as path:
             yield path
         return
@@ -43,14 +43,15 @@ def checkpoint(key):
 def configuration(key, out, *, fp8_kv=False):
     with checkpoint(key) as path:
         env, profile = configure("35b-fp8" if fp8_kv else "35b-bf16kv", path)
-        env["EVAL_ENABLE_THINKING"] = "1"
+        thinking = key != "35b-awq-off"
+        env["EVAL_ENABLE_THINKING"] = "1" if thinking else "0"
         if key.startswith("27b-"):
             env["EVAL_FAMILY"] = "qwen38-low"
         if key.startswith("30b-"):
             env["EVAL_FAMILY"] = "qwen3-thinking"
         os.environ.update(env)
         shutil.copyfile(path / "config.json", out / "model-config.json")
-        save(out / "configuration.json", dict(profile=profile, environment=env, enable_thinking=True,
+        save(out / "configuration.json", dict(profile=profile, environment=env, enable_thinking=thinking,
                                                weights=json.loads((path / "provenance.json").read_text())))
         yield ["bash", str(Path(__file__).with_name("serve.sh")), profile]
 
