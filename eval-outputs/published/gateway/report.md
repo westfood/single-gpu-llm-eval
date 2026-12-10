@@ -12,3 +12,23 @@ Each run warmed both routes, then alternated which route received each Czech pro
 The paired columns subtract the direct time from the gateway time for each case before taking the median or nearest-rank p95. The control holds generated length constant. In the full replies, the direct route generated 2,631 tokens and the gateway route generated 2,787. Only two pairs had equal output length. The full-reply p95 includes this generation variability. Its estimate uses 20 pairs. Streaming and concurrent-user latency were outside this measurement.
 
 [Full-reply timings and hashes](overhead.json) · [One-token control timings and hashes](one-token.json)
+
+## LiteLLM screenshots
+
+These captures show LiteLLM 1.113.1 on a local CPU fixture. The two HTTP responses are from the same contention test in the gateway’s built-in API client. The L40S latency measurements above came from a separate run.
+
+Per-key configuration. The virtual key allows two concurrent requests and 90 requests per minute.
+
+![Per-key configuration. The virtual key allows two concurrent requests and 90 requests per minute.](screenshots/01-key-limits.png)
+
+User A already held both slots. LiteLLM returned HTTP 429 on a third call and identified the parallel-request limit.
+
+![User A already held both slots. LiteLLM returned HTTP 429 on a third call and identified the parallel-request limit.](screenshots/04-user-a-limited.png)
+
+While A held those slots, the same prompt using key B received HTTP 200 and the test backend’s reply.
+
+![While A held those slots, the same prompt using key B received HTTP 200 and the test backend’s reply.](screenshots/05-user-b-admitted.png)
+
+The Guardrail Testing Playground masked a planted marker in Czech input. The original fixture value is hidden in the screenshot.
+
+![The Guardrail Testing Playground masked a planted marker in Czech input. The original fixture value is hidden in the screenshot.](screenshots/03-content-test.png)
