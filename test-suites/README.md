@@ -9,7 +9,7 @@ The [assignment bundle](assignment/bundle/) contains the 38 original files from 
 
 ## Prepare a fresh host
 
-Use Linux x86-64 with one L40S, a compatible NVIDIA driver, Python 3.12 at `/usr/bin/python3`, Git, Bash, curl, tar and sha256sum. Preparing downloads pinned model weights, serving dependencies and Python 3.13.7 for the offline scorer. Provide disk space for the environment and checkpoint on the target volume. The 35B path stores the 23.3 GiB checkpoint on disk, including temporary space during download. The original host used temporary RAM storage.
+Use Linux x86-64 with one L40S, a compatible NVIDIA driver, system Python 3 for Ansible and the evaluation scripts, Git, Bash, curl, tar and sha256sum. Preparation downloads pinned weights, serving dependencies, Python 3.12.3 for a fresh serving environment and Python 3.13.7 for the offline scorer into user-owned storage. Provide disk space for the environment and checkpoint on the target volume. The 35B path stores the 23.3 GiB checkpoint on disk, including temporary space during download. The original host used temporary RAM storage.
 
 Follow the [Ansible setup guide](../infra/README.md) for controller installation, SSH inventory, host checks, suite selection and storage paths. On an already configured GPU host, you can also prepare an individual suite directly with `./eval prepare SUITE`.
 

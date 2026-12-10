@@ -32,7 +32,7 @@
         - name: Install the build and download tools
           become: true
           ansible.builtin.apt:
-            name: [build-essential, ca-certificates, curl, git, python3-dev, python3-venv, tar, gzip, coreutils]
+            name: [build-essential, ca-certificates, curl, git, tar, gzip, coreutils]
             state: present
             update_cache: true
             cache_valid_time: 3600
@@ -40,10 +40,9 @@
     - name: Check runtime prerequisites before downloading dependencies or weights
       ansible.builtin.shell: |
         set -eu
-        for tool in git curl tar gzip sha256sum cc c++ make; do
+        for tool in python3 bash git curl tar gzip sha256sum cc c++ make; do
           command -v "$tool" >/dev/null || { echo "Missing host tool: $tool" >&2; exit 1; }
         done
-        /usr/bin/python3 -c 'import sys, sysconfig; from pathlib import Path; assert sys.version_info[:2] == (3, 12), "Serving requires /usr/bin/python3 version 3.12"; assert (Path(sysconfig.get_path("include")) / "Python.h").is_file(), "Install Python development headers"'
         nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader
       register: gpu_preflight
       changed_when: false

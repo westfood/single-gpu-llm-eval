@@ -1,5 +1,41 @@
 # Single-GPU language model evaluation
 
+## First run on a GPU server
+
+Start on your **laptop** with Git, curl and OpenSSH. You need a regular SSH account on the GPU server and your public key authorized for that account. The [first-time setup guide](infra/README.md) includes an SSH config example, the server prerequisites and instructions for retrieving reports.
+
+```bash
+git clone --branch main https://github.com/westfood/single-gpu-llm-eval.git
+cd single-gpu-llm-eval
+```
+
+On a new laptop, install mise once. If it is already installed, continue with `mise trust`. [mise installation guide](https://mise.jdx.dev/getting-started.html)
+
+```bash
+curl -fsSL https://mise.run | sh
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Read `mise.toml`, then install the project tools and create your private inventory:
+
+```bash
+mise trust
+mise install
+mkdir -p private
+cp infra/inventory.example.ini private/hosts.ini
+```
+
+Set the host under `[gpu]` in `private/hosts.ini` to your SSH alias. From the same laptop, run:
+
+```bash
+./infra/provision preflight
+./infra/provision prepare
+```
+
+The wrapper uses the mise-managed Ansible on your laptop. It prepares the two suites in your account on the server without sudo. When the GPU is idle, run the assignment from your laptop with `ssh gpu-eval 'cd ~/single-gpu-llm-eval && ./eval run assignment baseline-01'`, substituting your SSH alias. [35B run and report download](infra/README.md#4-run-from-your-laptop-or-over-ssh)
+
+## Evaluation results
+
 **We favor Qwen3.6-35B-A3B with four-bit expert weights and a BF16 KV cache for Czech agent work.** Choose the deployment for correct, usable Czech replies, completed tasks and responsiveness at one and five active sessions. These are planning scenarios. How often real traffic reaches each level is unknown. Test all four required loads and accept a lower measured capacity when it buys better answers. The 35B scored 48/50 on the unloaded Czech suite and 95.53% across all five suites. Qwen4 with reasoning off scored 50/50 and 94.30% respectively. In a shuffled review of 20 historical customer replies per deployment, 7 were ready to send for Qwen3.6 thinking off and 5 each for Qwen4 off and low. The new comparison measures the reasoning-enabled candidates on the same L40S. [Case review](reports/qwen-35b-test-suite.md#supplemental-blind-review-of-60-saved-czech-replies) · [Evaluation proposal and queue](openspec/changes/evaluate-hybrid-moe-on-l40s/proposal.md)
 
 At 16,000 input tokens per independent history, the 35B delivered first output at 1.07 s p95 with one agent. With five it finished 15/15 jobs, but simultaneous fresh histories took 4.82 s p95, above the 2 s target. Follow-ups took 0.38 s. At the 20-agent stress point, 1,536 starting tokens per agent was the largest tested tier passing both timing targets on cold starts and follow-ups as well as loaded quality scoring. This is a workload-specific result. The supplied assignment replay has a separate capacity verdict below. [Context and concurrency measurements](eval-outputs/published/czech-agents/comparison.md)
@@ -9,8 +45,6 @@ At 16,000 input tokens per independent history, the 35B delivered first output a
 **The December 7 assignment used Qwen2.5-1.5B-Instruct.** It served 20 agents on the supplied replay. The 35B follow-up tested independent Czech histories and tool calls. The three-page report explains which workload supports each result. [Assignment report](reports/report.pdf) · [Requirements and evidence](openspec/specs/inference-evaluation/deliverables.md) · [All reports and visual guides](reports/README.md)
 
 ## Reproduce an evaluation
-
-**Start with the [Ansible setup guide](infra/README.md).** After configuring the SSH inventory, run `./infra/provision preflight` to check the host, then `./infra/provision prepare` to install both suites. The wrapper runs Ansible through uv. It also shows how to launch the benchmarks and regenerate their reports.
 
 | Location | Contents |
 | --- | --- |
