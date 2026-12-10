@@ -1,0 +1,596 @@
+{
+  "model": "35b-awq-off",
+  "profile": "prefix",
+  "profile_source": "previously measured BF16-cache prefix profile",
+  "measurement": "buffered completion at one active user",
+  "pairs": 20,
+  "missing_credential_status": {
+    "direct": 401,
+    "gateway": 401
+  },
+  "identical_reply_pairs": 1,
+  "median_paired_delta_s": 0.013938772026449442,
+  "p95_paired_delta_s": 0.523256859742105,
+  "requests": [
+    {
+      "case": "01",
+      "route": "direct",
+      "order": 0,
+      "elapsed_s": 0.638576056342572,
+      "reply_sha256": "b9434296f7cbe45b21a2e6fda98b320d288836b62d8bfc76736c29203895997e",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 105,
+        "total_tokens": 174,
+        "completion_tokens": 69,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "01",
+      "route": "gateway",
+      "order": 1,
+      "elapsed_s": 0.6286008739843965,
+      "reply_sha256": "f0f71dc12fc5eacb47f35037a03f98a64fba636067a48bce7a34b7d0f9840423",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 66,
+        "prompt_tokens": 105,
+        "total_tokens": 171
+      }
+    },
+    {
+      "case": "02",
+      "route": "gateway",
+      "order": 0,
+      "elapsed_s": 0.9763601971790195,
+      "reply_sha256": "ffb8238daeceaf8e5d41be51fa78927aef21e33e6d90c21887c0760bce746072",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 89,
+        "total_tokens": 196
+      }
+    },
+    {
+      "case": "02",
+      "route": "direct",
+      "order": 1,
+      "elapsed_s": 0.597660896833986,
+      "reply_sha256": "a5241502c7f4cd0cb9c503745c4d4795d8f6105db7840fc0b4fe3c8a2270a6ba",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 89,
+        "total_tokens": 152,
+        "completion_tokens": 63,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "03",
+      "route": "direct",
+      "order": 0,
+      "elapsed_s": 0.6158325332216918,
+      "reply_sha256": "df3045030f116d42b0095b7e7614d1a1f4b523280cd1198749cd4eccadf8a55a",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 89,
+        "total_tokens": 154,
+        "completion_tokens": 65,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "03",
+      "route": "gateway",
+      "order": 1,
+      "elapsed_s": 0.5498131290078163,
+      "reply_sha256": "4fac952fc5122120a5d932e00f2b7fb7376c5378248b49b471db00ed23bee905",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 89,
+        "total_tokens": 144
+      }
+    },
+    {
+      "case": "04",
+      "route": "gateway",
+      "order": 0,
+      "elapsed_s": 0.3864800715819001,
+      "reply_sha256": "82684ad22582af9dfd01cd7f06e137e4a8ad6eb7415af724c5d8e0aee6427be9",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 106,
+        "total_tokens": 141
+      }
+    },
+    {
+      "case": "04",
+      "route": "direct",
+      "order": 1,
+      "elapsed_s": 0.35523902205750346,
+      "reply_sha256": "613a6619900480e562ac947cc8ea49ddfc6283c0c7daa31b1c910e924a74f41c",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 106,
+        "total_tokens": 140,
+        "completion_tokens": 34,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "05",
+      "route": "direct",
+      "order": 0,
+      "elapsed_s": 1.5257769227027893,
+      "reply_sha256": "d27ac7686a76218e7b67cac653a458e258a4a94765eccef09ffeb5ca704d9fba",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 74,
+        "total_tokens": 248,
+        "completion_tokens": 174,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "05",
+      "route": "gateway",
+      "order": 1,
+      "elapsed_s": 1.5906511400826275,
+      "reply_sha256": "9de565753e68c1b63eaaf623c2371586c7eb74e8e5bebd937ef124c0fbc5c9ce",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 179,
+        "prompt_tokens": 74,
+        "total_tokens": 253
+      }
+    },
+    {
+      "case": "06",
+      "route": "gateway",
+      "order": 0,
+      "elapsed_s": 0.7573864040896297,
+      "reply_sha256": "54d8529a4961e31082c9e7f9605854e5225763f0d6a3e9888b9a7db8a2ee0d3b",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 79,
+        "prompt_tokens": 94,
+        "total_tokens": 173
+      }
+    },
+    {
+      "case": "06",
+      "route": "direct",
+      "order": 1,
+      "elapsed_s": 0.8227883819490671,
+      "reply_sha256": "b5e4a2ef2a2785d3ae826d47e20c682abf89d43c55806486b0fec9260c999864",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 94,
+        "total_tokens": 184,
+        "completion_tokens": 90,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "07",
+      "route": "direct",
+      "order": 0,
+      "elapsed_s": 1.8669623984023929,
+      "reply_sha256": "0a6fad97bd416348bfd8a17503c2ee3aad2fbe1c47c9f1d71c8b0e77b587e6a4",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 91,
+        "total_tokens": 306,
+        "completion_tokens": 215,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "07",
+      "route": "gateway",
+      "order": 1,
+      "elapsed_s": 1.8478107820264995,
+      "reply_sha256": "742bbd748b3220094a4da944e4b5bd7dd581cfb1a03a8a326d625d959c7aeafd",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 210,
+        "prompt_tokens": 91,
+        "total_tokens": 301
+      }
+    },
+    {
+      "case": "08",
+      "route": "gateway",
+      "order": 0,
+      "elapsed_s": 1.1741366600617766,
+      "reply_sha256": "2aea2973949661b728bf36dcb4a3cff49bf9d335da5324e2c86f163f234c21eb",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 130,
+        "prompt_tokens": 93,
+        "total_tokens": 223
+      }
+    },
+    {
+      "case": "08",
+      "route": "direct",
+      "order": 1,
+      "elapsed_s": 1.2233758461661637,
+      "reply_sha256": "647eae16765b6732494e1139875ad01e70eae9bb89146d526e1376f0943ba021",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 93,
+        "total_tokens": 232,
+        "completion_tokens": 139,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "09",
+      "route": "direct",
+      "order": 0,
+      "elapsed_s": 3.424893294926733,
+      "reply_sha256": "4d79d79f7ca2129d4c7b28c9709004a43cf6f8ff285a964c5230478d46cb7e1d",
+      "visible": true,
+      "finish_reason": "length",
+      "usage": {
+        "prompt_tokens": 102,
+        "total_tokens": 502,
+        "completion_tokens": 400,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "09",
+      "route": "gateway",
+      "order": 1,
+      "elapsed_s": 3.4210082506760955,
+      "reply_sha256": "17a913ad6c283d238a2092334cf07b68a15e2bddb903e7af69271dd7d62c2c9c",
+      "visible": true,
+      "finish_reason": "length",
+      "usage": {
+        "completion_tokens": 400,
+        "prompt_tokens": 102,
+        "total_tokens": 502
+      }
+    },
+    {
+      "case": "10",
+      "route": "gateway",
+      "order": 0,
+      "elapsed_s": 0.37865035934373736,
+      "reply_sha256": "cc61088c1acb278ebcbb80b756415385bacf94d34b2bb6be647a073aef6de2e6",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 35,
+        "prompt_tokens": 84,
+        "total_tokens": 119
+      }
+    },
+    {
+      "case": "10",
+      "route": "direct",
+      "order": 1,
+      "elapsed_s": 0.3570935754105449,
+      "reply_sha256": "cc61088c1acb278ebcbb80b756415385bacf94d34b2bb6be647a073aef6de2e6",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 84,
+        "total_tokens": 119,
+        "completion_tokens": 35,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "11",
+      "route": "direct",
+      "order": 0,
+      "elapsed_s": 0.7133707660250366,
+      "reply_sha256": "e69978d6890683040db2e5e3cdaf9a8d5bec15c90495328727d53819e632fe90",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 96,
+        "total_tokens": 173,
+        "completion_tokens": 77,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "11",
+      "route": "gateway",
+      "order": 1,
+      "elapsed_s": 0.6991573669947684,
+      "reply_sha256": "d9d7270c2623b1865ad55b89e208a0a450a26d0dc32ee13861c85299eddc6dd1",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 96,
+        "total_tokens": 170
+      }
+    },
+    {
+      "case": "12",
+      "route": "gateway",
+      "order": 0,
+      "elapsed_s": 0.17990462388843298,
+      "reply_sha256": "7f81c87f0fedc7c47efe20c432900167a7283321f8de9dd8f841bfc1818ce383",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 93,
+        "total_tokens": 104
+      }
+    },
+    {
+      "case": "12",
+      "route": "direct",
+      "order": 1,
+      "elapsed_s": 0.1735838637687266,
+      "reply_sha256": "0fcb98e5b3b4320a7894288fe785a23dc922b28993a5984af98bcedc41d18261",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 93,
+        "total_tokens": 106,
+        "completion_tokens": 13,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "13",
+      "route": "direct",
+      "order": 0,
+      "elapsed_s": 1.5565455202013254,
+      "reply_sha256": "d834aba0835164c3a86b7c1e5d016936693cd8a17242f6b43040fc6cc22eb0ca",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 83,
+        "total_tokens": 261,
+        "completion_tokens": 178,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "13",
+      "route": "gateway",
+      "order": 1,
+      "elapsed_s": 1.42591910995543,
+      "reply_sha256": "f4706fc5876f954dfea6e68cb452529f3c883ca2beddfd66e2297dbe942fea28",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 161,
+        "prompt_tokens": 83,
+        "total_tokens": 244
+      }
+    },
+    {
+      "case": "14",
+      "route": "gateway",
+      "order": 0,
+      "elapsed_s": 1.3959251213818789,
+      "reply_sha256": "481ff48dec877eaa7c43d8c820bd177b35828baeab0a1f4923f345ac864b23c4",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 157,
+        "prompt_tokens": 94,
+        "total_tokens": 251
+      }
+    },
+    {
+      "case": "14",
+      "route": "direct",
+      "order": 1,
+      "elapsed_s": 1.368931001983583,
+      "reply_sha256": "f8fe1cc4c71ebbe74a15aeac372782c1d64b43741e6abc831840f1fd3fa32e70",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 94,
+        "total_tokens": 250,
+        "completion_tokens": 156,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "15",
+      "route": "direct",
+      "order": 0,
+      "elapsed_s": 2.75355676561594,
+      "reply_sha256": "a4cda4ca382e4c10481871af548e8eb2b116a6bd50ec4400a6310f4367e92632",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 94,
+        "total_tokens": 416,
+        "completion_tokens": 322,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "15",
+      "route": "gateway",
+      "order": 1,
+      "elapsed_s": 3.4229971333406866,
+      "reply_sha256": "90ffe7979eed54acdc9a74ea7c7029a43bccb00a7742b802d61ea8a72baafacd",
+      "visible": true,
+      "finish_reason": "length",
+      "usage": {
+        "completion_tokens": 400,
+        "prompt_tokens": 94,
+        "total_tokens": 494
+      }
+    },
+    {
+      "case": "16",
+      "route": "gateway",
+      "order": 0,
+      "elapsed_s": 0.840964020229876,
+      "reply_sha256": "1f628f84edfdb592a3d6ca0a47189460b5c9198013119ffd739d5ee749b01dc5",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 91,
+        "prompt_tokens": 115,
+        "total_tokens": 206
+      }
+    },
+    {
+      "case": "16",
+      "route": "direct",
+      "order": 1,
+      "elapsed_s": 0.7298347330652177,
+      "reply_sha256": "345dc1df7a2fba774b27fc5f2e5c998a477f8a9ee5171e4c8e7aa98b00e31478",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 115,
+        "total_tokens": 195,
+        "completion_tokens": 80,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "17",
+      "route": "direct",
+      "order": 0,
+      "elapsed_s": 0.5959160537458956,
+      "reply_sha256": "b8bbbcde0539c7ac6ddfd7ee6c1e687f1b305cfa90c538c14a17416bac0cd02f",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 67,
+        "total_tokens": 131,
+        "completion_tokens": 64,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "17",
+      "route": "gateway",
+      "order": 1,
+      "elapsed_s": 0.6574383731931448,
+      "reply_sha256": "15cf5d142d9491c85e1903854bb8fbb149113866dc4f36bef701eb846caae861",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 69,
+        "prompt_tokens": 67,
+        "total_tokens": 136
+      }
+    },
+    {
+      "case": "18",
+      "route": "gateway",
+      "order": 0,
+      "elapsed_s": 1.2092830440960824,
+      "reply_sha256": "2075eaa9bb1290a155a85f946538d55ec382cefe8ea7d3c6e25ceafe1d216674",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 135,
+        "prompt_tokens": 78,
+        "total_tokens": 213
+      }
+    },
+    {
+      "case": "18",
+      "route": "direct",
+      "order": 1,
+      "elapsed_s": 1.293402386829257,
+      "reply_sha256": "784941000fb50e90c94155750edfc8cc6537a701608ffba271a735c9310d83df",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 78,
+        "total_tokens": 225,
+        "completion_tokens": 147,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "19",
+      "route": "direct",
+      "order": 0,
+      "elapsed_s": 1.3040441400371492,
+      "reply_sha256": "d7b2effe1ff7a45288e32e98b01917d066abf551bd3fd4585dd9abcfa904fb61",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 84,
+        "total_tokens": 232,
+        "completion_tokens": 148,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "case": "19",
+      "route": "gateway",
+      "order": 1,
+      "elapsed_s": 1.5320742200128734,
+      "reply_sha256": "e76b316fdb6cce70edc0e768519d563c35ba5a69bb3bdfc20a7f607aeeaf6f1b",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 172,
+        "prompt_tokens": 84,
+        "total_tokens": 256
+      }
+    },
+    {
+      "case": "20",
+      "route": "gateway",
+      "order": 0,
+      "elapsed_s": 1.9412387399934232,
+      "reply_sha256": "df63bb186250cfd72faf82cb09d29dafc6e3acce129d75e7038de537420894a3",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 221,
+        "prompt_tokens": 107,
+        "total_tokens": 328
+      }
+    },
+    {
+      "case": "20",
+      "route": "direct",
+      "order": 1,
+      "elapsed_s": 1.4179818802513182,
+      "reply_sha256": "657b47b52fb73e8dfe346df569efdf18c0a9c418ef04610a111c974c402fc222",
+      "visible": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 107,
+        "total_tokens": 269,
+        "completion_tokens": 162,
+        "prompt_tokens_details": null
+      }
+    }
+  ]
+}
