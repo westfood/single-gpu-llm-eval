@@ -15,7 +15,11 @@ if [[ ! -x uv-x86_64-unknown-linux-gnu/uv ]]; then
   rm "$archive.part"
 fi
 uv="$runtime/uv-x86_64-unknown-linux-gnu/uv"
-[[ -x serving/bin/python ]] || "$uv" venv --python /usr/bin/python3 serving
+if [[ ! -x serving/bin/python ]]; then
+  "$uv" python install 3.12.3
+  serving_python=$("$uv" python find --managed-python 3.12.3)
+  "$uv" venv --python "$serving_python" serving
+fi
 "$uv" pip sync --python serving/bin/python "${EVAL_SERVING_LOCK:-$script_dir/serving.lock}"
 if [[ ${EVAL_PREPARE_35B:-0} == 1 ]]; then
   python3 "$script_dir/comparison_weights.py" "$runtime" qwen35-moe

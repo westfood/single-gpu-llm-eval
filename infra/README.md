@@ -1,81 +1,91 @@
-# Recreate the evaluation host with Ansible
+# Set up a GPU evaluation from your laptop
 
-This playbook checks out a specific Git commit and prepares either or both runnable suites under the SSH user. The assignment suite reproduces the Qwen2.5-1.5B reference. The Czech-agent suite runs the Qwen3.6-35B-A3B AWQ comparison with BF16 and FP8 KV caches. Each gets its own model, serving environment and offline scorer. [Suite catalog](../test-suites/) · [Published outputs](../eval-outputs/)
+You need a macOS or Linux computer with Git, curl, Bash and OpenSSH, and a regular SSH account on a Linux x86-64 GPU server. Run steps 1–3 **on your computer**. Ansible connects over SSH and installs the evaluation in your account on the server. GPU benchmarks start in step 4.
 
-## 1. Connect the controller to the host
-
-On the controller, use Git, OpenSSH and uv. The wrapper uses uv to run the pinned Ansible version with Python 3.13. [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
-
-The measured target was Ubuntu 24.04 x86-64 with one NVIDIA L40S, driver 570.211.01 and CUDA toolkit 12.8. The target needs working SSH access, system Python 3.12 at `/usr/bin/python3`, and a driver visible to `nvidia-smi`. The 35B suite also uses the CUDA compiler. Provision these GPU components in the host image.
+## 1. Clone the latest main and install local tools
 
 ```bash
-git clone https://github.com/westfood/single-gpu-llm-eval.git
+git clone --branch main https://github.com/westfood/single-gpu-llm-eval.git
 cd single-gpu-llm-eval
+```
+
+If you are starting without mise, install it once and put it on the current shell's path. [Official mise installation instructions](https://mise.jdx.dev/getting-started.html)
+
+```bash
+curl -fsSL https://mise.run | sh
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Read the repository's `mise.toml`, then install its tools. Mise uses uv to install Ansible Core 2.19.5 locally. The wrapper selects the tools from this checkout, so shell activation is optional.
+
+```bash
+mise trust
+mise install
+mise exec -- ansible-playbook --version
+```
+
+## 2. Configure SSH and the inventory
+
+Ask the server administrator for the hostname, port and login, and have them authorize your **public** key (for example, `~/.ssh/id_ed25519.pub`). The corresponding private key stays on your computer. Reuse an existing working SSH alias or add one to `~/.ssh/config`. Replace the example hostname and username and set the port and key path for your account.
+
+```sshconfig
+Host gpu-eval
+    HostName gpu.example.org
+    User your_login
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519
+```
+
+Verify the SSH host fingerprint with the administrator on first connection. If your key has a passphrase, load it into your SSH agent with `ssh-add ~/.ssh/id_ed25519` before using Ansible.
+
+```bash
+ssh gpu-eval 'hostname; id -un; nvidia-smi -L'
 mkdir -p private
 cp infra/inventory.example.ini private/hosts.ini
 ```
 
-Replace `evaluation-host` in the inventory with your working SSH alias. If you connect with an explicit user and key, put those settings in the alias in `~/.ssh/config`. The following command verifies the same login and lets you check the host's SSH fingerprint before using Ansible.
+Under `[gpu]` in `private/hosts.ini`, enter the same SSH alias. The example already uses `gpu-eval`. The inventory is ignored by Git. Alternatively, the example shows a single inventory line with host, user, port and key path. If you choose inventory-only settings, use those connection details for the manual SSH and SCP commands below as well.
 
-```bash
-ssh evaluation-host 'hostname; /usr/bin/python3 --version'
-```
-
-The wrapper uses the Git-ignored `private/hosts.ini` by default. To use another inventory, pass `-i PATH` after the stage.
-
-## 2. Check prerequisites and choose the revision
-
-Run the read-only preflight for both suites. The playbook selects the controller checkout’s Git commit. For checkout or preparation on the target, that commit must be available from GitHub. To select a published revision explicitly, pass `-e revision=FULL_COMMIT_SHA`.
+## 3. Prepare the server as your SSH user
 
 ```bash
 ./infra/provision preflight
-```
-
-Preflight reads the host architecture, GPU, driver, Python headers and build tools. It also checks for `nvcc` when you select `czech-agents`. It can run while the GPU is busy. For a fresh Ubuntu 24.04 host missing system packages, use the optional command below, then rerun preflight. This is the only step that uses sudo. Omit `--ask-become-pass` on hosts with passwordless sudo.
-
-```bash
-./infra/provision packages --ask-become-pass
-```
-
-The host needs outbound HTTPS to GitHub, Hugging Face and the Python package indexes. Allow disk for each selected runtime, its checkpoint, the package download cache and raw measurements. The 35B checkpoint alone is about 23.3 GiB. Downloading its shards also uses temporary disk space. Run on a volume with room for both suites. To prepare just the submitted baseline, use `./infra/provision prepare -e '{"suites":["assignment"]}'`.
-
-## 3. Provision the selected suites
-
-```bash
 ./infra/provision prepare
 ```
 
-The default target checkout is `~/single-gpu-llm-eval`. Ansible verifies the supplied bundle checksums, installs the locked serving packages and pinned checkpoints, and builds the Python 3.13.7 scorer from the bundled wheels. A second invocation at the same revision reuses a complete prepared environment. To fetch and verify just the source and bundle, run `./infra/provision checkout`.
+Preflight is read-only and can run on a busy GPU. Preparation checks out the same Git commit as your local clone, verifies the supplied input checksums, and downloads the pinned runtimes and weights for the 1.5B assignment and 35B Czech-agent suites. Both commands run as your SSH user without sudo. A second preparation at the same revision reuses completed environments.
 
-To use another disk, pass absolute remote paths such as `-e checkout=/data/eval/repo -e eval_state=/data/eval/state` during provisioning. The SSH user needs write access there. On the target, run from that checkout and export `EVAL_STATE=/data/eval/state` for subsequent runs. You can also export `EVAL_OUTPUTS=/data/eval/outputs` for raw evidence and reports. Keep that value for both the reference run and its dependent 35B run.
-
-## 4. Run and verify an evaluation
-
-On the **GPU host**, start the benchmark when the device is idle. Provisioning and benchmarking are separate operations. With the default paths, the commands are:
-
-```bash
-cd ~/single-gpu-llm-eval
-git rev-parse HEAD
-./eval list
-./eval verify assignment
-./eval run assignment baseline-01
-./eval run czech-agents hybrid-01 --reference-run baseline-01
-```
-
-Compare the displayed commit with the requested revision (by default, `git rev-parse HEAD` on the controller). The first run produces the three baseline quality references consumed by the second. Use a new run ID for an independent repetition. Reuse an ID to resume an interrupted run with matching inputs and source. If a service or benchmark already occupies the GPU, the runner will report it. Wait for the device to become idle.
-
-| Path on the target | Contents |
+| Supplied by the GPU host | Installed in your account by the playbook |
 | --- | --- |
-| `.eval-state/<suite>/` | Prepared model, serving environment, scorer and preparation record |
-| `eval-outputs/<suite>/<run-id>/run.json` | Git commit, source hashes, model revision and any reference hashes |
-| `eval-outputs/<suite>/<run-id>/measurements/` | Raw requests, scores, timing and GPU samples |
-| `eval-outputs/<suite>/<run-id>/report/` | Regenerated results for that run |
+| Linux x86-64, SSH, system Python 3 for Ansible and scripts, Git, Bash, curl, tar/gzip, sha256sum, C/C++ and make | Checkout at `~/single-gpu-llm-eval`; suite runtimes, weights and scorer under `.eval-state/<suite>/` |
+| A working NVIDIA driver visible to `nvidia-smi`; the 35B suite also uses `nvcc` | Python 3.12.3 for new serving environments, pinned serving packages, Python 3.13.7 for the scorer and the bundled offline wheels |
+| A writable home or allocated volume, and outbound HTTPS to GitHub, Hugging Face and the Python package indexes | Download caches and, when you run a benchmark, per-run evidence and reports |
 
-Rebuild either report from the saved evidence, including on a machine without a GPU:
+The measurements used Ubuntu 24.04, one L40S, driver 570.211.01 and CUDA toolkit 12.8. The 35B checkpoint alone occupies about 23.3 GiB. Allow additional room for both environments, temporary downloads and measurements. If preflight reports a missing system tool, driver or CUDA compiler, give that output to the host administrator. If the account cannot write files or download dependencies, arrange a writable volume or download access before preparing.
+
+For a revision already published on GitHub, add `-e revision=FULL_COMMIT_SHA` to `prepare`. To prepare just the submitted reference, run `./infra/provision prepare -e '{"suites":["assignment"]}'`. To fetch and verify only the checkout and bundle, use `./infra/provision checkout`. For another writable volume, pass `-e checkout=/data/eval/repo -e eval_state=/data/eval/state` during provisioning. Use that checkout and export the same `EVAL_STATE` when running the suite. `EVAL_OUTPUTS` can likewise point to an alternate output directory for both runs and reports.
+
+## 4. Run from your laptop or over SSH
+
+For a first evaluation, use the SSH alias from your laptop. These commands start the work **on the GPU server** and display progress in your terminal. Keep the connection open. Start the 35B comparison after the assignment has produced its three quality references.
 
 ```bash
-./eval report assignment baseline-01
-./eval report czech-agents hybrid-01
+ssh gpu-eval 'cd ~/single-gpu-llm-eval && ./eval list'
+ssh gpu-eval 'cd ~/single-gpu-llm-eval && ./eval run assignment baseline-01'
+ssh gpu-eval 'cd ~/single-gpu-llm-eval && ./eval run czech-agents hybrid-01 --reference-run baseline-01'
 ```
 
-The [research runbook](../openspec/changes/evaluate-hybrid-moe-on-l40s/runbook.md) covers additional experimental deployments. The [gateway pilot](gateway/README.md) has its own CPU-only setup.
+For long runs on an unreliable connection, log in with `ssh gpu-eval` and use a persistent terminal such as `tmux` if it is available. Inside that session, run `cd ~/single-gpu-llm-eval` and the same `./eval run …` commands. Each run needs an idle GPU. Use a fresh run ID for a new measurement, or the same ID to resume an interrupted run with matching source and references.
+
+## 5. Read the report
+
+Each successful benchmark generates a report. On your laptop, copy the report for the run you want to review:
+
+```bash
+mkdir -p private/reports
+scp -r gpu-eval:single-gpu-llm-eval/eval-outputs/assignment/baseline-01/report private/reports/baseline-01
+```
+
+On the server, `eval-outputs/<suite>/<run-id>/` contains `run.json` (Git commit, model revision and hashes), `measurements/` (raw evidence), and `report/`. To regenerate the baseline report from saved measurements, run `./eval report assignment baseline-01` inside the server checkout. The equivalent 35B command is `./eval report czech-agents hybrid-01`.
+
+[Suite catalog](../test-suites/) · [Published outputs](../eval-outputs/) · [Research deployments](../openspec/changes/evaluate-hybrid-moe-on-l40s/runbook.md) · [CPU gateway pilot](gateway/README.md)
