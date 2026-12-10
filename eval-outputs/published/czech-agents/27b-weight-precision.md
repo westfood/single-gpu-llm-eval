@@ -22,3 +22,14 @@ On the 20 Czech customer prompts with 400 output tokens, INT4 returned visible t
 At five agents with independent 16K inputs, the three cold p95 measurements ranged from **28.84–28.95 s for INT4** and **23.27–23.82 s for FP8**. Follow-ups reversed that ordering: **7.38–7.89 s for INT4** and **30.88–34.85 s for FP8**. Neither configuration passed the assignment timing target at this operating point. FP8 peak cache occupancy reached 78.5%, with zero engine preemptions in all three bursts. These counters alone do not establish that cache pressure caused the follow-up slowdown.
 
 Across both input lengths, both loads and three repeats, INT4 completed 1/36 whole jobs correctly and FP8 completed 0/36. The 50/50 official Czech score is therefore insufficient to choose FP8 for agents. FP8 advances to the higher-load measurement on Czech customer quality. [Matched grades and decision](matched-selection.md) [FP8 raw evidence](27b-fp8-low/screening-evidence.tar.gz) · [INT4 report](27b-awq-low/)
+
+
+## Why both 27B deployments scored 0/15 at five users and 16K
+
+Both deployments made **90/90 correct tool calls**. The final request required a bare JSON object carrying the ticket, exact status, next step and previously observed error code. INT4 wrapped all 15 final objects in Markdown code fences. FP8 wrapped 14, and one stream reached the token cap without emitting a visible final answer. The strict parser correctly rejected every final reply.
+
+An offline diagnostic removed exactly one enclosing JSON code fence, then reapplied the original field, recall, tool and earlier-turn checks. All 15 INT4 objects and all 14 visible FP8 objects contained the correct fields and values. With that single transformation, **12/15 INT4 jobs and 13/15 FP8 jobs** passed every check. Earlier-turn failures still counted. The measured result as served stays **0/15** for both. At five users and 16K the existing latency misses also remain. This replay measures the effect of formatting on saved answers. A live constrained-output deployment would need its own timing and quality results.
+
+[Replay counts](27b-format-replay.json) · [Replay script](../../../scripts/replay_27b_format.py)
+
+Extract each 27B screening archive into a separate directory, then run `python3 scripts/replay_27b_format.py INT4_DIRECTORY FP8_DIRECTORY`. The replay checks the original strict decisions before evaluating the diagnostic.

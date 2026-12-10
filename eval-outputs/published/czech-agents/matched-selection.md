@@ -18,6 +18,22 @@ Each configuration received the same 20 prompts with temperature zero, seed 42 a
 
 FP8 improved four net cases over the 35B direct reference. Its gains included appointment scheduling, correcting a repair estimate and password-reset guidance. INT4 delivered its first visible text sooner than FP8 and passed one whole agent job out of 36. We advanced FP8 on customer quality. Its weights left 8.75 GiB for KV, making the 10/20-user measurement important. [Case grades and hashes](matched-selection.json) · [35B reasoning-budget experiment](35b-reasoning-budget/)
 
+## Time to first reasoning event and first customer-visible text
+
+These are p95 times on the same single-customer prompts using the shared 400-token limit. Each percentile uses only the requests on which that type of event occurred. A first reasoning token can arrive quickly even when a customer never receives an answer. Nearest-rank p95 for a single visible reply is just that one observation.
+
+| Deployment | First reasoning p95 | Reasoning observed | First visible p95 | Visible replies |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen3.6-35B AWQ direct | Uninstrumented | — | 0.08 s | 20/20 |
+| Qwen3.6-35B AWQ thinking | 0.08 s | 20/20 | 3.17 s | 4/20 |
+| Qwen4-35B Q4 off | — | 0/20 | 0.05 s | 20/20 |
+| Qwen4-35B Q4 low | 0.05 s | 20/20 | 2.08 s | 20/20 |
+| Qwen3.8-27B AWQ low | 0.09 s | 20/20 | 7.73 s | 19/20 |
+| Qwen3.8-27B FP8 low | 0.13 s | 20/20 | 17.72 s | 20/20 |
+| Qwen3-30B-A3B AWQ thinking | 0.04 s | 20/20 | 1.43 s | 1/20 |
+
+[Per-case timing and finish reasons](matched-first-events.json) · [Separate thinking and response budget experiment](35b-reasoning-budget/)
+
 ## Qwen4 on the five official suites
 
 Both modes used the same pinned UD-Q4_K_XL checkpoint in llama.cpp. The official scorer used its supplied suite-specific budgets. Offline replay verified scores, counts and fingerprints for both runs.

@@ -1,0 +1,996 @@
+{
+  "27b-awq-low": [
+    {
+      "id": "01",
+      "first_reasoning_s": 0.08960920199751854,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 6.157879014965147,
+      "finish": "stop"
+    },
+    {
+      "id": "02",
+      "first_reasoning_s": 0.09301571687683463,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 2.2758658626116812,
+      "finish": "stop"
+    },
+    {
+      "id": "03",
+      "first_reasoning_s": 0.09385853074491024,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 6.821567691862583,
+      "finish": "stop"
+    },
+    {
+      "id": "04",
+      "first_reasoning_s": 0.09394495096057653,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 2.4552677790634334,
+      "finish": "stop"
+    },
+    {
+      "id": "05",
+      "first_reasoning_s": 0.09332694485783577,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 5.1442078510299325,
+      "finish": "stop"
+    },
+    {
+      "id": "06",
+      "first_reasoning_s": 0.08781747007742524,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 4.682664045132697,
+      "finish": "stop"
+    },
+    {
+      "id": "07",
+      "first_reasoning_s": 0.0879388228058815,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 7.730442608706653,
+      "finish": "stop"
+    },
+    {
+      "id": "08",
+      "first_reasoning_s": 0.08972775284200907,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 2.6539664017036557,
+      "finish": "stop"
+    },
+    {
+      "id": "09",
+      "first_reasoning_s": 0.09147596405819058,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 7.682037898804992,
+      "finish": "length"
+    },
+    {
+      "id": "10",
+      "first_reasoning_s": 0.271733904723078,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "11",
+      "first_reasoning_s": 0.07674282696098089,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 2.513703651726246,
+      "finish": "stop"
+    },
+    {
+      "id": "12",
+      "first_reasoning_s": 0.09233916830271482,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 2.8597742998972535,
+      "finish": "stop"
+    },
+    {
+      "id": "13",
+      "first_reasoning_s": 0.09090502001345158,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 2.679488499648869,
+      "finish": "stop"
+    },
+    {
+      "id": "14",
+      "first_reasoning_s": 0.08973884303122759,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 4.074645420070738,
+      "finish": "stop"
+    },
+    {
+      "id": "15",
+      "first_reasoning_s": 0.0907648797146976,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 5.3965699430555105,
+      "finish": "length"
+    },
+    {
+      "id": "16",
+      "first_reasoning_s": 0.07855744799599051,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 4.825272157788277,
+      "finish": "stop"
+    },
+    {
+      "id": "17",
+      "first_reasoning_s": 0.08497432479634881,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 2.7249301159754395,
+      "finish": "stop"
+    },
+    {
+      "id": "18",
+      "first_reasoning_s": 0.08551382273435593,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 2.9280910906381905,
+      "finish": "stop"
+    },
+    {
+      "id": "19",
+      "first_reasoning_s": 0.08662036107853055,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 3.463075101841241,
+      "finish": "stop"
+    },
+    {
+      "id": "20",
+      "first_reasoning_s": 0.08639511372894049,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 6.432528577744961,
+      "finish": "length"
+    }
+  ],
+  "27b-fp8-low": [
+    {
+      "id": "01",
+      "first_reasoning_s": 0.13017825316637754,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 12.424375017173588,
+      "finish": "stop"
+    },
+    {
+      "id": "02",
+      "first_reasoning_s": 0.12757885223254561,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 4.525009870994836,
+      "finish": "stop"
+    },
+    {
+      "id": "03",
+      "first_reasoning_s": 0.1259550154209137,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 17.18921306123957,
+      "finish": "stop"
+    },
+    {
+      "id": "04",
+      "first_reasoning_s": 0.1335546476766467,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 5.062441959045827,
+      "finish": "stop"
+    },
+    {
+      "id": "05",
+      "first_reasoning_s": 0.12761759292334318,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 15.28167386772111,
+      "finish": "length"
+    },
+    {
+      "id": "06",
+      "first_reasoning_s": 0.08170417603105307,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 10.889249069150537,
+      "finish": "stop"
+    },
+    {
+      "id": "07",
+      "first_reasoning_s": 0.12640782305970788,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 17.50727095734328,
+      "finish": "length"
+    },
+    {
+      "id": "08",
+      "first_reasoning_s": 0.08242761809378862,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 5.115416179411113,
+      "finish": "stop"
+    },
+    {
+      "id": "09",
+      "first_reasoning_s": 0.12667845282703638,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 15.33668273780495,
+      "finish": "length"
+    },
+    {
+      "id": "10",
+      "first_reasoning_s": 0.2568060616031289,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 19.49310618871823,
+      "finish": "stop"
+    },
+    {
+      "id": "11",
+      "first_reasoning_s": 0.12862499570474029,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 5.21416666964069,
+      "finish": "stop"
+    },
+    {
+      "id": "12",
+      "first_reasoning_s": 0.12588550616055727,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 5.742044340353459,
+      "finish": "stop"
+    },
+    {
+      "id": "13",
+      "first_reasoning_s": 0.1263868366368115,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 6.218833094928414,
+      "finish": "stop"
+    },
+    {
+      "id": "14",
+      "first_reasoning_s": 0.12933285301551223,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 8.552706059999764,
+      "finish": "stop"
+    },
+    {
+      "id": "15",
+      "first_reasoning_s": 0.12844453984871507,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 13.746150777675211,
+      "finish": "length"
+    },
+    {
+      "id": "16",
+      "first_reasoning_s": 0.09004449797794223,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 10.0513782389462,
+      "finish": "stop"
+    },
+    {
+      "id": "17",
+      "first_reasoning_s": 0.12500627990812063,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 4.575437881052494,
+      "finish": "stop"
+    },
+    {
+      "id": "18",
+      "first_reasoning_s": 0.1268305741250515,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 6.590295465197414,
+      "finish": "stop"
+    },
+    {
+      "id": "19",
+      "first_reasoning_s": 0.12579699326306581,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 17.719266169238836,
+      "finish": "length"
+    },
+    {
+      "id": "20",
+      "first_reasoning_s": 0.08381401095539331,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 10.789352791849524,
+      "finish": "stop"
+    }
+  ],
+  "30b-awq-thinking": [
+    {
+      "id": "01",
+      "first_reasoning_s": 0.0456141741015017,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "02",
+      "first_reasoning_s": 0.03632064023986459,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "03",
+      "first_reasoning_s": 0.03501174272969365,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "04",
+      "first_reasoning_s": 0.03224907396361232,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "05",
+      "first_reasoning_s": 0.03332532336935401,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "06",
+      "first_reasoning_s": 0.03456445690244436,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "07",
+      "first_reasoning_s": 0.03622564114630222,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "08",
+      "first_reasoning_s": 0.03233455307781696,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "09",
+      "first_reasoning_s": 0.03221807023510337,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "10",
+      "first_reasoning_s": 0.03185612894594669,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "11",
+      "first_reasoning_s": 0.03313257731497288,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "12",
+      "first_reasoning_s": 0.03630995796993375,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 1.4324992382898927,
+      "finish": "stop"
+    },
+    {
+      "id": "13",
+      "first_reasoning_s": 0.035130074713379145,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "14",
+      "first_reasoning_s": 0.03219883283600211,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "15",
+      "first_reasoning_s": 0.037181873340159655,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "16",
+      "first_reasoning_s": 0.03379015298560262,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "17",
+      "first_reasoning_s": 0.033380210399627686,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "18",
+      "first_reasoning_s": 0.03254307806491852,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "19",
+      "first_reasoning_s": 0.035431287717074156,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "20",
+      "first_reasoning_s": 0.033644615672528744,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    }
+  ],
+  "35b-awq-off": [
+    {
+      "id": "01",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.07018373813480139,
+      "finish": "stop"
+    },
+    {
+      "id": "02",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.072400972712785,
+      "finish": "stop"
+    },
+    {
+      "id": "03",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.07163024693727493,
+      "finish": "stop"
+    },
+    {
+      "id": "04",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.07507261727005243,
+      "finish": "stop"
+    },
+    {
+      "id": "05",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.07626337232068181,
+      "finish": "stop"
+    },
+    {
+      "id": "06",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.07674360228702426,
+      "finish": "stop"
+    },
+    {
+      "id": "07",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.07572372304275632,
+      "finish": "stop"
+    },
+    {
+      "id": "08",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.07715065171942115,
+      "finish": "stop"
+    },
+    {
+      "id": "09",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.075902852229774,
+      "finish": "stop"
+    },
+    {
+      "id": "10",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.07651147386059165,
+      "finish": "stop"
+    },
+    {
+      "id": "11",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.07649520970880985,
+      "finish": "stop"
+    },
+    {
+      "id": "12",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.07544518541544676,
+      "finish": "stop"
+    },
+    {
+      "id": "13",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.0777998948469758,
+      "finish": "stop"
+    },
+    {
+      "id": "14",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.07508766883984208,
+      "finish": "stop"
+    },
+    {
+      "id": "15",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.07469199597835541,
+      "finish": "stop"
+    },
+    {
+      "id": "16",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.07237983029335737,
+      "finish": "stop"
+    },
+    {
+      "id": "17",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.0726082120090723,
+      "finish": "stop"
+    },
+    {
+      "id": "18",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.0777607262134552,
+      "finish": "stop"
+    },
+    {
+      "id": "19",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.07171138795092702,
+      "finish": "stop"
+    },
+    {
+      "id": "20",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": false,
+      "first_visible_s": 0.07601818395778537,
+      "finish": "stop"
+    }
+  ],
+  "35b-awq-thinking": [
+    {
+      "id": "01",
+      "first_reasoning_s": 0.0715153687633574,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "02",
+      "first_reasoning_s": 0.07338145235553384,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 2.571669510100037,
+      "finish": "stop"
+    },
+    {
+      "id": "03",
+      "first_reasoning_s": 0.07021697424352169,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "04",
+      "first_reasoning_s": 0.06925587682053447,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "05",
+      "first_reasoning_s": 0.07306027412414551,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "06",
+      "first_reasoning_s": 0.07508960366249084,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "07",
+      "first_reasoning_s": 0.07466093683615327,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "08",
+      "first_reasoning_s": 0.07042544987052679,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 2.7613637601025403,
+      "finish": "length"
+    },
+    {
+      "id": "09",
+      "first_reasoning_s": 0.07044993480667472,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "10",
+      "first_reasoning_s": 0.07002924103289843,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "11",
+      "first_reasoning_s": 0.0696311523206532,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "12",
+      "first_reasoning_s": 0.07003037072718143,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "13",
+      "first_reasoning_s": 0.0756161343306303,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "14",
+      "first_reasoning_s": 0.0750990048982203,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "15",
+      "first_reasoning_s": 0.07408371660858393,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "16",
+      "first_reasoning_s": 0.07454885635524988,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 2.9993621329776943,
+      "finish": "length"
+    },
+    {
+      "id": "17",
+      "first_reasoning_s": 0.07500578975304961,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 3.174549818970263,
+      "finish": "length"
+    },
+    {
+      "id": "18",
+      "first_reasoning_s": 0.07484584860503674,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "19",
+      "first_reasoning_s": 0.07392092701047659,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    },
+    {
+      "id": "20",
+      "first_reasoning_s": 0.06973044900223613,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": null,
+      "finish": "length"
+    }
+  ],
+  "qwen4-low": [
+    {
+      "id": "01",
+      "first_reasoning_s": 0.05038937600329518,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.16070928098633885,
+      "finish": "stop"
+    },
+    {
+      "id": "02",
+      "first_reasoning_s": 0.04639161238446832,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.5957165062427521,
+      "finish": "stop"
+    },
+    {
+      "id": "03",
+      "first_reasoning_s": 0.04833860136568546,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.18259469093754888,
+      "finish": "stop"
+    },
+    {
+      "id": "04",
+      "first_reasoning_s": 0.050218719989061356,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.5260662850923836,
+      "finish": "stop"
+    },
+    {
+      "id": "05",
+      "first_reasoning_s": 0.04350416315719485,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 2.081594248302281,
+      "finish": "length"
+    },
+    {
+      "id": "06",
+      "first_reasoning_s": 0.04859520494937897,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.5325255976058543,
+      "finish": "stop"
+    },
+    {
+      "id": "07",
+      "first_reasoning_s": 0.046491922345012426,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.4975923141464591,
+      "finish": "stop"
+    },
+    {
+      "id": "08",
+      "first_reasoning_s": 0.04770604195073247,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.5148299369029701,
+      "finish": "length"
+    },
+    {
+      "id": "09",
+      "first_reasoning_s": 0.04837650712579489,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.8409592392854393,
+      "finish": "length"
+    },
+    {
+      "id": "10",
+      "first_reasoning_s": 0.04536423087120056,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.8768865610472858,
+      "finish": "stop"
+    },
+    {
+      "id": "11",
+      "first_reasoning_s": 0.04736264841631055,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.1167153031565249,
+      "finish": "stop"
+    },
+    {
+      "id": "12",
+      "first_reasoning_s": 0.04835444362834096,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.1582322958856821,
+      "finish": "stop"
+    },
+    {
+      "id": "13",
+      "first_reasoning_s": 0.04537574760615826,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.4230132116936147,
+      "finish": "stop"
+    },
+    {
+      "id": "14",
+      "first_reasoning_s": 0.04695649817585945,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.5212925849482417,
+      "finish": "stop"
+    },
+    {
+      "id": "15",
+      "first_reasoning_s": 0.047381574753671885,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 2.8963093268685043,
+      "finish": "length"
+    },
+    {
+      "id": "16",
+      "first_reasoning_s": 0.04938463820144534,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.36300138011574745,
+      "finish": "stop"
+    },
+    {
+      "id": "17",
+      "first_reasoning_s": 0.042187989223748446,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.5272295749746263,
+      "finish": "stop"
+    },
+    {
+      "id": "18",
+      "first_reasoning_s": 0.043777522165328264,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.7709287940524518,
+      "finish": "length"
+    },
+    {
+      "id": "19",
+      "first_reasoning_s": 0.04438159801065922,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.9084580200724304,
+      "finish": "length"
+    },
+    {
+      "id": "20",
+      "first_reasoning_s": 0.04908968601375818,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.5813759006559849,
+      "finish": "length"
+    }
+  ],
+  "qwen4-off": [
+    {
+      "id": "01",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.050039988942444324,
+      "finish": "stop"
+    },
+    {
+      "id": "02",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.046108661219477654,
+      "finish": "stop"
+    },
+    {
+      "id": "03",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.04827675363048911,
+      "finish": "stop"
+    },
+    {
+      "id": "04",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.05055020423606038,
+      "finish": "stop"
+    },
+    {
+      "id": "05",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.043419437017291784,
+      "finish": "stop"
+    },
+    {
+      "id": "06",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.04845504090189934,
+      "finish": "stop"
+    },
+    {
+      "id": "07",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.045413298066705465,
+      "finish": "stop"
+    },
+    {
+      "id": "08",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.04752364382147789,
+      "finish": "length"
+    },
+    {
+      "id": "09",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.04776800982654095,
+      "finish": "length"
+    },
+    {
+      "id": "10",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.044156202115118504,
+      "finish": "stop"
+    },
+    {
+      "id": "11",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.047396762296557426,
+      "finish": "stop"
+    },
+    {
+      "id": "12",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.047273848205804825,
+      "finish": "stop"
+    },
+    {
+      "id": "13",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.04457880510017276,
+      "finish": "stop"
+    },
+    {
+      "id": "14",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.045684062875807285,
+      "finish": "stop"
+    },
+    {
+      "id": "15",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.046125025022774935,
+      "finish": "length"
+    },
+    {
+      "id": "16",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.04935232503339648,
+      "finish": "stop"
+    },
+    {
+      "id": "17",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.04130481416359544,
+      "finish": "stop"
+    },
+    {
+      "id": "18",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.0436543277464807,
+      "finish": "stop"
+    },
+    {
+      "id": "19",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.04422046663239598,
+      "finish": "stop"
+    },
+    {
+      "id": "20",
+      "first_reasoning_s": null,
+      "reasoning_event_instrumented": true,
+      "first_visible_s": 0.04910028586164117,
+      "finish": "stop"
+    }
+  ]
+}
