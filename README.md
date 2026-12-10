@@ -86,14 +86,6 @@ ssh gpu-eval 'cd ~/single-gpu-llm-eval && ./eval run czech-agents hybrid-01 --re
 
 Keep the SSH connection open, or run the same commands inside a `tmux` session on the server. Use fresh run IDs for new measurements. Reuse an ID to resume an interrupted run with matching source and references.
 
-To repeat the Assignment 3 security checks, run the CPU gateway pilot after the inference benchmarks. It starts private loopback services, prints the results as JSON and shuts the services down.
-
-```bash
-ssh gpu-eval 'cd ~/single-gpu-llm-eval && bash infra/gateway/run-pilot.sh'
-```
-
-[Gateway setup and live inference overhead measurement](infra/gateway/README.md)
-
 ### Retrieve or regenerate a report
 
 On the GPU server, `eval-outputs/<suite>/<run-id>/` contains the run provenance in `run.json`, raw data in `measurements/`, and the generated report in `report/`. Copy the assignment report to your laptop with the following command.
@@ -105,6 +97,20 @@ scp -r gpu-eval:single-gpu-llm-eval/eval-outputs/assignment/baseline-01/report "
 To regenerate a report from saved measurements, run `./eval report assignment baseline-01` or `./eval report czech-agents hybrid-01` in the server checkout.
 
 To verify the exact submitted figures, extract the original hand-in archive and run `python3 -B source/scripts/validate_delivery.py .` from its extracted root. This uses the saved measurements and requires no GPU. [Hand-in replay instructions](test-suites/assignment/original-hand-in.md#package-and-validate-the-submission)
+
+## Gateway deployment
+
+For Assignment 3, LiteLLM and PostgreSQL run on the GPU server under your SSH account. Both use host CPU and RAM. The `./infra/provision prepare` step above installs their runtime in `.eval-state/gateway/`. The services start when you launch the pilot.
+
+After the inference benchmarks finish, run the following command on your laptop. It executes the pilot on the server and saves the JSON results on your laptop.
+
+```bash
+ssh gpu-eval 'cd ~/single-gpu-llm-eval && bash infra/gateway/run-pilot.sh' > gateway-pilot.json
+```
+
+The pilot starts a private database, a loopback proxy and a synthetic backend. It checks API keys, per-user limits and content masking, then shuts down the services. A successful run exits with status zero and reports `"failed_checks": []`.
+
+To measure gateway latency with the real model, use an exclusive L40S slot with the model server and gateway running on loopback. The measurement sends each Czech prompt directly to the model and through LiteLLM, then compares the time to receive each complete reply. [Live measurement instructions](infra/gateway/README.md) · [Security bonus report](reports/security-bonus-research.md)
 
 ## Reports and evidence
 
