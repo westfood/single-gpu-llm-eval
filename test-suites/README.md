@@ -29,6 +29,8 @@ cd ~/single-gpu-llm-eval
 
 A successful run automatically generates its report. Use the same ID to resume an interrupted measurement with matching source and references. Use a new ID for an independent repetition. Both suites take the same user-level GPU lock and check for existing GPU compute processes. Run records include the Git revision, source and manifest hashes, model revision and any reference hashes. Wall-clock timings can vary between runs.
 
+The [original hand-in runbook](assignment/original-hand-in.md) preserves the manual reproduction and packaging commands for the submitted 1.5B experiment.
+
 ## Add a suite
 
 Add a directory under `test-suites/` with a `suite.json` descriptor and a `suite.sh` implementing `prepare`, `run` and `report`. Use the assignment files as an example. The descriptor identifies the model revision, dependency lock, input bundle with SHA256SUMS, and files expected after preparation. Write raw results under `$EVAL_RUN/measurements` and derived results under `$EVAL_RUN/report`. Each suite owns its runtime under `$EVAL_ROOT`. The CLI discovers descriptors automatically. Add a row above and a link in the [output index](../eval-outputs/).

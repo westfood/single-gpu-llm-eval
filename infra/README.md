@@ -1,28 +1,17 @@
 # Set up a GPU evaluation from your laptop
 
-You need a macOS or Linux computer with Git, curl, Bash and OpenSSH, and a regular SSH account on a Linux x86-64 GPU server. Run steps 1–3 **on your computer**. Ansible connects over SSH and installs the evaluation in your account on the server. GPU benchmarks start in step 4.
+**Laptop requirements** · [Git](https://git-scm.com/docs), [SSH](https://www.openssh.com/manual.html) and [mise](https://mise.jdx.dev/getting-started.html). You also need a regular SSH account on the GPU server with your public key authorized. The commands below assume macOS or Linux. Run steps 1–3 on your laptop. The GPU benchmarks start in step 4.
 
-## 1. Clone the latest main and install local tools
+## 1. Clone the repository and set up Ansible
 
 ```bash
-git clone --branch main https://github.com/westfood/single-gpu-llm-eval.git
+git clone https://github.com/westfood/single-gpu-llm-eval.git
 cd single-gpu-llm-eval
-```
-
-If you are starting without mise, install it once and put it on the current shell's path. [Official mise installation instructions](https://mise.jdx.dev/getting-started.html)
-
-```bash
-curl -fsSL https://mise.run | sh
-export PATH="$HOME/.local/bin:$PATH"
-```
-
-Read the repository's `mise.toml`, then install its tools. Mise uses uv to install Ansible Core 2.19.5 locally. The wrapper selects the tools from this checkout, so shell activation is optional.
-
-```bash
 mise trust
 mise install
-mise exec -- ansible-playbook --version
 ```
+
+Mise supplies the pinned Ansible tooling for this checkout. The wrapper selects it automatically.
 
 ## 2. Configure SSH and the inventory
 
@@ -40,20 +29,20 @@ Verify the SSH host fingerprint with the administrator on first connection. If y
 
 ```bash
 ssh gpu-eval 'hostname; id -un; nvidia-smi -L'
-mkdir -p private
-cp infra/inventory.example.ini private/hosts.ini
 ```
 
-Under `[gpu]` in `private/hosts.ini`, enter the same SSH alias. The example already uses `gpu-eval`. The inventory is ignored by Git. Alternatively, the example shows a single inventory line with host, user, port and key path. If you choose inventory-only settings, use those connection details for the manual SSH and SCP commands below as well.
+The wrapper reads [infra/host.ini](host.ini) directly. Set its single active host under `[gpu]` to your SSH alias. The comments also show how to specify the hostname, login, port and key path in the inventory. In that case, use those connection details for the manual SSH and SCP commands as well. If you already have a separate inventory, pass `-i PATH` after the stage.
 
 ## 3. Prepare the server as your SSH user
 
 ```bash
-./infra/provision preflight
 ./infra/provision prepare
 ```
 
-Preflight is read-only and can run on a busy GPU. Preparation checks out the same Git commit as your local clone, verifies the supplied input checksums, and downloads the pinned runtimes and weights for the 1.5B assignment and 35B Czech-agent suites. Both commands run as your SSH user without sudo. A second preparation at the same revision reuses completed environments.
+| Command | When to use it | What it does |
+| --- | --- | --- |
+| `./infra/provision prepare` | Normal setup | Runs the prerequisite checks first. On success, checks out the controller's Git commit, verifies the input checksums, and downloads and installs the pinned runtimes and weights for both suites under your SSH account. A repeat at the same revision reuses completed environments. |
+| `./infra/provision preflight` | Optional host check | Connects over SSH and checks the Linux platform, build tools, GPU and driver, and CUDA compiler for the 35B suite. It leaves the host unchanged, so you can check a busy server before allocating storage or starting downloads. |
 
 | Supplied by the GPU host | Installed in your account by the playbook |
 | --- | --- |
@@ -82,8 +71,7 @@ For long runs on an unreliable connection, log in with `ssh gpu-eval` and use a 
 Each successful benchmark generates a report. On your laptop, copy the report for the run you want to review:
 
 ```bash
-mkdir -p private/reports
-scp -r gpu-eval:single-gpu-llm-eval/eval-outputs/assignment/baseline-01/report private/reports/baseline-01
+scp -r gpu-eval:single-gpu-llm-eval/eval-outputs/assignment/baseline-01/report "$HOME/baseline-01-report"
 ```
 
 On the server, `eval-outputs/<suite>/<run-id>/` contains `run.json` (Git commit, model revision and hashes), `measurements/` (raw evidence), and `report/`. To regenerate the baseline report from saved measurements, run `./eval report assignment baseline-01` inside the server checkout. The equivalent 35B command is `./eval report czech-agents hybrid-01`.
