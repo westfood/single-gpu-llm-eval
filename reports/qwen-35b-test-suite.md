@@ -1,6 +1,6 @@
 # Where the 35B Qwens lose points
 
-All 320 supplied quality cases are listed below. The three result columns follow one single-request run per deployment. Qwen3.6 used four-bit AWQ expert weights, BF16 cache and thinking off. Qwen4 used its original single-request configuration with reasoning off or low. The Qwen3.6 reasoning-enabled comparison is a separate experiment.
+All 320 supplied quality cases are listed below. The three result columns follow one single-request run per deployment. Qwen3.6 used four-bit AWQ expert weights, BF16 cache and thinking off. Qwen4 used its original single-request configuration with reasoning off or low. With reasoning enabled, Qwen3.6 scored 50.80% on the same five suites and produced visible text for 4/20 customer prompts at the shared 400-token cap. [Thinking-on screen and raw evidence](../eval-outputs/published/czech-agents/35b-awq-thinking/)
 
 | Suite | Qwen3.6 off | Qwen4 off | Qwen4 low |
 | --- | ---: | ---: | ---: |

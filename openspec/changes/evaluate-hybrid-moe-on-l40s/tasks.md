@@ -2,7 +2,7 @@
 
 - [x] Finish and replay the 14B FP8 reference during 20-agent load. The five-suite mean was 92.55%, with 45/50 Czech and 48/50 tools. [Report and raw evidence](../../../eval-outputs/published/assignment/qwen-14b-fp8-reference/)
 - [x] Confirm that the 14B FP8 reference keeps its slot and the reasoning-enabled 35B runs next.
-- [ ] Verify a nonempty reasoning event. Capture the official suites, 20 matched customer replies and three repeats at one and five agents.
+- [x] Verify a nonempty 35B reasoning event. Capture the official suites, 20 matched customer replies and three repeats at one and five agents. [Results and replay evidence](../../../eval-outputs/published/czech-agents/35b-awq-thinking/)
 - [ ] Blind and grade customer replies and compare visible-response latency with matching prior measurements.
 - [ ] Include Qwen4 off and low in the model decision. Grade its saved customer replies in the same blind review and collect three matched repeats with one and five sessions at 1,536 and 16,000 starting tokens.
 - [ ] Task 1: retain the reproducible launch and ticket/API evidence, reconcile measured and calculated VRAM at the target, and justify the model/quantization against a measured alternative.
