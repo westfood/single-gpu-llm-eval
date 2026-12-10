@@ -1,5 +1,6 @@
 ## Current 35B reasoning evaluation
 
+- [x] Finish and replay the 14B FP8 reference during 20-agent load. The five-suite mean was 92.55%, with 45/50 Czech and 48/50 tools. [Report and raw evidence](../../../eval-outputs/published/assignment/qwen-14b-fp8-reference/)
 - [x] Confirm that the 14B FP8 reference keeps its slot and the reasoning-enabled 35B runs next.
 - [ ] Verify a nonempty reasoning event. Capture the official suites, 20 matched customer replies and three repeats at one and five agents.
 - [ ] Blind and grade customer replies and compare visible-response latency with matching prior measurements.

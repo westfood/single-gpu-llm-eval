@@ -8,8 +8,8 @@ from html import escape
 from pathlib import Path
 
 from capacity import MAX_TTFT_SECONDS, MIN_USER_TPS, decide
-from quality import SIZES
-from results import PROFILES, fmt, performance, prepare, read, table
+from quality import SIZES, scores
+from results import PROFILES, fmt, performance, prepare, read, scoring_overlap, table
 
 
 def optional(path):
@@ -97,6 +97,12 @@ def build(run, reference):
     if reference:
         profile = cfg["profile"]
         evidence = {"performance": performance(run)}
+        if (run / "complete").is_file() and (run / "quality/loaded20.json").is_file():
+            overlap = scoring_overlap(run)
+            if overlap["profile"] != profile or not overlap["seconds_by_active_sessions"].get(20):
+                raise ValueError("Reference score lacks matching 20-session overlap")
+            evidence["overlap"] = overlap
+            evidence["loaded_scores"] = scores(run / "quality/loaded20.json")
     else:
         evidence = prepare(run)
         profile = read(run / "selection.json")["profile"]
@@ -233,9 +239,15 @@ def report_pages(evidence, info, notes):
     )
     if info["reference"]:
         page2 += para(notes.get("bottleneck", ""))
-        page2 += para(
-            "Reference snapshot. The table covers completed standalone measurements. The concurrent quality score and a final capacity verdict are pending."
-        )
+        if "loaded_scores" in evidence:
+            results = evidence["loaded_scores"]
+            hist = evidence["overlap"]["seconds_by_active_sessions"]
+            page2 += "<h2>Official quality during 20-agent load</h2>"
+            page2 += table(["Math", "Instructions", "Tools", "Retrieval", "Czech", "Mean"],
+                           [[*[fmt(results[k]) for k in SIZES], fmt(statistics.mean(results.values()))]])
+            page2 += para(f"All 320 cases were scored. Twenty sessions were active for {100 * hist[20] / sum(hist.values()):.2f}% of the scoring window. Use the standalone timing rows above to assess responsiveness.")
+        else:
+            page2 += para("Reference snapshot. The concurrent quality score is pending.")
         return [page1, page2]
     capacity = info["capacity"]
     maximum = capacity["highest_capacity"] or "no qualifying"

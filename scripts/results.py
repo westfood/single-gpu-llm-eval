@@ -74,6 +74,15 @@ def prepare(out):
     ref_scores = [scores(p) for p in refs]
     if not (out / "full-load.done").exists():
         raise ValueError("Full-load run incomplete")
+    return {
+        "performance": evidence,
+        "quality": comparisons,
+        "references": ref_scores,
+        "overlap": scoring_overlap(out),
+    }
+
+
+def scoring_overlap(out):
     overlap = read(out / "overlap.json")
     events = lines(out / "full-load/sessions.jsonl")
     active = set()
@@ -94,12 +103,7 @@ def prepare(out):
             active.discard(event["session"])
     histogram[len(active)] = histogram.get(len(active), 0) + end - prev
     overlap["seconds_by_active_sessions"] = histogram
-    return {
-        "performance": evidence,
-        "quality": comparisons,
-        "references": ref_scores,
-        "overlap": overlap,
-    }
+    return overlap
 
 
 def table(headers, rows):

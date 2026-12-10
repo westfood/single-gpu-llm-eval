@@ -1,0 +1,18 @@
+{
+  "loaded_scores": {
+    "gsm8k": 94.0,
+    "ifeval": 82.76,
+    "bfcl": 96.0,
+    "needle": 100.0,
+    "cs": 90.0
+  },
+  "overlap": {
+    "profile": "prefix",
+    "quality_start": 1796861328.2134957,
+    "quality_end": 1796893632.5517406,
+    "seconds_by_active_sessions": {
+      "20": 32298.77312707901,
+      "19": 5.565117835998535
+    }
+  }
+}

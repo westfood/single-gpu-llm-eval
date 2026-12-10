@@ -14,7 +14,7 @@ curl -fsS localhost:8141/metrics | awk '/^vllm:num_requests_(running|waiting)\{/
 restore() {
   result=$?
   trap - EXIT
-  nohup setsid "${launch[@]}" 9>&- > "$runtime/demo.log" 2>&1 < /dev/null &
+  nohup setsid "${launch[@]}" 8>&- 9>&- > "$runtime/demo.log" 2>&1 < /dev/null &
   restored=$!
   echo "$restored" > "$runtime/demo.pid"
   for ((i=0;i<180;i++)); do

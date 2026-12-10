@@ -47,7 +47,7 @@ diff "$check/deployment.json" "$check/replay/deployment.json"
 diff "$check/report.html" "$check/replay/report.html"
 ```
 
-The [14B reference](../../../eval-outputs/published/assignment/qwen-14b-fp8-reference/) demonstrates a partial run. Its standalone data can be replayed independently while concurrent scoring continues.
+The [14B reference](../../../eval-outputs/published/assignment/qwen-14b-fp8-reference/) includes the completed concurrent score and standalone timings. Replay its archived inputs to regenerate the two-page reference report.
 
 # Running the 35B comparison
 
