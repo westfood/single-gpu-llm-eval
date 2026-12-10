@@ -21,7 +21,23 @@ Set the host under `[gpu]` in [infra/host.ini](infra/host.ini) to your SSH alias
 
 **Prepare** checks the server prerequisites, checks out your local Git revision on the server, verifies the suite inputs, and installs the pinned runtimes and model weights under your account without sudo. **Preflight** runs just the prerequisite checks. Use `./infra/provision preflight` when you want to check a host before committing to the downloads. Prepare already includes those checks.
 
-When the GPU is idle, run the assignment from your laptop with `ssh gpu-eval 'cd ~/single-gpu-llm-eval && ./eval run assignment baseline-01'`, substituting your SSH alias. [SSH setup, 35B run and report download](infra/README.md)
+## Reproduce an evaluation
+
+To repeat the submitted 1.5B assignment on an idle L40S, run this from your laptop using your SSH alias:
+
+```bash
+ssh gpu-eval 'cd ~/single-gpu-llm-eval && ./eval run assignment baseline-01'
+```
+
+To also repeat the 35B Czech-agent comparison, wait for the assignment to finish. The comparison uses the quality scores from that run:
+
+```bash
+ssh gpu-eval 'cd ~/single-gpu-llm-eval && ./eval run czech-agents hybrid-01 --reference-run baseline-01'
+```
+
+Each command writes raw data to `eval-outputs/<suite>/<run-id>/measurements/` and a generated report to the adjacent `report/` directory on the server. Use fresh run IDs for another measurement. [Copy a report to your laptop](infra/README.md#5-read-the-report)
+
+To verify the exact submitted figures, extract the original hand-in archive and run `python3 -B source/scripts/validate_delivery.py .` from its extracted root. This uses the saved measurements and requires no GPU. [Hand-in replay instructions](test-suites/assignment/original-hand-in.md#package-and-validate-the-submission)
 
 ## Reports and evidence
 
