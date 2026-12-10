@@ -40,7 +40,7 @@
     - name: Check runtime prerequisites before downloading dependencies or weights
       ansible.builtin.shell: |
         set -eu
-        for tool in python3 bash git curl tar gzip sha256sum cc c++ make; do
+        for tool in python3 bash git curl tar gzip sha256sum cc c++ make flock; do
           command -v "$tool" >/dev/null || { echo "Missing host tool: $tool" >&2; exit 1; }
         done
         nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader
@@ -87,4 +87,22 @@
       register: preparation
       changed_when: "'Already prepared' not in preparation.stdout_lines"
       loop: "{{ suites }}"
+      tags: [prepare]
+
+    - name: Prepare the CPU gateway and its private PostgreSQL installation
+      ansible.builtin.command:
+        argv:
+          - bash
+          - infra/gateway/prepare.sh
+          - "{{ (eval_state | default(checkout ~ '/.eval-state')) ~ '/' ~ suites[0] ~ '/runtime/uv-x86_64-unknown-linux-gnu/uv' }}"
+        chdir: "{{ checkout }}"
+      environment:
+        EVAL_STATE: "{{ eval_state | default(checkout ~ '/.eval-state') }}"
+      register: gateway_preparation
+      changed_when: >-
+        'Installed PostgreSQL' in gateway_preparation.stdout or
+        'Selected PostgreSQL' in gateway_preparation.stdout or
+        'Generated Prisma client' in gateway_preparation.stdout or
+        'Installed ' in gateway_preparation.stderr or
+        'Uninstalled ' in gateway_preparation.stderr
       tags: [prepare]
