@@ -11,7 +11,7 @@ Under the same vLLM settings, BF16 KV cache and low reasoning, FP8 weights raise
 | Czech | 49/50 | 50/50 |
 | Equal-weight mean | 92.77% | 94.14% |
 
-The two launches used different published weight formats. vLLM reported **18.23 GiB** for INT4 model loading and **27.64 GiB** for FP8. Available KV allocation fell from **18.08 to 8.75 GiB**, and the reported cache token capacity fell from 73,696 to 35,280. These are engine allocation figures shared across active requests.
+The two launches used different published weight formats. vLLM reported **18.23 GiB** for INT4 model loading and **27.64 GiB** for FP8. Available KV allocation fell from **18.08 to 8.75 GiB**, and the reported cache token capacity fell from 73,696 to 35,280. These are engine allocation figures shared across active requests. [Five-user VRAM reconciliation](matched-memory.md)
 
 On the 20 Czech customer prompts with 400 output tokens, INT4 returned visible text on 19 and hit the cap on four. FP8 returned visible text on all 20 and hit the cap on five. These counts establish response availability. The blinded review found 9/20 INT4 replies and 11/20 FP8 replies ready to send.
 
