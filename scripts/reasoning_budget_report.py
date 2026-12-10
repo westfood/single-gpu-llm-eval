@@ -29,7 +29,7 @@ def blind(run, cases_path, dest):
             alternatives[case][digest(case, reply)] = reply
     result = []
     for case in cases:
-        choices = sorted(alternatives[case].items())
+        choices = sorted(alternatives[case["id"]].items())
         random.Random("budget-v1/" + case["id"]).shuffle(choices)
         result.append(
             dict(
