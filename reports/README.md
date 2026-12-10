@@ -29,6 +29,7 @@ The [35B suite breakdown and Czech review](qwen-35b-test-suite.md), [per-context
 | How did the 14B FP8 reference handle chat and 10 or 20 agents? | [Timing and loaded quality report](pdf/qwen-14b-fp8-reference.pdf) · [Raw measurements and reproduction](../eval-outputs/published/assignment/qwen-14b-fp8-reference/) |
 | How do the smaller Qwen baseline and 14B checkpoint compare? | [Checkpoint comparison](model-comparison.md) |
 | Which models write usable Czech client replies? | [Five-model comparison](czech-comparison/comparison.md) · [Method](czech-comparison/method.md) · [Blind review](czech-comparison/blind-review.md) · [Replies with reviewer notes](czech-comparison/reviewed-replies.md) |
+| Does giving Qwen3.6 more reasoning tokens improve Czech replies or agent jobs? | [Measured reasoning budgets at one and five users](../eval-outputs/published/czech-agents/35b-reasoning-budget/) |
 | How do serving settings and precision affect latency and quality? | [Inference tuning](inference-tuning.md) · [Quantization comparison](precision-followup.md) · [NVIDIA AWQ experiments](nvidia-awq.md) |
 | How much context can each user actually use? | [Per-user capacity](context-capacity.md) · [Common context tiers](common-context.md) · [Long single-request probes](long-context.md) |
 | What happens when 20 agents arrive with independent histories? | [35B hybrid cache comparison](hybrid/comparison.md) · [Dense deployment experiments](frontier/frontier-report.md) |

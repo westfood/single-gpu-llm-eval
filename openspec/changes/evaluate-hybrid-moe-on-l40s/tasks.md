@@ -87,3 +87,7 @@ The [runbook](runbook.md) gives the commands and evidence layout. The workspace 
 - [x] Verify three low-reasoning bursts at each of 1,536, 2,048 and 4,096 starting tokens. At 16,000 tokens, retain the first failed burst separately. Seventeen streams verified their input length and three hit the 300-second socket timeout. The remaining trials use a 900-second socket timeout with the original timing targets.
 - [ ] Compare SGLang no_buffer and extra_buffer recurrent-state caching on the existing Qwen3.6 weights with 20 agents at 16,000 and 26,000 input tokens. Check the serving footprint, whole-task correctness and cold and warm timing on the L40S.
 - [ ] Collect the raw streams and summarize all available arms in the assignment review. Mark unsupported configurations explicitly and distinguish measured warm capacity from synchronized cold admission.
+
+## Supplemental reasoning budgets
+
+- [x] Verify the reasoning boundary on the L40S and compare Qwen3.6-35B with thinking off, 256 tokens and 1,024 tokens at equal 2,048-token total limits. Run the fixed 8,192-token capability probe. Grade the Czech replies and replay customer and agent results at one and five active users. [Results and measurements](../../../eval-outputs/published/czech-agents/35b-reasoning-budget/)
