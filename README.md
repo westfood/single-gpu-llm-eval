@@ -112,6 +112,16 @@ The pilot starts a private database, a loopback proxy and a synthetic backend. I
 
 To measure gateway latency with the real model, use an exclusive L40S slot with the model server and gateway running on loopback. The measurement sends each Czech prompt directly to the model and through LiteLLM, then compares the time to receive each complete reply. [Live measurement instructions](infra/gateway/README.md) · [Security bonus report](reports/security-bonus-research.md)
 
+### Open the LiteLLM dashboard
+
+With LiteLLM serving its dashboard on port 4400 on the GPU server, run this from your laptop. Replace `gpu-eval` with your SSH alias.
+
+```bash
+./infra/tunnel gpu-eval
+```
+
+Open [the LiteLLM dashboard](http://127.0.0.1:4400/ui/) on the same laptop. The wrapper starts a background SSH tunnel and checks that the dashboard responds. If the connection drops, run the same command again. Close the tunnel with `./infra/tunnel --stop gpu-eval`. The pilot above shuts down its temporary proxy when it finishes, so dashboard access requires a running LiteLLM instance.
+
 ## Reports and evidence
 
 - [Assignment report (PDF)](reports/report.pdf) — model selection, serving configuration and measured capacity.

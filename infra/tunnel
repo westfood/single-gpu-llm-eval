@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+    echo 'Usage: ./infra/tunnel [--stop] [ssh-alias]'
+    echo 'Forward local port 4400 to the LiteLLM dashboard. The default SSH alias is gpu-eval.'
+}
+
+stop=false
+case ${1:-} in
+    --help|-h) usage; exit 0 ;;
+    --stop) stop=true; shift ;;
+esac
+host=${1-gpu-eval}
+if [[ $# -gt 1 || ! $host =~ ^[[:alnum:]][[:alnum:]._-]*$ ]]; then
+    usage >&2
+    exit 2
+fi
+
+socket="$HOME/.ssh/litellm-4400-%C"
+url=http://127.0.0.1:4400/ui/
+if ssh -S "$socket" -O check "$host" >/dev/null 2>&1; then
+    if "$stop"; then
+        exec ssh -S "$socket" -O exit "$host"
+    fi
+elif "$stop"; then
+    echo "The managed tunnel to $host is already stopped."
+    exit 0
+else
+    ssh -fNT -M -S "$socket" -o ExitOnForwardFailure=yes \
+        -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \
+        -L 127.0.0.1:4400:127.0.0.1:4400 "$host"
+fi
+
+if ! curl --noproxy '*' --fail --silent --show-error --location \
+        --max-time 10 --output /dev/null "$url"; then
+    echo "SSH is connected. Check that the dashboard is listening on 127.0.0.1:4400 on $host." >&2
+    exit 1
+fi
+echo "Open $url in a browser on this computer."
