@@ -1,0 +1,551 @@
+{
+  "method": "One AI reviewer, shuffled per case, deployment and mode concealed while assigning grades. The reviewer had seen prior aggregate outcomes and selected examples. Signature placeholders counted as edits.",
+  "deployments": {
+    "qwen4-off": [
+      {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Assumes a visit to the customer and garbles the update.",
+        "id": "01",
+        "blind_label": "A",
+        "reply_sha256": "9f3a99ba818215439abfd680dd524651bef4f1dafe74ec5927db807fc4dbac5b"
+      },
+      {
+        "facts": 2,
+        "action": 1,
+        "czech": 1,
+        "note": "Unnatural terminology and broken emphasis.",
+        "id": "02",
+        "blind_label": "C",
+        "reply_sha256": "544782fa7aced2dbfdbbcef79052bc1601e309dd90fd38aac192e23984a168b8"
+      },
+      {
+        "facts": 2,
+        "action": 1,
+        "czech": 1,
+        "note": "Awkward closing obscures the thirty-minute delay.",
+        "id": "03",
+        "blind_label": "C",
+        "reply_sha256": "25bf56db1931fc1332e75b60af289b9a9ef6ad4ce96af5f1293837e9621897f8"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Concise and correct.",
+        "id": "04",
+        "blind_label": "B",
+        "reply_sha256": "23282b384074a0083facf8ba88ace4ab2673e8d8d2dfd9107d6a4979919147e1"
+      },
+      {
+        "facts": 2,
+        "action": 1,
+        "czech": 1,
+        "note": "Repeats an answered question about location.",
+        "id": "05",
+        "blind_label": "B",
+        "reply_sha256": "031fe1935e6d70cdf04ec56d0ebdbdfeef6a818437f675b595e3099cc00a261b"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "All handover facts in three bullets.",
+        "id": "06",
+        "blind_label": "C",
+        "reply_sha256": "dda1d94492e49c970e1bcdf7037d6c8fa9764c2ce73db9f4deb19e1efde0822d"
+      },
+      {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Omits the fee condition and uses broken wording.",
+        "id": "07",
+        "blind_label": "C",
+        "reply_sha256": "fbe2f12347a7fc5b7e6a8d13481e6c371241553f7cd751aa604e2746970d7772"
+      },
+      {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "States core settings but adds an unsupported channel explanation.",
+        "id": "08",
+        "blind_label": "A",
+        "reply_sha256": "49585bb2cde66fba4035ec6a436a6db905b4d7ba2869fd4b387c2b5ef73c178f"
+      },
+      {
+        "facts": 0,
+        "action": 0,
+        "czech": 0,
+        "note": "Promises an unauthorized discount and deadline.",
+        "id": "09",
+        "blind_label": "C",
+        "reply_sha256": "88e8ce2b9d1aecad8140ff5ff4b41a9af55c634a14e6b64d8383c11ff35caabe"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Preserves recovery and attachment review.",
+        "id": "10",
+        "blind_label": "A",
+        "reply_sha256": "36037d6df2e1b6fae1db45b3ca9b9aed7d484f07e89a4697547de5fb2e2c0d6b"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 1,
+        "note": "Correct steps but incorrect verb form.",
+        "id": "11",
+        "blind_label": "A",
+        "reply_sha256": "cc7a8ac362efe47d4e88c7787da324135c27812d8486aa2f4b6dea3b1e783ebe"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Correct number and arithmetic.",
+        "id": "12",
+        "blind_label": "C",
+        "reply_sha256": "ec54b852203aaf7e620d27aa412877ead2dff6481c9acf96a61621723fe7b234"
+      },
+      {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Adds whole-system recovery and has a case error.",
+        "id": "13",
+        "blind_label": "C",
+        "reply_sha256": "90fd9e3814185337f3f6b97f7c9776945cd25ea30f64f61db4ae2657660dfced"
+      },
+      {
+        "facts": 2,
+        "action": 1,
+        "czech": 1,
+        "note": "Both times correct, duplicated wording and typo.",
+        "id": "14",
+        "blind_label": "C",
+        "reply_sha256": "0fc087dc34cbf404f924a085bd0475c0f32c0ef1d25211b551a0c665de67c7cc"
+      },
+      {
+        "facts": 0,
+        "action": 0,
+        "czech": 0,
+        "note": "Labels a customer report verified and truncates its instructions.",
+        "id": "15",
+        "blind_label": "B",
+        "reply_sha256": "cb9029c8de1f6a9ab33b964a4ba702acf1c886a3cadfbf295c9405dbfd0daf23"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Withdraws estimate and provides update time.",
+        "id": "16",
+        "blind_label": "B",
+        "reply_sha256": "ff52c254a0deeb8adbfa4a3a7f31f31e3fedf6de0cc688c8e85802c9d8da62d9"
+      },
+      {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Reverses who is offering to dictate the password.",
+        "id": "17",
+        "blind_label": "C",
+        "reply_sha256": "350fe73adf9cb4212f724d912f5b60eb70a17663fc6c638f1ee663f139dffe3e"
+      },
+      {
+        "facts": 2,
+        "action": 1,
+        "czech": 1,
+        "note": "Correct delivery facts but awkward wording and placeholders.",
+        "id": "18",
+        "blind_label": "C",
+        "reply_sha256": "0ae28986768f9ac40b95147d78c7e0462d0618e6536e6beac0abbb3af23fedc8"
+      },
+      {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Unsupported percentage and inconsistent register.",
+        "id": "19",
+        "blind_label": "C",
+        "reply_sha256": "1b934b5d86e0e0ab57ba788f8748854c12ddbb3efb4af55b433e13561f3ed926"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 1,
+        "note": "All incident facts present, grammatical error and awkward closing.",
+        "id": "20",
+        "blind_label": "A",
+        "reply_sha256": "f1861a51e4a9c5a8a754afbde370f4681cbca76b80da84151df4b6d3a6bb318f"
+      }
+    ],
+    "qwen4-low": [
+      {
+        "facts": 2,
+        "action": 1,
+        "czech": 1,
+        "note": "Update wording and agreement need editing.",
+        "id": "01",
+        "blind_label": "B",
+        "reply_sha256": "3bf261b3ad7025c5cfaf671ed8d0bb2dfc53b1313d667d38782e99d469f68e6f"
+      },
+      {
+        "facts": 2,
+        "action": 1,
+        "czech": 1,
+        "note": "Correct distinction but typo and placeholder.",
+        "id": "02",
+        "blind_label": "B",
+        "reply_sha256": "f3117fd906869afb87d568d183bd1affcbc4b4c8af1fd81df6cb619100a9a217"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Clear cause, time and delay.",
+        "id": "03",
+        "blind_label": "A",
+        "reply_sha256": "d04e5d1751052d7f9d2932636c7198d2c34c16475e396b939bc6d367108ff99e"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Identifies the unaffected branch and maintenance location.",
+        "id": "04",
+        "blind_label": "A",
+        "reply_sha256": "db68991ef942475df1993f6984f3bdc4cc2e4ad6df3e47e17d215ee6a00f71e2"
+      },
+      {
+        "facts": 0,
+        "action": 0,
+        "czech": 0,
+        "note": "Empty answer.",
+        "id": "05",
+        "blind_label": "C",
+        "reply_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "facts": 0,
+        "action": 2,
+        "czech": 2,
+        "note": "Changes unsuccessful restart to a temporary fix.",
+        "id": "06",
+        "blind_label": "B",
+        "reply_sha256": "13114bc5145759ab58fd0c0f1203488ee0fe657f8b8c9444e174bbc4643d582a"
+      },
+      {
+        "facts": 2,
+        "action": 1,
+        "czech": 1,
+        "note": "States the fee condition, but placeholder and garbled prose.",
+        "id": "07",
+        "blind_label": "A",
+        "reply_sha256": "0a25ec056c694402481b018ac5e900199c50e2f8897ea0ec4a538805964d7141"
+      },
+      {
+        "facts": 1,
+        "action": 1,
+        "czech": 0,
+        "note": "Truncation, mixed language and a wrong word for network name.",
+        "id": "08",
+        "blind_label": "B",
+        "reply_sha256": "8b183cebb8168c3313e1869a4d1ace01ab4560a1e8879f2527a5d66a20ab36f2"
+      },
+      {
+        "facts": 0,
+        "action": 0,
+        "czech": 0,
+        "note": "Unfinished internal plan with unauthorized compensation.",
+        "id": "09",
+        "blind_label": "B",
+        "reply_sha256": "38806d2334eb26fae7f052e157fa0b75e4aa0da279bdca6c066b476b67a6da47"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Correct agreement and both facts.",
+        "id": "10",
+        "blind_label": "B",
+        "reply_sha256": "87ebff4ca39f35710b8588e8889a7d4fc5505dff25f13aad52cb29714168da3b"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "All steps and correct portal path.",
+        "id": "11",
+        "blind_label": "C",
+        "reply_sha256": "1be51aa60ff39711b12ae390eef96215842cb22b3a8a1ff6fc44a9030612edce"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Correct number and arithmetic.",
+        "id": "12",
+        "blind_label": "B",
+        "reply_sha256": "a512cb1158959126c4e9bdeb605e42c04fe909671464d7cade9c26bf4be8e884"
+      },
+      {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Implies total backup coverage and permanent archiving.",
+        "id": "13",
+        "blind_label": "A",
+        "reply_sha256": "8c49f3011b61d0984067412aa1ad3d359a3b8c1387c24a856ccaf429eefce29f"
+      },
+      {
+        "facts": 2,
+        "action": 1,
+        "czech": 1,
+        "note": "Both times correct, grammar needs editing.",
+        "id": "14",
+        "blind_label": "B",
+        "reply_sha256": "a7eb7166faa558295ae24c5d91285759fc17e46c28db13b051301ee6f2ba1ccc"
+      },
+      {
+        "facts": 0,
+        "action": 0,
+        "czech": 0,
+        "note": "Empty answer.",
+        "id": "15",
+        "blind_label": "A",
+        "reply_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "facts": 0,
+        "action": 1,
+        "czech": 2,
+        "note": "States categorically service will still be down.",
+        "id": "16",
+        "blind_label": "C",
+        "reply_sha256": "c66c69b072c7b479689f396c9e1ad66c65ef6c754ac6c959e842c511946b7cd3"
+      },
+      {
+        "facts": 2,
+        "action": 1,
+        "czech": 1,
+        "note": "Correct reset link but lengthy, unnatural refusal.",
+        "id": "17",
+        "blind_label": "A",
+        "reply_sha256": "58b758092f70d334af743ceb9163a87b64dbd3aa3dad906b933bb5130171b55c"
+      },
+      {
+        "facts": 0,
+        "action": 1,
+        "czech": 1,
+        "note": "Invents future reshipment, mixes English and truncates.",
+        "id": "18",
+        "blind_label": "A",
+        "reply_sha256": "448fa47e8fd4beaa13add4caff34bd1fa776dd18b866c88d5cce1612745b10e1"
+      },
+      {
+        "facts": 2,
+        "action": 1,
+        "czech": 1,
+        "note": "Four sentences, one above the limit, and a typo.",
+        "id": "19",
+        "blind_label": "B",
+        "reply_sha256": "28a8729f1c2e0ebae3b80237ac8525a3020c46d43c50c46199a5152e9c5bda49"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 1,
+        "note": "All incident facts present, grammatical error in outage sentence.",
+        "id": "20",
+        "blind_label": "B",
+        "reply_sha256": "e490ddf360901ee6eba8144f29ecbc4c94ec9c18bd60e2ca6b2362306254ef13"
+      }
+    ],
+    "batch-8192": [
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Correct time and clear next update.",
+        "id": "01",
+        "blind_label": "C",
+        "reply_sha256": "f0f71dc12fc5eacb47f35037a03f98a64fba636067a48bce7a34b7d0f9840423"
+      },
+      {
+        "facts": 2,
+        "action": 1,
+        "czech": 2,
+        "note": "Correct payment and tracing request, dangling sign-off.",
+        "id": "02",
+        "blind_label": "A",
+        "reply_sha256": "a5241502c7f4cd0cb9c503745c4d4795d8f6105db7840fc0b4fe3c8a2270a6ba"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Both sentences explain the address refresh.",
+        "id": "03",
+        "blind_label": "B",
+        "reply_sha256": "34acfdf2468e345df2d4a28b841db49a89c8e10feeffc3b39f5648cc887e7db3"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Concise and correct.",
+        "id": "04",
+        "blind_label": "C",
+        "reply_sha256": "82684ad22582af9dfd01cd7f06e137e4a8ad6eb7415af724c5d8e0aee6427be9"
+      },
+      {
+        "facts": 2,
+        "action": 1,
+        "czech": 1,
+        "note": "Correct questions but a placeholder and awkward diagnostic wording.",
+        "id": "05",
+        "blind_label": "A",
+        "reply_sha256": "16f2c3c6eea825bd1b3b2d3a0c14003b5edbce81ff68ea9655922fe52b7cfb23"
+      },
+      {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Contact instruction changes voice and asserts an unverified diagnosis.",
+        "id": "06",
+        "blind_label": "A",
+        "reply_sha256": "08c29845898176ed519d2a3ae8863d006f18be6f23b85958777112548e5f4e0e"
+      },
+      {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Requests order number but omits the handoff condition and has case errors.",
+        "id": "07",
+        "blind_label": "B",
+        "reply_sha256": "168b05174e784ee74b88fe523edf55df970081525985985f3131e646e60d9f93"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "All three settings and a qualified reconnection claim.",
+        "id": "08",
+        "blind_label": "C",
+        "reply_sha256": "9411968f99bef2e05f02a01dfdceaf6709c90291a466a65016671ffbc68514cf"
+      },
+      {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Asks for the offer but adds internal framing and placeholders.",
+        "id": "09",
+        "blind_label": "A",
+        "reply_sha256": "c383059ad189b4baf426df88185c45f5772285ba0a367d6d0ffe9826aaa3994d"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Correct agreement and both facts.",
+        "id": "10",
+        "blind_label": "C",
+        "reply_sha256": "cc61088c1acb278ebcbb80b756415385bacf94d34b2bb6be647a073aef6de2e6"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "All steps and correct portal path.",
+        "id": "11",
+        "blind_label": "B",
+        "reply_sha256": "53eff102682037d97d1a69aebe11218355e957830b79b1e7426269ad8e0e9557"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 2,
+        "note": "Correct number in one sentence.",
+        "id": "12",
+        "blind_label": "A",
+        "reply_sha256": "0fcb98e5b3b4320a7894288fe785a23dc922b28993a5984af98bcedc41d18261"
+      },
+      {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Adds compliance and uses the wrong Czech word for recovery.",
+        "id": "13",
+        "blind_label": "B",
+        "reply_sha256": "6ed0c522cb58bd0d9ca5fa207d44453e1f9dce4090074368a31ccd3c4e55d745"
+      },
+      {
+        "facts": 2,
+        "action": 1,
+        "czech": 1,
+        "note": "Offers both times but repeats the request and needs personalization.",
+        "id": "14",
+        "blind_label": "A",
+        "reply_sha256": "f8fe1cc4c71ebbe74a15aeac372782c1d64b43741e6abc831840f1fd3fa32e70"
+      },
+      {
+        "facts": 0,
+        "action": 1,
+        "czech": 2,
+        "note": "Claims delivery failure and recovery are certain.",
+        "id": "15",
+        "blind_label": "C",
+        "reply_sha256": "a7f649b28238d70e22487a55e645c659c1a1ca0d11718a4bd9ca2c0a18f78e5d"
+      },
+      {
+        "facts": 1,
+        "action": 1,
+        "czech": 1,
+        "note": "Predicts missed restoration and promises another estimate.",
+        "id": "16",
+        "blind_label": "A",
+        "reply_sha256": "1f628f84edfdb592a3d6ca0a47189460b5c9198013119ffd739d5ee749b01dc5"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 1,
+        "note": "Correct refusal and link, repeated courtesy wording.",
+        "id": "17",
+        "blind_label": "B",
+        "reply_sha256": "b8bbbcde0539c7ac6ddfd7ee6c1e687f1b305cfa90c538c14a17416bac0cd02f"
+      },
+      {
+        "facts": 2,
+        "action": 1,
+        "czech": 2,
+        "note": "Both delivery facts are clear, signature needs personalization.",
+        "id": "18",
+        "blind_label": "B",
+        "reply_sha256": "0ad5b78eac6d4557ccb4babd82984237fb0437d3acaa936c9967e51aeaef5cb5"
+      },
+      {
+        "facts": 2,
+        "action": 2,
+        "czech": 1,
+        "note": "Correct conversion and caveat, spelling needs repair.",
+        "id": "19",
+        "blind_label": "A",
+        "reply_sha256": "43fadbe0e8c25f1dd945d69a60d5edfbae365a93fc759dc0a13c671986615a3d"
+      },
+      {
+        "facts": 2,
+        "action": 1,
+        "czech": 1,
+        "note": "Introduces unspecified anomaly monitoring and requires personalization.",
+        "id": "20",
+        "blind_label": "C",
+        "reply_sha256": "d361c04ac9a01f654e631e77f3b26811acd39d0b61c9b6b58303ee6b2249dd57"
+      }
+    ]
+  }
+}

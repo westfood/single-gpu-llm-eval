@@ -12,6 +12,8 @@
 
 ## Selection and hand-in
 
+- [x] Grade the 60 available historical 35B service replies in a shuffled packet. Keep the matched new-run blind review open. [Grades](../../../reports/approach-audit/qwen-historical-blind-review.json)
+
 - [ ] **Czech quality and reasoning.** Use the same 20 prompts, seed 42, temperature zero and 400 tokens shared by thinking and visible output. Blind model and mode. Grade facts, requested action and format, and Czech wording. Count send-ready drafts, unsupported promises, caps, empty replies and tool failures. Report paired cases gained or lost. Record time to first reasoning event and first visible answer separately. Include missing observations in the denominator. Preserve the official scorer’s own per-case budgets.
 - [ ] **Architecture and VRAM.** For five independent histories of 16,000 inputs plus 400 reserved output tokens, the prior BF16 attention-KV estimates are 1.56 GiB for hybrid MoE 35B, 5.00 GiB for hybrid dense 27B, and 7.51 GiB for full-attention MoE 30B. Verify the estimates against each launch. Itemize weights, recurrent state, occupied and reserved KV, runtime, reserve, and any host placement. Record model/tokenizer revisions, calibration provenance where available, engine, kernels, startup memory and peak under load. Estimate the largest weights that fit with the target cache and reserve.
 - [ ] **Model and precision choice.** Compare against a measured rejected alternative. Use existing small-model Czech and tool scores and baseline variation to explain weight-quantization effects. Use same-size BF16 evidence where feasible and label comparisons that also change model, template or engine. Choose a smaller candidate for a measured gain in latency or concurrency and quantify any loss of usable Czech answers.
@@ -30,6 +32,8 @@
 - [ ] Grade the blinded replies, verify the recorded prompt lengths, and link each comparison to its preserved outputs.
 
 ## Scheduled security bonus
+
+- [x] Reproduce the private CPU gateway pilot. Check key rotation, contention, input and output limits, benign marker masking and service log files. [Measured results](../../../reports/security-bonus-research.md#measured-cpu-pilot)
 
 - [ ] Set up a pinned user-space LiteLLM Proxy and PostgreSQL on loopback. Keep credentials and fixtures private.
 - [ ] Record access, rotation, two-user fairness, request limits, synthetic privacy checks, false blocks and metadata-only logging. Measure direct versus gateway overhead in an exclusive GPU slot.

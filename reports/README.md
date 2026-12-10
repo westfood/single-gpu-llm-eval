@@ -2,7 +2,11 @@
 
 **Assignment 1 (Úloha 1 · Provoz modelu)** is on page 1. It covers the API check, reproducible launch, model and precision choice, and calculated versus measured VRAM. Up to 20 agents is the memory-sizing target. **Assignment 2** measures one chat user and 1, 5, 10 and 20 agent sessions on pages 2–3. [Read the assignment report](report.pdf) · [Launch parameters](../scripts/serve.sh)
 
-**Qwen3.6-35B-A3B with four-bit expert weights and a BF16 KV cache is our current choice for responsive Czech agents** at up to 1,536 tested starting tokens each with 20 simultaneous cold starts. The [December 7 hand-in](https://github.com/westfood/single-gpu-llm-eval/blob/5a7d89d385577448b136eed714cde2e3f94cdfb3/reports/report.pdf) documents Qwen2.5-1.5B on the supplied workloads. The [35B measurements](hybrid/comparison.md) cover independent Czech histories and tool use. The [approach comparison](pdf/l40s-approach-comparison.pdf) and [all 44 approach reports](pdf/l40s-all-approach-reports.pdf) cover the wider evaluation.
+**For the planned Czech service, prefer answer quality at one and five active sessions and measure 20 as a peak.** Qwen3.6-35B-A3B with four-bit expert weights and a BF16 KV cache is the preferred agent candidate. At five agents with independent 16,000-token histories it completed 15/15 jobs. Cold p95 was 4.82 s and follow-up p95 was 0.38 s. The shuffled review of historical Czech customer replies found 7/20 ready to send for Qwen3.6 thinking off and 5/20 each for Qwen4 off and low. [One- and five-agent evidence](../eval-outputs/published/czech-agents/comparison.md) · [Unloaded quality](qwen-followup.md)
+
+The [December 7 hand-in](https://github.com/westfood/single-gpu-llm-eval/blob/5a7d89d385577448b136eed714cde2e3f94cdfb3/reports/report.pdf) documents Qwen2.5-1.5B on the supplied workloads. The [35B measurements](hybrid/comparison.md) cover independent Czech histories and tool use. The [approach comparison](pdf/l40s-approach-comparison.pdf) and [all 44 approach reports](pdf/l40s-all-approach-reports.pdf) cover the wider evaluation.
+
+The [35B suite breakdown and Czech review](qwen-35b-test-suite.md), [per-context decisions](../eval-outputs/published/czech-agents/comparison.md#decision-by-starting-context), and [gateway pilot](security-bonus-research.md#measured-cpu-pilot) contain the latest replayed and measured evidence. The [runbook](../openspec/changes/evaluate-hybrid-moe-on-l40s/runbook.md) gives the commands for the scheduled comparison.
 
 ## What the capacity figures mean
 

@@ -58,6 +58,7 @@ def complete(payload, session, step):
     )
     parts, calls = [], {}
     first = last = None
+    first_reasoning = None
     gaps = [] if os.environ.get("EVAL_STREAM_GAPS") == "1" else None
     finished = None
     done = False
@@ -80,6 +81,8 @@ def complete(payload, session, step):
                         record[field] = usage[key]
                 for choice in chunk.get("choices", []):
                     delta = choice.get("delta") or {}
+                    if first_reasoning is None and (delta.get("reasoning") or delta.get("reasoning_content")):
+                        first_reasoning = time.monotonic() - start
                     content = delta.get("content") or ""
                     parts.append(content)
                     kind = "content" if content else None
@@ -123,6 +126,7 @@ def complete(payload, session, step):
     record.update(
         duration=elapsed,
         end=record["start"] + elapsed,
+        first_reasoning_s=first_reasoning,
         ttft=None if first is None else first - start,
         decode=None if first is None else last - first,
     )

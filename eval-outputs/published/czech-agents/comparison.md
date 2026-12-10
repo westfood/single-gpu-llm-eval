@@ -10,7 +10,24 @@ The highest qualifying loaded mean was 96.13% on 35b-bf16kv at 1,536 tokens. The
 
 The highest offered concurrency with every task correct and uncapped across three repeats was 5 on 35b-bf16kv at 16,000 starting tokens.
 
-The first call submits an independently seeded Czech archive sized with the native chat template. Its API usage must equal the tier exactly. Five linked log lookups and a ticket lookup follow. History grows through the remaining eleven requests. Every repetition starts with a fresh cache salt. All figures below are measured on the L40S.
+## Decision by starting context
+
+| Input per agent | Best loaded quality at 20 within both speed targets | Fastest at 20 passing loaded quality (correct jobs/min) | Highest tested load with every job correct and uncapped |
+|---:|---|---|---|
+| 1,024 | No verified qualifier | No verified qualifier | No verified qualifier |
+| 1,536 | 35b-bf16kv (96.13%) | 35b-bf16kv (35.15) | No verified qualifier |
+| 1,792 | No verified qualifier | No verified qualifier | No verified qualifier |
+| 2,048 | No verified qualifier | No verified qualifier | No verified qualifier |
+| 4,096 | No verified qualifier | No verified qualifier | No verified qualifier |
+| 4,608 | 1.5b-bf16 (72.48%) | 1.5b-bf16 (0.00) | No verified qualifier |
+| 4,864 | No verified qualifier | No verified qualifier | No verified qualifier |
+| 5,120 | No verified qualifier | No verified qualifier | No verified qualifier |
+| 6,144 | No verified qualifier | No verified qualifier | No verified qualifier |
+| 8,192 | No verified qualifier | No verified qualifier | 1 (35b-bf16kv) |
+| 16,000 | No verified qualifier | 35b-bf16kv (19.95) | 5 (35b-bf16kv) |
+| 26,000 | No verified qualifier | No verified qualifier | 1 (35b-bf16kv) |
+
+The first call submits an independently seeded Czech archive sized with the native chat template. Its API usage must equal the tier exactly. Five linked log lookups and a ticket lookup follow. History grows through the remaining eleven requests. Each repetition isolates the cold start using the engine’s cache reset or a fresh cache salt. All figures below are measured on the L40S.
 
 | Model and cache | Input per agent | Agents | Repeats | Cold p95 s | Follow-up p95 s | Cold slowest tok/s | Follow-up slowest tok/s | Correct / tasks | Correct uncapped | Correct/min |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|

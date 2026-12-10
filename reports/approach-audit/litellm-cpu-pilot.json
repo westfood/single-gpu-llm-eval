@@ -1,0 +1,48 @@
+{
+  "missing_key": 401,
+  "invalid_key": 401,
+  "backend_without_credential": 401,
+  "valid_key": 200,
+  "default_output_limit": 400,
+  "excess_output_limit": 400,
+  "streaming": 400,
+  "oversize_body": 413,
+  "input_marker_reached_backend": false,
+  "input_fixture_returned_marker": false,
+  "input_status": 200,
+  "output_fixture_returned_marker": false,
+  "output_status": 200,
+  "tool_status": 200,
+  "tool_returned_marker": false,
+  "reason_status": 403,
+  "reason_returned_marker": false,
+  "at_output_limit": 200,
+  "above_completion_limit": 400,
+  "ordinary_czech_status": 200,
+  "burst_repeats": 3,
+  "b_during_burst_p95_seconds": 1.0879017499973997,
+  "fairness_all_repeats": true,
+  "offered_a": 20,
+  "a_status_counts": {
+    "200": 2,
+    "429": 18
+  },
+  "b_during_burst_status": 200,
+  "b_during_burst_seconds": 1.065824958961457,
+  "a_after_burst": 200,
+  "rpm_boundary": [
+    200,
+    429
+  ],
+  "replacement_key": 200,
+  "revoked_key": 401,
+  "fixture": "CPU synthetic upstream",
+  "sensitive_values_in_inspected_logs": 0,
+  "sensitive_values_in_spend_and_error_tables": 0,
+  "failed_checks": [],
+  "before_full_response_check": {
+    "tool_returned_marker": false,
+    "reason_returned_marker": true,
+    "reason_status": 200
+  }
+}

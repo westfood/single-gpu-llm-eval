@@ -17,6 +17,18 @@ All three models recovered every planted value at the two nominal retrieval leng
 
 Beyond these 320 cases, the [Czech client-reply review](qwen-followup.md#czech-customer-replies) assesses factual fidelity, action and Czech wording. The [six-step agent runs](../eval-outputs/published/czech-agents/comparison.md) measure whole jobs, first visible output on fresh histories and follow-ups, and slowest-user speed.
 
+## Supplemental blind review of 60 saved Czech replies
+
+One AI reviewer assessed the existing Qwen3.6 AWQ BF16-cache deployment with thinking off (8,192 scheduled tokens), and Qwen4 off and low on their original single-request configuration. Model and mode were concealed per case until grading was complete. The reviewer had previously seen aggregate scores and selected examples. All three groups used the same 20 prompts and 400-token cap. A ready-to-send reply needed full marks in all three dimensions, including the requested format. An unfilled signature placeholder required editing.
+
+| Deployment | Ready to send | Facts / 40 | Action and format / 40 | Czech wording / 40 |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen3.6 thinking off | 7/20 | 33 | 29 | 30 |
+| Qwen4 off | 5/20 | 30 | 25 | 23 |
+| Qwen4 low | 5/20 | 26 | 24 | 23 |
+
+All three correctly stated how many devices remained offline. In the pricing dispute, none produced a send-ready response. Qwen4 off promised an unauthorized discount and deadline. This is supplementary judgment on a small sample. The matched runs on the scheduled configurations will supply the representative-load timings and new replies. [Case grades and reply hashes](approach-audit/qwen-historical-blind-review.json)
+
 ## Czech
 
 [Full inputs and scoring fixtures](../test-suites/assignment/bundle/data/cs_50.jsonl).

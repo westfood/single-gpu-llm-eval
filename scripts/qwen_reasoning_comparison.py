@@ -122,8 +122,8 @@ def evaluate_qwen4():
 
 
 def replay_score(score):
-    subprocess.run([str(BUNDLE / ".venv/bin/python"), str(ROOT / "assignment-backfill/scripts/replay.py"),
-                    str(BUNDLE), str(score)], check=True)
+    subprocess.run([str(BUNDLE / ".venv/bin/python"), str(Path(__file__).with_name("replay.py")),
+                    "--record-ifeval-variation", str(BUNDLE), str(score)], check=True)
 
 
 def evaluate(key):

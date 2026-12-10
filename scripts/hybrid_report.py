@@ -125,6 +125,7 @@ def build(root, references):
                 "tier": tier,
                 "n": n,
                 "repeats": len(group),
+                "verified_repeats": verified,
                 "cold_p95": worst("cold", "ttft_p95", max),
                 "warm_p95": worst("followup", "ttft_p95", max),
                 "cold_tps": worst("cold", "slowest_tps", min),
@@ -230,7 +231,7 @@ def render(root, dest, refs):
                 f"The highest qualifying loaded mean was {best['loaded_quality']:.2f}% on {best['model']} at {best['tier']:,} tokens. The fastest qualifying point delivered {fastest['correct_per_min']:.2f} correct tasks/minute on {fastest['model']} at {fastest['tier']:,}.",
             ]
         )
-    reliable = [r for r in table if r["repeats"] == 3 and r["uncapped"] == r["tasks"]]
+    reliable = [r for r in table if r["verified_repeats"] and r["uncapped"] == r["tasks"]]
     if reliable:
         r = max(reliable, key=lambda r: (r["n"], r["tier"]))
         report.extend(
@@ -239,9 +240,22 @@ def render(root, dest, refs):
                 f"The highest offered concurrency with every task correct and uncapped across three repeats was {r['n']} on {r['model']} at {r['tier']:,} starting tokens.",
             ]
         )
+    report.extend(["", "## Decision by starting context", "",
+                   "| Input per agent | Best loaded quality at 20 within both speed targets | Fastest at 20 passing loaded quality (correct jobs/min) | Highest tested load with every job correct and uncapped |",
+                   "|---:|---|---|---|"])
+    for tier in sorted({r["tier"] for r in table}):
+        matched = [r for r in table if r["tier"] == tier and r["verified_repeats"]]
+        scored = [r for r in matched if r["n"] == 20 and r["loaded_quality"] is not None]
+        best = max((r for r in scored if r["timing"]), key=lambda r: r["loaded_quality"], default=None)
+        fastest = max(scored, key=lambda r: r["correct_per_min"], default=None)
+        complete = max((r for r in matched if r["uncapped"] == r["tasks"]), key=lambda r: r["n"], default=None)
+        best_label = f"{best['model']} ({best['loaded_quality']:.2f}%)" if best else "No verified qualifier"
+        speed_label = f"{fastest['model']} ({fastest['correct_per_min']:.2f})" if fastest else "No verified qualifier"
+        capacity_label = f"{complete['n']} ({complete['model']})" if complete else "No verified qualifier"
+        report.append(f"| {tier:,} | {best_label} | {speed_label} | {capacity_label} |")
     report += [
         "",
-        "The first call submits an independently seeded Czech archive sized with the native chat template. Its API usage must equal the tier exactly. Five linked log lookups and a ticket lookup follow. History grows through the remaining eleven requests. Every repetition starts with a fresh cache salt. All figures below are measured on the L40S.",
+        "The first call submits an independently seeded Czech archive sized with the native chat template. Its API usage must equal the tier exactly. Five linked log lookups and a ticket lookup follow. History grows through the remaining eleven requests. Each repetition isolates the cold start using the engine’s cache reset or a fresh cache salt. All figures below are measured on the L40S.",
         "",
         "| Model and cache | Input per agent | Agents | Repeats | Cold p95 s | Follow-up p95 s | Cold slowest tok/s | Follow-up slowest tok/s | Correct / tasks | Correct uncapped | Correct/min |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
