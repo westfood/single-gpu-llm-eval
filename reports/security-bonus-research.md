@@ -4,13 +4,19 @@
 
 ## Measured CPU pilot
 
-LiteLLM 1.113.1 and PostgreSQL served a private loopback test backend. In each of three synchronized bursts, one key offered 20 requests and a second key offered one. The first key received two successes and 18 HTTP 429 responses in every burst. The second key succeeded each time, with p95 **1.088 s** including a deliberate one-second backend delay. The original key regained access after the burst. A one-request-per-minute key returned 200 then 429.
+LiteLLM 1.113.1 and PostgreSQL ran on loopback with one proxy worker and an authenticated synthetic backend. Each result below uses benign fixtures. [Measured outcomes](approach-audit/litellm-cpu-pilot.json) · [Paired-rehearsal counts](approach-audit/gateway-pairing-rehearsal.json) · [Run the pilot](../infra/gateway/README.md)
 
-Missing, invalid and revoked keys received 401. The replacement key worked. The protected chat route supplied a 400-token default, accepted a request for 400, rejected 401 and streaming with HTTP 400, and rejected an oversized parsed chat input with HTTP 413. LiteLLM masked a benign input marker before it reached the fixture backend and an output marker before returning the buffered reply. A normal Czech support message passed. The first field-coverage test found the marker in a reasoning field. A final check now examines the whole buffered response. Repeating the test returned HTTP 403 for that case, and the tool-argument fixture returned no marker. No planted value or issued key appeared in the inspected gateway/PostgreSQL log files or the spend and error tables.
-
-These observations cover the synthetic cases on one worker. A subsequent run closed a client connection after its buffered request reached the synthetic backend. As soon as that backend handler finished, the same key submitted two simultaneous requests. Both returned HTTP 200, demonstrating recovery of its two-slot allowance in this test. The pilot did not measure cancellation of in-flight GPU work. Official security fixtures and overhead with live L40S inference still require evidence. The literal-marker checks cover the tested input, text, tool-argument and reasoning cases. The direct 401 was measured on the synthetic backend. The L40S backend will need its own credential for the protected trial. [Run the pilot](../infra/gateway/README.md) · [Measured outcomes](approach-audit/litellm-cpu-pilot.json)
-
-The paired overhead harness completed a CPU rehearsal with the same 20 Czech cases, an authenticated synthetic upstream, one warm-up per route and the real LiteLLM proxy. Both routes required a credential. All 20 response-hash pairs matched the fixture's constant reply. This verifies request pairing and key handling. GPU overhead remains pending in the exclusive slot after the selected assignment run. [Measurement procedure](../infra/gateway/README.md)
+| Assignment expectation | Evidence | Coverage |
+| --- | --- | --- |
+| Access and key rotation | Missing, invalid and revoked keys received HTTP 401. Valid and replacement keys succeeded. The synthetic backend returned 401 without its service credential. | CPU fixture |
+| Isolation under contention | In each of three bursts, key A submitted 20 calls. Two succeeded and 18 received 429. Key B succeeded in all three bursts, with p95 1.088 s including a deliberate one-second backend delay. | Two keys, one worker |
+| Rate limit and recovery | The one-request-per-minute key received 200 then 429. After a client disconnected and its synthetic backend handler finished, both subsequent simultaneous requests with that key succeeded. | CPU fixture; GPU cancellation unmeasured |
+| Input and output limits | An omitted output limit became 400 tokens. The gateway accepted 400 and returned HTTP 400 for 401 tokens under either supported limit parameter. Oversized parsed input received 413 and a streaming request received 400. | Buffered chat route |
+| Input and output privacy | The planted marker was absent from the upstream input, visible output and returned tool arguments. An early run exposed it in a reasoning field. After adding a whole-response check, that case received 403. | Literal marker in tested fields |
+| Ordinary Czech traffic | The single control prompt succeeded. In a separate rehearsal, all 20 Czech customer prompts passed the gateway and each output hash matched the direct route. The upstream returned a constant fixture reply. | 0/20 observed false blocks on these inputs; model-output false blocks unmeasured |
+| Log privacy | No planted values or issued keys were found in the inspected proxy/PostgreSQL files or spend and error tables. | Inspected CPU records |
+| Official fixtures | The supplied bundle lacks the dedicated security fixture suite and dummy-secret system prompt. | Official cases untested |
+| L40S inference overhead | Direct and gateway paths are queued after the selected assignment run. | Live latency and backend authentication pending |
 
 ## Why this tool
 

@@ -1,0 +1,11 @@
+{
+  "coverage": "synthetic CPU backend, one local proxy worker",
+  "case_set": "scenarios/czech-client.jsonl",
+  "paired_cases": 20,
+  "clean_gateway_replies": 20,
+  "identical_reply_hash_pairs": 20,
+  "missing_credential_status": {
+    "direct": 401,
+    "gateway": 401
+  }
+}
