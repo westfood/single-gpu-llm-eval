@@ -3,6 +3,11 @@
 set -euo pipefail
 umask 077
 here=$(cd "$(dirname "$0")" && pwd)
+gateway="${EVAL_STATE:-"$here/../../.eval-state"}/gateway"
+if [[ -x $gateway/venv/bin/litellm ]]; then
+  export VIRTUAL_ENV="$gateway/venv"
+  export PATH="$VIRTUAL_ENV/bin:$gateway/postgres/bin:$PATH"
+fi
 if [[ $# -eq 0 ]]; then
   mode=fixture
 elif [[ $# -eq 2 && $1 == --measure && -f $2 ]]; then

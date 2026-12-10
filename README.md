@@ -13,13 +13,13 @@ mise trust
 mise install
 ```
 
-Set the host under `[gpu]` in [infra/host.ini](infra/host.ini) to your SSH alias. If you already use `gpu-eval`, the file is ready to use. Then run:
+Set the host under `[gpu]` in [infra/host.ini](infra/host.ini) to your SSH alias. If you already use `gpu-eval`, the file is ready to use. Prepare the server from your laptop.
 
 ```bash
 ./infra/provision prepare
 ```
 
-**Prepare** checks the server prerequisites, checks out your local Git revision on the server, verifies the suite inputs, and installs the pinned runtimes and model weights under your account without sudo. **Preflight** runs just the prerequisite checks. Use `./infra/provision preflight` when you want to check a host before committing to the downloads. Prepare already includes those checks.
+**Prepare** checks the server prerequisites, checks out your local Git revision on the server, verifies the suite inputs, and installs the model weights, serving runtimes, and the Assignment 3 LiteLLM gateway with private PostgreSQL under your account. The model uses the GPU. The gateway and its database use the same host’s CPU and RAM. Setup runs without sudo. **Preflight** runs just the prerequisite checks. Use `./infra/provision preflight` when you want to check a host before committing to the downloads. Prepare already includes those checks.
 
 ## Reproduce an evaluation
 
@@ -38,6 +38,14 @@ ssh gpu-eval 'cd ~/single-gpu-llm-eval && ./eval run czech-agents hybrid-01 --re
 Each command writes raw data to `eval-outputs/<suite>/<run-id>/measurements/` and a generated report to the adjacent `report/` directory on the server. Use fresh run IDs for another measurement. [Copy a report to your laptop](infra/README.md#5-read-the-report)
 
 To verify the exact submitted figures, extract the original hand-in archive and run `python3 -B source/scripts/validate_delivery.py .` from its extracted root. This uses the saved measurements and requires no GPU. [Hand-in replay instructions](test-suites/assignment/original-hand-in.md#package-and-validate-the-submission)
+
+To repeat the Assignment 3 security checks, run the CPU gateway pilot after the inference benchmarks. It starts private loopback services, prints the results as JSON and shuts the services down.
+
+```bash
+ssh gpu-eval 'cd ~/single-gpu-llm-eval && bash infra/gateway/run-pilot.sh'
+```
+
+[Gateway setup and live inference overhead measurement](infra/gateway/README.md)
 
 ## Reports and evidence
 
