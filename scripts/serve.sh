@@ -42,6 +42,9 @@ case "${EVAL_FAMILY:-qwen}" in
       *) echo "EVAL_ENABLE_THINKING must be 0 or 1" >&2; exit 2 ;;
     esac
     extra+=(--reasoning-parser qwen3 --language-model-only --default-chat-template-kwargs "$thinking")
+    if [[ ${EVAL_THINKING_BUDGET_CONTROL:-0} == 1 ]]; then
+      extra+=(--reasoning-config '{"reasoning_start_str":"<think>","reasoning_end_str":"</think>"}')
+    fi
     ;;
   qwen38-low)
     parser=qwen3_coder

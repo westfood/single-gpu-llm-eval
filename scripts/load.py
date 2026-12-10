@@ -56,6 +56,11 @@ def complete(payload, session, step):
         output_tokens=None,
         first_tokens=None,
     )
+    measure_reasoning = payload.get("return_token_ids") and "EVAL_THINKING_END_TOKEN_ID" in os.environ
+    if measure_reasoning:
+        end_id = int(os.environ["EVAL_THINKING_END_TOKEN_ID"])
+        in_reasoning = payload["chat_template_kwargs"]["enable_thinking"]
+        reasoning_count = generated_ids = 0
     parts, calls = [], {}
     first = last = None
     first_reasoning = None
@@ -80,6 +85,15 @@ def complete(payload, session, step):
                     if key in usage:
                         record[field] = usage[key]
                 for choice in chunk.get("choices", []):
+                    if measure_reasoning:
+                        ids = choice.get("token_ids") or []
+                        generated_ids += len(ids)
+                        if in_reasoning:
+                            if end_id in ids:
+                                reasoning_count += ids.index(end_id)
+                                in_reasoning = False
+                            else:
+                                reasoning_count += len(ids)
                     delta = choice.get("delta") or {}
                     if first_reasoning is None and (delta.get("reasoning") or delta.get("reasoning_content")):
                         first_reasoning = time.monotonic() - start
@@ -120,6 +134,9 @@ def complete(payload, session, step):
         record.update(status="rejected", http=error.code)
     except (OSError, ValueError, KeyError) as error:
         record.update(status="error", error=type(error).__name__)
+    if measure_reasoning:
+        record.update(reasoning_tokens=reasoning_count if generated_ids else None,
+                      streamed_token_ids=generated_ids, reasoning_block_open_at_finish=in_reasoning)
     elapsed = time.monotonic() - start
     if gaps is not None:
         record["output_event_gaps_s"] = gaps

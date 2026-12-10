@@ -73,7 +73,7 @@ def check_call(msg, name, args):
 LOG_QUESTION = 'Získej další úsek provozních logů pro všechny služby. Zavolej get_logs s jediným argumentem service="*".'
 
 
-def session(case, ticket, slot, cap, schema, salt, directory, scheduled=None, initial=None):
+def session(case, ticket, slot, cap, schema, salt, directory, scheduled=None, initial=None, *, request_options=None):
     history = list(initial) if initial else [{"role": "system", "content": case["system"]}]
     tools = case["tools"] + ticket["tools"]
     answers = []
@@ -88,6 +88,7 @@ def session(case, ticket, slot, cap, schema, salt, directory, scheduled=None, in
             seed=42,
             max_tokens=cap,
             cache_salt=salt,
+            **(request_options or {}),
             **extra,
         )
         rec, msg = complete(payload, slot, step)
