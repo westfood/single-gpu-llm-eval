@@ -37,8 +37,10 @@ def package(repo, run, bundle, report, dest, working_tree=False, supplements=Fal
                 "method.json",
                 "overlap.json",
                 "chat-inputs.jsonl",
+                "checkpoint.json", "model-config.json", "configuration.json",
+                "selection.json", "loaded-gate.json", "driver-packages.json",
             }
-            or path.name.endswith("-smoke.json")
+            or path.name.endswith(("-smoke.json", "-launch.json"))
         ):
             files.append((path, "measurements/" + path.name))
         if (
@@ -73,6 +75,21 @@ def package(repo, run, bundle, report, dest, working_tree=False, supplements=Fal
         files.append((bundle / name, "scenarios/" + name))
     for name in ("report.pdf", "report.html", "review.md", "recomputed.json"):
         files.append((report / name, name))
+    if (report / "deployment.json").is_file():
+        metadata = json.loads((report / "deployment.json").read_text())
+        if metadata["reference"]:
+            raise ValueError("A partial reference cannot be packaged as a finalist hand-in")
+        from finalist_delivery import build
+        _, replayed = build(run, reference=False)
+        if metadata != json.loads(json.dumps(replayed)):
+            raise ValueError("Deployment report differs from the measured configuration")
+        notes = json.loads((report / "report-notes.json").read_text())
+        if not all(notes.get(k) for k in ("model_choice", "vram", "bottleneck", "scale")):
+            raise ValueError("Complete the finalist review before packaging")
+        files.append((report / "report-notes.json", "report-notes.json"))
+        files.append((report / "deployment.json", "deployment.json"))
+        if (report / "memory-log.json").is_file():
+            files.append((report / "memory-log.json", "measurements/memory-log.json"))
     # Completion marker is required by the same recomputation code inside the archive.
     files.append((run / "full-load.done", "measurements/full-load.done"))
     validation = run / "validation"

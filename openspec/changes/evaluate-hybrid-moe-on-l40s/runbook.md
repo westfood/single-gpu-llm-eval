@@ -30,6 +30,25 @@ bash "$supervisor" python3 "$work/scripts/qwen_finalist.py" assignment 27b-awq-l
 
 Compute the context table from raw streams with `python3 scripts/hybrid_report.py REASONING_COMPARISON OUTPUT BASELINE_REFERENCE_DIRECTORY`. The selection report uses each finalist’s own unloaded scores for the precision comparison and the historical assignment reference for cross-deployment comparisons. The assignment stage records the three tuning changes, selected profile, natural and controlled Czech chat, linked tool-result histories at 1/5/10/20, loaded quality, and scorer overlap under `assignment/<deployment>/`. The [checklist](tasks.md) covers the report, VRAM reconciliation and hand-in.
 
+## Produce and check the selected assignment report
+
+The assignment runner renders tables under `assignment/<deployment>/report/` after the selected launch finishes loaded scoring. For the hand-in, collect the run, review the trade-offs against the raw data, and save four paragraphs in a JSON object with the keys `model_choice`, `vram`, `bottleneck` and `scale`. Include the rejected alternative, target-context budget, first failing load, path to 20 and design for 100. Use the same reviewed file to regenerate the archive. From a clean source checkout, with `run` and `notes` pointing to the collected directory and reviewed JSON:
+
+```sh
+python3 scripts/finalist_delivery.py "$run" "$run/report" --notes "$notes"
+bash scripts/print-report.sh "$run/report"
+python3 scripts/package.py . "$run" test-suites/assignment/bundle "$run/report" "$run/hand-in.tar.gz"
+check=$(mktemp -d)
+tar -xzf "$run/hand-in.tar.gz" -C "$check"
+(cd "$check" && shasum -a 256 -c SHA256SUMS)
+python3 "$check/source/scripts/finalist_delivery.py" "$check/measurements" "$check/replay" --notes "$check/report-notes.json"
+diff "$check/recomputed.json" "$check/replay/recomputed.json"
+diff "$check/deployment.json" "$check/replay/deployment.json"
+diff "$check/report.html" "$check/replay/report.html"
+```
+
+The [14B reference](../../../eval-outputs/published/assignment/qwen-14b-fp8-reference/) demonstrates a partial run. Its standalone data can be replayed independently while concurrent scoring continues.
+
 # Running the 35B comparison
 
 The runner uses the existing evaluation installation, the private assignment bundle, one L40S, and the same three assignment reference scorer files as the dense comparison. The review endpoint and the dense sweep already share an exclusive GPU supervisor. Run one deployment at a time in its assigned slot. The commands below assume the repository scripts have been copied to `$HOME/llm-eval/hybrid/scripts` on that host.

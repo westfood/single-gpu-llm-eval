@@ -12,7 +12,6 @@ from pathlib import Path
 
 root = Path(os.environ.get("EVAL_ROOT", Path.home() / "llm-eval"))
 weights = Path(os.environ.get("EVAL_WEIGHTS", root / "runtime/weights"))
-cfg = json.loads((weights / "config.json").read_text())
 
 
 def tensor_bytes():
@@ -32,15 +31,6 @@ def tensor_bytes():
             if k != "__metadata__"
         )
     return size
-
-
-kv_bytes = (
-    2
-    * cfg["num_hidden_layers"]
-    * cfg["num_key_value_heads"]
-    * (cfg["hidden_size"] // cfg["num_attention_heads"])
-    * 2
-)
 
 
 def packages():
@@ -82,6 +72,14 @@ if __name__ == "__main__":
     if "--packages" in sys.argv:
         print(json.dumps(packages(), indent=2))
     else:
+        cfg = json.loads((weights / "config.json").read_text())
+        kv_bytes = (
+            2
+            * cfg["num_hidden_layers"]
+            * cfg["num_key_value_heads"]
+            * (cfg["hidden_size"] // cfg["num_attention_heads"])
+            * 2
+        )
         gpu = (
             subprocess.check_output(
                 [

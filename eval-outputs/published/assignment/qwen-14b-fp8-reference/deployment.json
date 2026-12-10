@@ -1,0 +1,26 @@
+{
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+  "deployment": "qwen-fp8",
+  "profile": "prefix",
+  "reference": true,
+  "weight_format": "fp8",
+  "tool_ok": true,
+  "final_ok": true,
+  "memory": {
+    "total_gib": 44.98828125,
+    "peak_gib": 41.1669921875,
+    "weights_gib": 15.2645,
+    "cache_gib": 22.73,
+    "engine_cache_tokens": 124128.0,
+    "free_at_peak_gib": 3.8212890625,
+    "residual_at_peak_gib": 3.1724921875000014,
+    "attention_bytes_per_token": 196608,
+    "attention_gib_at_16400": {
+      "1": 3.0029296875,
+      "5": 15.0146484375,
+      "10": 30.029296875,
+      "20": 60.05859375
+    }
+  }
+}

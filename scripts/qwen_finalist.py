@@ -2,13 +2,16 @@
 import argparse
 import json
 import os
+import shutil
+import subprocess
+import sys
 from contextlib import contextmanager
 from pathlib import Path
 
 from experiment import PROFILES, loaded_quality, measure, measure_profile_a, quality, save, serving
 from hybrid_bench import histories
 from hybrid_compare import loaded_score
-from load import smoke
+from load import BUNDLE, smoke
 from quality import compare
 from qwen_reasoning_comparison import CHECKPOINTS, WORK, configuration, measure_contexts, replay_score
 
@@ -16,9 +19,10 @@ from qwen_reasoning_comparison import CHECKPOINTS, WORK, configuration, measure_
 @contextmanager
 def launcher(key, out, fp8_kv):
     if key.startswith("qwen4-"):
-        from qwen_followup import cpp_launch, gguf_files
+        from qwen_followup import WORK as previous, cpp_launch, gguf_files
 
         with gguf_files() as weights:
+            shutil.copyfile(previous / "gguf.json", out / "checkpoint.json")
             base = cpp_launch(weights, out, key.split("-")[-1])
 
             def cpp(profile):
@@ -61,6 +65,13 @@ def assignment(out, launch):
     os.environ["EVAL_LINKED_TOOL_RESULTS"] = "1"
     qdir = out / "quality"
     qdir.mkdir(exist_ok=True)
+    script = str(Path(__file__).with_name("inventory.py"))
+    scorer = BUNDLE / ".venv/bin/python"
+    runtime = Path(os.environ["EVAL_VLLM"]).with_name("python") if os.environ.get("EVAL_VLLM") else Path(sys.executable)
+    for name, python in [("scorer-packages.json", scorer), ("driver-packages.json", runtime)]:
+        save(out / name, json.loads(subprocess.check_output([str(python), script, "--packages"], text=True)))
+    save(out / "method.json", {"deployment": out.name, "profiles": list(PROFILES),
+                               "linked_tool_results": True, "offered_sessions": [1, 5, 10, 20]})
     refs = [qdir / f"baseline-{i}.json" for i in (1, 2, 3)]
     for profile in PROFILES:
         if (out / f"{profile}.done").exists():
@@ -98,6 +109,9 @@ def assignment(out, launch):
         loaded_quality(out, chosen)
         replay_score(qdir / "loaded20.json")
     save(out / "loaded-gate.json", compare(refs, qdir / "loaded20.json"))
+    (out / "full-load.done").touch()
+    from finalist_delivery import render
+    render(out, out / "report")
 
 
 def main():

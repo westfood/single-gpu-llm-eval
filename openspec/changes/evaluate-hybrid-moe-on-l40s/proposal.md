@@ -2,6 +2,8 @@
 
 Choose the model that gives the best usable Czech answers at one and five active sessions. Measure 20 as peak demand. Report the quality and context users give up, or the extra wait they accept, at each load.
 
+[Trade-offs named in the assignment and additional Czech-service decisions](../../../reports/assignment-tradeoffs.md)
+
 ## Scheduled comparisons
 
 | Order | Deployment | Decision |

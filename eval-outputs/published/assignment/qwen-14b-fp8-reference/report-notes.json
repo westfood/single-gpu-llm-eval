@@ -1,0 +1,4 @@
+{
+  "model_choice": "Qwen2.5-14B-Instruct was loaded from BF16 weights and quantized to FP8 by vLLM 0.10.2. Prefix caching was enabled and the attention cache used BF16. This run measures the 14B reference for the larger Qwen comparison.",
+  "bottleneck": "At 20 agents the recorded histories peaked at 24,422\u201324,900 input tokens per session. KV occupancy reached 98.81% and the queue reached 17 waiting requests. All 20 final recall checks passed, although nine turns hit the output cap. With five independent 16K inputs the KV estimate fits the allocated cache. With twenty it exceeds the entire card."
+}

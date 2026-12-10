@@ -25,7 +25,7 @@ def fmt(n, digits=2):
     return "n/a" if n is None else f"{n:.{digits}f}"
 
 
-def prepare(out):
+def performance(out):
     evidence = {}
     for path in sorted(out.iterdir()):
         if (
@@ -61,6 +61,11 @@ def prepare(out):
             lower: summarize(group) for lower, group in bins.items()
         }
         evidence[path.name] = perf
+    return evidence
+
+
+def prepare(out):
+    evidence = performance(out)
     qdir = out / "quality"
     refs = [qdir / f"baseline-{i}.json" for i in range(1, 4)]
     comparisons = {

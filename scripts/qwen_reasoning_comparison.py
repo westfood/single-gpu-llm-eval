@@ -49,6 +49,7 @@ def configuration(key, out, *, fp8_kv=False):
         if key.startswith("30b-"):
             env["EVAL_FAMILY"] = "qwen3-thinking"
         os.environ.update(env)
+        shutil.copyfile(path / "config.json", out / "model-config.json")
         save(out / "configuration.json", dict(profile=profile, environment=env, enable_thinking=True,
                                                weights=json.loads((path / "provenance.json").read_text())))
         yield ["bash", str(Path(__file__).with_name("serve.sh")), profile]

@@ -8,6 +8,8 @@ The [December 7 hand-in](https://github.com/westfood/single-gpu-llm-eval/blob/5a
 
 The [35B suite breakdown and Czech review](qwen-35b-test-suite.md), [per-context decisions](../eval-outputs/published/czech-agents/comparison.md#decision-by-starting-context), and [gateway pilot](security-bonus-research.md#measured-cpu-pilot) contain the latest replayed and measured evidence. The [runbook](../openspec/changes/evaluate-hybrid-moe-on-l40s/runbook.md) gives the commands for the scheduled comparison.
 
+[Assignment trade-offs, evidence and open comparisons](assignment-tradeoffs.md)
+
 ## What the capacity figures mean
 
 | Workload | Result in the 9 December 2026 snapshot |
@@ -24,6 +26,7 @@ The [35B suite breakdown and Czech review](qwen-35b-test-suite.md), [per-context
 | How does the delivery meet the assignment? | [Assignment report](report.pdf) · [HTML version](report.html) · [Requirement validation](assignment-validation.md) · [Five-minute review notes](review.md) |
 | How much VRAM do the two 35B deployments need for one user or twenty? | [Weight, cache, overhead and reserve calculations](qwen-35b-vram.md) |
 | How do context, concurrency and KV cache change what users experience? What do the tests measure? | [Static visual guide](pdf/l40s-serving-and-tests.pdf) · [Serving diagrams in HTML](visuals/l40s-serving.html) · [Test diagrams in HTML](visuals/serving-tests.html) |
+| How did the 14B FP8 reference handle chat and 10 or 20 agents? | [Standalone report](pdf/qwen-14b-fp8-reference.pdf) · [Raw measurements and reproduction](../eval-outputs/published/assignment/qwen-14b-fp8-reference/) |
 | How do the smaller Qwen baseline and 14B checkpoint compare? | [Checkpoint comparison](model-comparison.md) |
 | Which models write usable Czech client replies? | [Five-model comparison](czech-comparison/comparison.md) · [Method](czech-comparison/method.md) · [Blind review](czech-comparison/blind-review.md) · [Replies with reviewer notes](czech-comparison/reviewed-replies.md) |
 | How do serving settings and precision affect latency and quality? | [Inference tuning](inference-tuning.md) · [Quantization comparison](precision-followup.md) · [NVIDIA AWQ experiments](nvidia-awq.md) |
