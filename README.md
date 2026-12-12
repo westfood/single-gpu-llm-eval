@@ -1,5 +1,7 @@
 # Single-GPU language model evaluation
 
+The [35B assignment](test-suites/assignment-35b/README.md) runs the full protocol on Qwen3.6-35B-A3B AWQ. It measures its own three-run reference, the four concurrency levels for each setting, single-user chat and a separate quality test under sustained load. Use `./eval verify assignment-35b`, `./eval prepare assignment-35b` and `./eval run assignment-35b trial-01` on an idle GPU host. The original `assignment` suite and its published results describe the earlier 1.5B deployment.
+
 **Laptop requirements (macOS or Linux)** · [Git](https://git-scm.com/docs), [SSH](https://www.openssh.com/manual.html) and [mise](https://mise.jdx.dev/getting-started.html). You also need a regular SSH account on the GPU server with your public key authorized.
 
 ## Repository folders

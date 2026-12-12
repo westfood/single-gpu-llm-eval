@@ -85,25 +85,13 @@ def prepare(out):
 def scoring_overlap(out):
     overlap = read(out / "overlap.json")
     events = lines(out / "full-load/sessions.jsonl")
-    active = set()
-    begin, end = overlap["quality_start"], overlap["quality_end"]
-    times = sorted(events, key=lambda e: e["time"])
-    prev = begin
-    histogram = {}
-    for event in times:
-        timestamp = event["time"]
-        if timestamp > end:
-            break
-        if timestamp > begin:
-            histogram[len(active)] = histogram.get(len(active), 0) + timestamp - prev
-            prev = timestamp
-        if event["event"] == "start":
-            active.add(event["session"])
-        else:
-            active.discard(event["session"])
-    histogram[len(active)] = histogram.get(len(active), 0) + end - prev
-    overlap["seconds_by_active_sessions"] = histogram
-    return overlap
+    from cra_checks import verify_load, verify_window
+    recorded = verify_window(overlap, read(out / "quality/loaded20.json"))
+    rows = lines(out / "full-load/requests.jsonl")
+    # Both the driver's interval and CRA's independently recorded interval
+    # must pass. Report the higher-resolution driver timestamps.
+    verify_load(recorded, events, rows)
+    return verify_load(overlap, events, rows)
 
 
 def table(headers, rows):
@@ -329,7 +317,7 @@ def render(out, dest):
     load_gate = "passed" if q["loaded20"]["accepted"] else "failed"
     verdicts = {profile: decide(result, profile=profile) for profile in PROFILES}
     verdict = verdicts[chosen]
-    capacity = verdict["highest_capacity"] or "none"
+    capacity = verdict["highest_passing"] or "none"
     if "profile-a-200" in perf:
         page2 += "<h2>Profile A · one unloaded Czech chat user</h2>"
         chat_rows = []
@@ -373,7 +361,7 @@ def render(out, dest):
     page3 = "<h1>Assignment 2 · Capacity decision</h1>" + reference_table
     page3 += mdsec(
         f"Profile B capacity: M = {capacity} ({chosen})",
-        f"The targets are p95 first-token latency ≤ {verdict['limit_ttft_seconds']:g} s and ≥ {verdict['min_per_user_tps']:g} output tok/s for every user. The untuned baseline qualified at {verdicts['baseline']['highest_capacity'] or 'no tested level'} sessions. At 20 sessions the {chosen} profile measured {fmt(r['ttft_p95'])} s p95 first-token latency and {fmt(slowest, 1)} tok/s for its slowest session. It retrieved the target in {r['recall_pass']}/{r['sessions_attempted']} sessions, capped {caps} responses and recorded {failures} request failures. Loaded quality {load_gate} the gate.",
+        f"The targets are p95 first-token latency ≤ {verdict['limit_ttft_seconds']:g} s and ≥ {verdict['min_per_user_tps']:g} output tok/s for every user. The untuned baseline qualified at {verdicts['baseline']['highest_passing'] or 'no tested level'} sessions. At 20 sessions the {chosen} profile measured {fmt(r['ttft_p95'])} s p95 first-token latency and {fmt(slowest, 1)} tok/s for its slowest session. It retrieved the target in {r['recall_pass']}/{r['sessions_attempted']} sessions, capped {caps} responses and recorded {failures} request failures. Loaded quality {load_gate} the gate.",
     )
     capacity_rows = []
     for n, level in verdict["levels"].items():

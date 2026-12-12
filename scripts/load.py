@@ -260,16 +260,26 @@ def summarize(rows):
     complete_rows = [r for r in rows if r["status"] in ("stop", "tool_calls", "length")]
     ttft = [r["ttft"] for r in complete_rows if r["ttft"] is not None]
     span = max(r["end"] for r in rows) - min(r["start"] for r in rows)
+    # API usage includes any termination token. Time through stream completion
+    # so the numerator and denominator cover the same interval. A content
+    # event may carry multiple tokens. Never substitute event counts for usage.
     per_session = {}
+    timed_turns = 0
     for r in complete_rows:
-        if (
-            r["decode"]
-            and r["first_tokens"] is not None
-            and r["output_tokens"] is not None
-        ):
-            v = per_session.setdefault(r["session"], [0, 0])
-            v[0] += r["output_tokens"] - r["first_tokens"]
-            v[1] += r["decode"]
+        if (r["ttft"] is None or r["first_tokens"] is None
+                or r["output_tokens"] is None):
+            continue
+        # Legacy events may record only the decode interval.
+        elapsed = r["duration"] - r["ttft"] if "duration" in r else r["decode"]
+        if elapsed is None or elapsed <= 0 or not math.isfinite(elapsed):
+            continue
+        tokens = r["output_tokens"] - r["first_tokens"]
+        if tokens < 0:
+            raise ValueError("Completion usage decreased during streaming")
+        v = per_session.setdefault(r["session"], [0, 0])
+        v[0] += tokens
+        v[1] += elapsed
+        timed_turns += 1
     context_by_session = {}
     for row in complete_rows:
         prompt_tokens = row.get("prompt_tokens")
@@ -291,6 +301,7 @@ def summarize(rows):
             s: sum(r["status"] == s for r in rows)
             for s in sorted({r["status"] for r in rows})
         },
+        timed_turns=timed_turns,
         ttft_median=statistics.median(ttft) if ttft else None,
         ttft_p95=percentile(ttft, 0.95),
         session_decode_tps=rates,

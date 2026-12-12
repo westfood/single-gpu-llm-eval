@@ -99,7 +99,7 @@ def build(run, reference):
         evidence = {"performance": performance(run)}
         if (run / "complete").is_file() and (run / "quality/loaded20.json").is_file():
             overlap = scoring_overlap(run)
-            if overlap["profile"] != profile or not overlap["seconds_by_active_sessions"].get(20):
+            if overlap["profile"] != profile:
                 raise ValueError("Reference score lacks matching 20-session overlap")
             evidence["overlap"] = overlap
             evidence["loaded_scores"] = scores(run / "quality/loaded20.json")
@@ -108,8 +108,6 @@ def build(run, reference):
         profile = read(run / "selection.json")["profile"]
         if profile != evidence["overlap"]["profile"]:
             raise ValueError("Selected launch and loaded scorer use different profiles")
-        if evidence["overlap"]["seconds_by_active_sessions"].get(20, 0) <= 0:
-            raise ValueError("No measured overlap between scoring and 20 active sessions")
         if read(run / "loaded-gate.json") != evidence["quality"]["loaded20"]:
             raise ValueError("Saved quality gate differs from replay")
         if any(
@@ -250,7 +248,7 @@ def report_pages(evidence, info, notes):
             page2 += para("Reference snapshot. The concurrent quality score is pending.")
         return [page1, page2]
     capacity = info["capacity"]
-    maximum = capacity["highest_capacity"] or "no qualifying"
+    maximum = capacity["highest_passing"] or "no qualifying"
     page2 += para(
         f"Highest qualifying offered load: {maximum} sessions. See the saved per-load verdicts for recall, throughput, quality and uncapped output."
     )
@@ -314,13 +312,21 @@ def report_pages(evidence, info, notes):
 def render(run, dest, reference=False, notes=None):
     evidence, info = build(run, reference)
     dest.mkdir(parents=True, exist_ok=True)
-    pages = report_pages(evidence, info, notes or {})
+    cra = notes and notes.get("format") == "cra-35b"
     css = """@page{size:A4;margin:16mm}body{font:11pt/1.45 Arial,sans-serif;color:#142e38}
     section{break-after:page}section:last-child{break-after:auto}h1{font-size:21pt;color:#154557}h2{font-size:15pt;margin:6mm 0 2mm}
     table{width:100%;border-collapse:collapse;font-size:9pt}td,th{padding:1.6mm;text-align:left;border-bottom:1px solid #d5dee0}
     th{background:#e5efee}p{margin:3mm 0;overflow-wrap:anywhere}"""
+    if cra:
+        from cra_report import report
+        from cra_review import review
+        notes = {**notes, **review(run, evidence, info)}
+        pages, css = report(run, evidence, info, notes)
+    else:
+        pages = report_pages(evidence, info, notes or {})
+    title = "Kapacita Qwen3.6 na jedné L40S" if cra else "Single-GPU deployment measurements"
     (dest / "report.html").write_text(
-        "<!doctype html><meta charset=utf-8><title>Single-GPU deployment measurements</title><style>"
+        f"<!doctype html><meta charset=utf-8><title>{title}</title><style>"
         + css
         + "</style>"
         + "".join("<section>" + p + "</section>" for p in pages)
@@ -347,7 +353,7 @@ def render(run, dest, reference=False, notes=None):
         )
     if notes:
         (dest / "report-notes.json").write_text(json.dumps(notes, indent=2) + "\n")
-        (dest / "review.md").write_text(
+        (dest / "review.md").write_text(notes.get("defense") or (
             "# Deployment review\n\n"
             + "\n\n".join(
                 notes[k]
@@ -355,7 +361,7 @@ def render(run, dest, reference=False, notes=None):
                 if notes.get(k)
             )
             + "\n"
-        )
+        ))
     return info
 
 

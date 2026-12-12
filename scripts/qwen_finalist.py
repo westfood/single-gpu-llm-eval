@@ -10,7 +10,7 @@ from pathlib import Path
 
 from experiment import PROFILES, loaded_quality, measure, measure_profile_a, quality, save, serving
 from hybrid_bench import histories
-from hybrid_compare import loaded_score
+from hybrid_compare import loaded_score, ticket_smoke
 from load import BUNDLE, smoke
 from quality import compare
 from qwen_reasoning_comparison import CHECKPOINTS, WORK, configuration, measure_contexts, replay_score
@@ -77,7 +77,7 @@ def assignment(out, launch):
         if (out / f"{profile}.done").exists():
             continue
         with open_service(out, profile, launch):
-            save(out / f"{profile}-smoke.json", smoke())
+            save(out / f"{profile}-smoke.json", ticket_smoke())
             for n in (1, 5, 10, 20):
                 measure(out, profile, n)
             for label in ([p.stem for p in refs] if profile == "baseline" else [profile]):
@@ -94,7 +94,7 @@ def assignment(out, launch):
             latency = stats["ttft_p95"]
             passed = (len(rates) == n and min(rates.values()) >= 15 and latency is not None
                       and latency <= 2 and stats["recall_pass"] == n and stats["n"] == 6*n
-                      and all(s in ("stop", "length", "tool_calls") for s in stats["statuses"]))
+                      and stats.get("timed_turns") == 6*n and stats["statuses"] == {"stop": 6*n})
             if passed:
                 last_good = n
             if n in (1, 5):
@@ -105,7 +105,7 @@ def assignment(out, launch):
     chosen = max(candidates, key=rank)
     save(out / "selection.json", {"profile": chosen, "unloaded_quality": checks})
     with open_service(out, chosen, launch):
-        measure_profile_a(out)
+        measure_profile_a(out, chosen)
         loaded_quality(out, chosen)
         replay_score(qdir / "loaded20.json")
     save(out / "loaded-gate.json", compare(refs, qdir / "loaded20.json"))

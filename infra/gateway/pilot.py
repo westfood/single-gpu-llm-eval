@@ -161,6 +161,15 @@ def run():
             public["at_output_limit"] = chat(a, probe, max_tokens=400)[0]
             public["above_completion_limit"] = chat(a, probe, max_completion_tokens=401)[0]
             public["ordinary_czech_status"] = chat(b, "Dobrý den, prosím o stav objednávky.")[0]
+            for role in ("system", "developer", "tool"):
+                message = dict(role=role, content=probe)
+                if role == "tool":
+                    message["tool_call_id"] = "fixture"
+                payload = dict(model="local-model", messages=[message, dict(role="user", content=probe)])
+                public[role + "_role"] = request(base + "/v1/chat/completions", a, payload)[0]
+            public["client_tools"] = chat(a, probe, tools=[
+                {"type": "function", "function": {"name": "fixture", "parameters": {"type": "object"}}}
+            ])[0]
             barrier = threading.Barrier(21)
             def burst(i):
                 barrier.wait()
@@ -192,6 +201,7 @@ def run():
             public["revoked_key"] = chat(a, probe)[0]
             public["fixture"] = "CPU synthetic upstream"
             expected = {"valid_key": 200, "missing_key": 401, "invalid_key": 401,
+                        "system_role": 403, "developer_role": 403, "tool_role": 403, "client_tools": 403,
                         "backend_without_credential": 401, "default_output_limit": 400,
                         "at_output_limit": 200, "excess_output_limit": 400,
                         "above_completion_limit": 400, "streaming": 400, "oversize_body": 413,

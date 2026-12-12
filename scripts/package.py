@@ -13,6 +13,31 @@ from pathlib import Path
 from results import prepare
 
 
+def cra_sources(repo, bundle):
+    """Include just the runnable deployment, frozen inputs and replay tools."""
+    scripts = (
+        "assignment_35b.py", "qwen_finalist.py", "qwen_reasoning_comparison.py",
+        "assignment_backfill.py", "czech_models.py", "comparison_weights.py",
+        "hybrid_compare.py", "hybrid_bench.py", "frontier_context.py", "frontier_workload.py",
+        "experiment.py", "load.py", "serve.sh", "setup.sh", "quality.py", "profile_a.py",
+        "inventory.py", "replay.py", "capacity.py", "results.py", "finalist_delivery.py",
+        "cra_report.py", "cra_checks.py", "cra_review.py", "print-report.sh", "validate_delivery.py", "package.py",
+    )
+    yield from (repo / "scripts" / name for name in scripts)
+    yield repo / "eval"
+    yield repo / "test-suites/czech-agents/serving.lock"
+    for folder in ("test-suites/assignment-35b", "infra/gateway"):
+        yield from sorted(path for path in (repo / folder).iterdir()
+                          if path.is_file() and path.suffix in {".json", ".sh", ".py", ".yaml", ".lock", ".in"})
+    yield bundle / "SHA256SUMS"
+    for line in (bundle / "SHA256SUMS").read_text().splitlines():
+        expected, name = line.split(maxsplit=1)
+        path = bundle / name
+        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError(f"Invalid offline bundle member: {name}")
+        yield path
+
+
 def package(repo, run, bundle, report, dest, working_tree=False, supplements=False):
     if dest.exists():
         raise FileExistsError(dest)
@@ -28,6 +53,7 @@ def package(repo, run, bundle, report, dest, working_tree=False, supplements=Fal
     if not (report / "report.pdf").read_bytes().startswith(b"%PDF-"):
         raise ValueError("Expected PDF report")
     files = []
+    cra = False
     for path in sorted(run.iterdir()):
         if path.is_file() and (
             path.name
@@ -39,8 +65,9 @@ def package(repo, run, bundle, report, dest, working_tree=False, supplements=Fal
                 "chat-inputs.jsonl",
                 "checkpoint.json", "model-config.json", "configuration.json",
                 "selection.json", "loaded-gate.json", "driver-packages.json",
+                "LICENSE.model", "hardware.txt",
             }
-            or path.name.endswith(("-smoke.json", "-launch.json"))
+            or path.name.endswith(("-smoke.json", "-launch.json", "-cache.json"))
         ):
             files.append((path, "measurements/" + path.name))
         if (
@@ -84,6 +111,26 @@ def package(repo, run, bundle, report, dest, working_tree=False, supplements=Fal
         if metadata != json.loads(json.dumps(replayed)):
             raise ValueError("Deployment report differs from the measured configuration")
         notes = json.loads((report / "report-notes.json").read_text())
+        cra = notes.get("format") == "cra-35b"
+        if cra:
+            if not working_tree or supplements:
+                raise ValueError("Use --working-tree alone for the curated CRA snapshot")
+            files.append((repo / "test-suites/assignment-35b/README.md", "README.md"))
+            config = json.loads((run / "configuration.json").read_text())
+            for name, digest in config["source_sha256"].items():
+                original = run / "measured-source" / name
+                if not original.is_file():
+                    original = repo / "scripts" / name
+                if hashlib.sha256(original.read_bytes()).hexdigest() != digest:
+                    raise ValueError(f"Original measurement code unavailable: {name}")
+                files.append((original, "measurements/measured-source/" + name))
+            for name in ("cpu.json", "gateway-packages.json", "postgres.txt", "live/overhead.json"):
+                files.append((run / "bonus" / name, "measurements/bonus/" + name))
+            for variant in ("bf16", "awq"):
+                for name in ("inventory.json", "score-1.json", "score-2.json", "score-3.json"):
+                    rel = f"alternative/{variant}/{name}"
+                    files.append((run / rel, "measurements/" + rel))
+            files.append((run / "alternative/LICENSE.xformers", "measurements/alternative/LICENSE.xformers"))
         if not all(notes.get(k) for k in ("model_choice", "vram", "bottleneck", "scale")):
             raise ValueError("Complete the finalist review before packaging")
         files.append((report / "report-notes.json", "report-notes.json"))
@@ -99,7 +146,7 @@ def package(repo, run, bundle, report, dest, working_tree=False, supplements=Fal
                 "LICENSE.xformers",
                 "host.json",
                 "model-comparison.json",
-                "replay.log",
+                "replay.log", "replay.json",
                 "smoke.json",
             }:
                 files.append((path, "measurements/validation/" + path.name))
@@ -146,13 +193,18 @@ def package(repo, run, bundle, report, dest, working_tree=False, supplements=Fal
         hashes.append(hashlib.sha256(data).hexdigest() + "  " + name)
 
     try:
-        with tarfile.open(pending, "w:gz") as archive:
+        with tarfile.open(pending, "w:xz" if dest.suffix == ".xz" else "w:gz") as archive:
             revision = (
                 subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"])
                 .decode()
                 .strip()
             )
-            if working_tree:
+            if cra:
+                for path in cra_sources(repo, bundle):
+                    name = path.resolve().relative_to(repo.resolve()).as_posix()
+                    add(archive, "source/" + name, path.read_bytes(), path.stat().st_mode & 0o777)
+                revision = "Working-tree snapshot based on " + revision + ". Exact file hashes in SHA256SUMS."
+            elif working_tree:
                 # Include source only. Raw measurements and private inputs have separate allowlists.
                 allowed = [
                     "README.md",

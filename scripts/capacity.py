@@ -32,6 +32,7 @@ def decide(
             or (name == loaded and evidence["quality"]["loaded20"]["accepted"]),
             recalled_all=row["recall_pass"] == n,
             six_steps_each=row["n"] == 6 * n,
+            all_turns_timed=row.get("timed_turns", row["n"]) == 6 * n,
             requests_returned=sum(
                 row["statuses"].get(status, 0) for status in ("stop", "length")
             )
@@ -39,12 +40,11 @@ def decide(
             ttft=delays is not None and delays <= target,
             rate=len(rates) == n and min(rates) >= min_rate,
         )
-        capacity_pass = all(checks.values())
         checks["complete_outputs"] = row["statuses"].get("stop", 0) == 6 * n
         decisions[n] = {
             "checks": checks,
             "timing_pass": checks["ttft"] and checks["rate"],
-            "capacity_pass": capacity_pass,
+            "capacity_pass": all(checks.values()),
             "accepted": all(checks.values()),
             "slowest_session_tps": min(rates) if rates else None,
         }

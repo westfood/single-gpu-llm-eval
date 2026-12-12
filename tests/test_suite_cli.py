@@ -56,6 +56,14 @@ esac
         return subprocess.run([self.root / "eval", *args], env=self.env, cwd=self.root,
                               check=check, text=True, capture_output=True)
 
+    def test_extracted_source_works_without_git(self):
+        (self.root / ".git").rename(self.root / "hidden-git")
+        self.cli("prepare", "example")
+        self.cli("run", "example", "trial")
+        record = json.loads((self.root / "outputs/example/trial/run.json").read_text())
+        self.assertIsNone(record["git_commit"])
+        self.assertIn("test-suites/example/suite.sh", record["source_sha256"])
+
     def test_prepare_run_resume_and_offline_report(self):
         self.assertIn("example", self.cli("list").stdout)
         self.cli("verify", "example")

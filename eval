@@ -70,11 +70,14 @@ def source_record(suite, bundle, spec):
              suite / "suite.json", suite / "suite.sh"]
     files.extend(sorted((REPO / "scripts").glob("*.py")))
     files.extend(REPO / "scripts" / name for name in ("setup.sh", "serve.sh"))
-    # Use tracked source only, so unrelated local experiments do not affect a run.
-    tracked = set(subprocess.check_output(["git", "ls-files"], cwd=REPO, text=True).splitlines())
-    hashes = {str(f.relative_to(REPO)): digest(f) for f in files
-              if str(f.relative_to(REPO)) in tracked}
-    rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
+    # A hand-in can be unpacked without Git. Always bind the selected suite's own inputs.
+    rev = None
+    if (REPO / ".git").exists():
+        tracked = set(subprocess.check_output(["git", "ls-files"], cwd=REPO, text=True).splitlines())
+        files = [f for f in files if f.parent != REPO / "scripts" or
+                 str(f.relative_to(REPO)) in tracked or f.name in spec.get("scripts", [])]
+        rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
+    hashes = {str(f.relative_to(REPO)): digest(f) for f in files if f.is_file()}
     return {"git_commit": rev, "source_sha256": hashes, "suite": suite.name,
             "model": spec["model"], "model_revision": spec["revision"]}
 

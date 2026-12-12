@@ -17,6 +17,15 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def check_gateway(measurements, profile, bundle):
+    from cra_checks import gateway_metrics
+    from results import lines, read
+    ids = [r["id"] for r in lines(bundle / "data/cs_50.jsonl")]
+    bonus = measurements / "bonus"
+    result = gateway_metrics(read(bonus / "cpu.json"), read(bonus / "live/overhead.json"), profile, ids)
+    print(f"Gateway: {result['pairs']} matched pairs and {result['waves']} isolation tests passed.")
+
+
 def verify(root, bundle=None):
     manifest = (root / "SHA256SUMS").read_text().splitlines()
     covered = set()
@@ -43,6 +52,17 @@ def verify(root, bundle=None):
     )
 
     measurements = root / "measurements"
+    finalist = (root / "deployment.json").is_file()
+    cra = False
+    if finalist:
+        config = json.loads((measurements / "configuration.json").read_text())
+        for name, digest in config.get("source_sha256", {}).items():
+            original = measurements / "measured-source"
+            path = (original if original.is_dir() else root / "source/scripts") / name
+            require(hashlib.sha256(path.read_bytes()).hexdigest() == digest,
+                    f"Measurement source differs: {name}")
+        if bundle is None and (root / "source/test-suites/assignment/bundle").is_dir():
+            bundle = root / "source/test-suites/assignment/bundle"
     inputs = measurements / "profile-a-inputs"
     require(inputs.is_dir(), "Profile A inputs missing from the final hand-in")
     scenarios = root / "scenarios"
@@ -86,8 +106,22 @@ def verify(root, bundle=None):
                     f"Profile A fixture differs from original inputs: {path.name}",
                 )
     with tempfile.TemporaryDirectory() as output:
-        render(measurements, Path(output))
-        for name in ("recomputed.json", "report.html", "review.md"):
+        names = ["recomputed.json", "report.html", "review.md"]
+        if finalist:
+            from finalist_delivery import render as render_finalist
+            notes = json.loads((root / "report-notes.json").read_text())
+            cra = notes.get("format") == "cra-35b"
+            if cra:
+                require(len(config["source_sha256"]) >= 8, "Missing measurement fingerprints")
+                names.append("report-notes.json")
+                require(bundle and hashlib.sha256((bundle / "SHA256SUMS").read_bytes()).hexdigest()
+                        == config["bundle_sha256"], "Unexpected frozen input manifest")
+                check_gateway(measurements, notes["profile"], bundle)
+            render_finalist(measurements, Path(output), notes=notes)
+            names.append("deployment.json")
+        else:
+            render(measurements, Path(output))
+        for name in names:
             require(
                 (Path(output) / name).read_bytes() == (root / name).read_bytes(),
                 f"Reproduction failed: {name}",
@@ -118,14 +152,19 @@ def verify(root, bundle=None):
     print(
         f"{len(covered)} checksums verified. Report HTML, defense notes and summary reproduced."
     )
-    print(f"Supplied generator: M = {decision['highest_capacity']}.")
-    for n in (1, 5, 10, 20):
+    print(f"Supplied generator: M = {decision['highest_passing']}.")
+    profiles = ("baseline", "prefix", "slots8", "prefill2k") if cra else [chosen if finalist else "tool"]
+    for profile, n in itertools.product(profiles, (1, 5, 10, 20)):
+        task = f"{profile}-agent-{n}"
         data = (
-            (measurements / f"tool-agent-{n}" / "requests.jsonl")
+            (measurements / task / "requests.jsonl")
             .read_text()
             .splitlines()
         )
         records = [json.loads(line) for line in data]
+        if cra:
+            require(all(r["profile"] == profile and r["concurrency"] == n for r in records),
+                    "Incorrect load profile or concurrency")
         require(len(records) == 6 * n, f"Incomplete tool-role workload at {n}")
         for session in range(n):
             steps = sorted(
@@ -144,7 +183,9 @@ def verify(root, bundle=None):
                 all(r["requested_max_tokens"] == 400 for r in steps),
                 "Incorrect output allowance",
             )
-        row = result["performance"][f"tool-agent-{n}"]
+        row = result["performance"][task]
+        if cra and profile != chosen:
+            continue
         print(
             f"Tool-role replay, {n} agents: p95 {row['ttft_p95']:.3f} s, "
             f"slowest {min(row['session_decode_tps'].values()):.2f} tok/s, "
@@ -174,7 +215,8 @@ def verify(root, bundle=None):
         )
         require(
             all(
-                r["concurrency"] == 1
+                (not cra or r["profile"] == chosen)
+                and r["concurrency"] == 1
                 and r["session"] == 0
                 and r["status"] in ("stop", "length")
                 for r in rows

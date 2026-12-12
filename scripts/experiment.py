@@ -145,7 +145,7 @@ def measure(out, profile, n, chat=None):
     subprocess.run(cmd, check=True)
 
 
-def measure_profile_a(out):
+def measure_profile_a(out, profile="prefix"):
     inputs = out / "profile-a-inputs"
     if inputs.exists():
         with tempfile.TemporaryDirectory() as temp:
@@ -164,7 +164,7 @@ def measure_profile_a(out):
             continue
         fresh_dir(path)
         fixture = "paired" if name == "200" else name
-        cmd = load_cmd(path, "prefix", 1) + ["--chat", str(inputs / f"{fixture}.jsonl")]
+        cmd = load_cmd(path, profile, 1) + ["--chat", str(inputs / f"{fixture}.jsonl")]
         if name == "200":
             cmd.extend(["--fixed-chat-tokens", "200"])
         subprocess.run(cmd, check=True)

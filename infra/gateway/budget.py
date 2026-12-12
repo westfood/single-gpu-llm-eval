@@ -28,6 +28,12 @@ class ChatBudget(CustomLogger):
     async def async_pre_call_hook(self, user_api_key_dict, cache, data, call_type):
         if call_type not in ("completion", "acompletion"):
             return
+        # Clients of the buffered chat pilot can supply conversation text only.
+        # System instructions and tool authorization belong to the application.
+        if any(m.get("role") not in {"user", "assistant"} for m in data.get("messages", [])):
+            raise HTTPException(403, "Reserved message role")
+        if data.get("tools") or data.get("functions"):
+            raise HTTPException(403, "Tools are disabled on the protected chat route")
         model_input = {k: data[k] for k in ("messages", "tools", "response_format") if k in data}
         size = len(json.dumps(model_input, ensure_ascii=False, separators=(",", ":")).encode())
         if size > 1024**2:

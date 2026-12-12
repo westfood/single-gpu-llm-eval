@@ -98,7 +98,7 @@ class EvaluationTests(unittest.TestCase):
         performance["baseline-agent-10"]["ttft_p95"] = 2.0
         performance["baseline-agent-10"]["session_decode_tps"][0] = 15.0
         official = decide(evidence)
-        self.assertEqual(official["highest_capacity"], 10)
+        self.assertEqual(official["highest_capacity"], 5)
         self.assertEqual(official["highest_passing"], 5)
         self.assertTrue(official["levels"][10]["timing_pass"])
         performance["baseline-agent-10"]["ttft_p95"] = 0.5
