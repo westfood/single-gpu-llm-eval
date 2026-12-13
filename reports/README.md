@@ -1,5 +1,9 @@
 # Single-L40S evaluation reports
 
+**Current submission** · [35B report](../submission/report.pdf) · [Defense notes](../submission/review.md) · [Reproduce the measurements](../README.md#reproduce-the-submitted-result-without-a-gpu)
+
+## Historical evaluations
+
 **Assignment 1 (Úloha 1 · Provoz modelu)** is on page 1. It covers the API check, reproducible launch, model and precision choice, and calculated versus measured VRAM. Up to 20 agents is the memory-sizing target. **Assignment 2** measures one chat user and 1, 5, 10 and 20 agent sessions on pages 2–3. [Read the assignment report](report.pdf) · [Launch parameters](../scripts/serve.sh)
 
 **For the planned Czech service, prefer answer quality at one and five active sessions and measure 20 as a peak.** Qwen3.6-35B-A3B with four-bit expert weights and a BF16 KV cache is the preferred agent candidate. At five agents with independent 16,000-token histories it completed 15/15 jobs. Cold p95 was 4.82 s and follow-up p95 was 0.38 s. The shuffled review of historical Czech customer replies found 7/20 ready to send for Qwen3.6 thinking off and 5/20 each for Qwen4 off and low. [One- and five-agent evidence](../eval-outputs/published/czech-agents/comparison.md) · [Unloaded quality](qwen-followup.md)
@@ -23,7 +27,7 @@ The [matched deployment decision and Czech reply grades](../eval-outputs/publish
 
 | Question | Report |
 | --- | --- |
-| How does the delivery meet the assignment? | [Assignment report](report.pdf) · [HTML version](report.html) · [Requirement validation](assignment-validation.md) · [Five-minute review notes](review.md) |
+| What did the earlier delivery cover? | [Assignment report](report.pdf) · [HTML version](report.html) · [Requirement validation](assignment-validation.md) · [Five-minute review notes](review.md) |
 | How much VRAM do the two 35B deployments need for one user or twenty? | [Weight, cache, overhead and reserve calculations](qwen-35b-vram.md) |
 | How do context, concurrency and KV cache change what users experience? What do the tests measure? | [Static visual guide](pdf/l40s-serving-and-tests.pdf) · [Serving diagrams in HTML](visuals/l40s-serving.html) · [Test diagrams in HTML](visuals/serving-tests.html) |
 | How did the 14B FP8 reference handle chat and 10 or 20 agents? | [Timing and loaded quality report](pdf/qwen-14b-fp8-reference.pdf) · [Raw measurements and reproduction](../eval-outputs/published/assignment/qwen-14b-fp8-reference/) |

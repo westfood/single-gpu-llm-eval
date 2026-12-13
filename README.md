@@ -1,6 +1,65 @@
 # Single-GPU language model evaluation
 
-The [35B assignment](test-suites/assignment-35b/README.md) runs the full protocol on Qwen3.6-35B-A3B AWQ. It measures its own three-run reference, the four concurrency levels for each setting, single-user chat and a separate quality test under sustained load. Use `./eval verify assignment-35b`, `./eval prepare assignment-35b` and `./eval run assignment-35b trial-01` on an idle GPU host. The original `assignment` suite and its published results describe the earlier 1.5B deployment.
+**One NVIDIA L40S met both service targets at five concurrent agent sessions** with Qwen3.6-35B-A3B AWQ and vLLM prefix caching. At five simultaneous starts, time to first token was 1.46 s at p95 and the slowest session generated 33.06 tokens/s. At ten, p95 rose to 2.67 s. During a separate sustained 20-session trial, generation speed fell below 15 tokens/s per user.
+
+[Three-page report in Czech](submission/report.pdf) · [Defense notes](submission/review.md) · [Complete evidence archive](submission/CRA-Qwen35B-L40S.tar.xz) · [Detailed reproduction guide](test-suites/assignment-35b/README.md)
+
+## Reproduce the submitted result without a GPU
+
+Use Python 3.12 or newer on Linux or macOS. No model download, API key or third-party Python packages are needed for this check.
+
+```bash
+git clone https://github.com/westfood/single-gpu-llm-eval.git
+cd single-gpu-llm-eval
+./eval verify assignment-35b
+python3 -B scripts/check_submission.py
+```
+
+Expect 37 verified bundle members, 739 archive checksums, and **M = 5**. The second command extracts the archive into a temporary directory, compares the scorer and report files with this checkout, and recomputes capacity from the recorded requests. It also checks the gateway tests and regenerates the expected codes for 72 additional agent sessions. These checks do not run inference.
+
+To see how the capacity calculation works on invented timings, run `python3 -B scripts/demo.py`. The demo intentionally produces a different result from the measured benchmark.
+
+### Recheck all 58 quality runs
+
+On Linux x86-64, install Python 3.13 with venv support and make `python3.13` available on PATH. The following command creates a temporary environment from the included wheels and scores the saved responses offline.
+
+```bash
+python3.13 -B scripts/check_submission.py --replay
+```
+
+The archive contains 36 results for the reported comparisons and 22 exploratory results. The replay compares all five suite scores and 1,160 language-detector checks with the recorded audits. To inspect the raw files, extract the archive into a new directory and open its README.
+
+```bash
+mkdir -p private/submission
+tar -xJf submission/CRA-Qwen35B-L40S.tar.xz -C private/submission
+```
+
+### Where the supplied inputs belong
+
+The frozen scorer, datasets, scenarios and wheels are already checked in at [test-suites/assignment/bundle/](test-suites/assignment/bundle/). The required manifest is `test-suites/assignment/bundle/SHA256SUMS`. You do not need a separate ZIP for a normal clone.
+
+If comparing against the original attachment, place it at `private/assignment/balicek-resitel_heslo.zip` in the repository. This path is ignored by Git. Run these commands from the repository root. Enter the password interactively when prompted.
+
+```bash
+check=$(mktemp -d)
+unzip -q private/assignment/balicek-resitel_heslo.zip -d "$check"
+diff -qr "$check/balicek-resitel" test-suites/assignment/bundle
+```
+
+No differences are expected in a clean clone. The ZIP itself has SHA-256 `eaa1767775173b13572d5d7bef23c3550710231640661c29282e8156e3675d2f`.
+
+### Run a new GPU evaluation
+
+Use an idle Linux host with one L40S, a compatible NVIDIA driver, CUDA, and enough disk for the weights and runtime. Preparation downloads the pinned checkpoint and serving dependencies. Inference and scoring use the local API and frozen inputs. A full run takes several hours.
+
+```bash
+./eval prepare assignment-35b
+./eval run assignment-35b trial-01
+```
+
+New data and working tables go to `eval-outputs/assignment-35b/trial-01/`. The [detailed guide](test-suites/assignment-35b/README.md) includes Qwen4 INT4, the gateway, and how to rebuild the submitted report. In that guide paths beginning with `source/` refer to the extracted archive.
+
+The older `assignment` suite and the [historical reports](reports/README.md) cover earlier experiments. The instructions below also cover remote provisioning and those earlier suites.
 
 **Laptop requirements (macOS or Linux)** · [Git](https://git-scm.com/docs), [SSH](https://www.openssh.com/manual.html) and [mise](https://mise.jdx.dev/getting-started.html). You also need a regular SSH account on the GPU server with your public key authorized.
 
@@ -126,7 +185,7 @@ Open [the LiteLLM dashboard](http://127.0.0.1:4400/ui/) on the same laptop. The 
 
 ## Reports and evidence
 
-- [Assignment report (PDF)](reports/report.pdf) — model selection, serving configuration and measured capacity.
+- [Current 35B report (PDF)](submission/report.pdf) — model selection, serving configuration and measured capacity.
 - [Follow-up reports and visual guides](reports/README.md) — model comparisons, Czech response quality and context tests.
 - [Test suites](test-suites/) · [Evaluation outputs](eval-outputs/) · [Assignment requirements and deliverables](openspec/specs/inference-evaluation/deliverables.md)
 - [Research deployment runbook](openspec/changes/evaluate-hybrid-moe-on-l40s/runbook.md)
