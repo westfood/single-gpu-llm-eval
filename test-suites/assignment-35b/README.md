@@ -2,11 +2,11 @@
 
 **TLP CRA: AMBER** · Podklady pro komisi. Archiv obsahuje původní vstupy CRA i odpovědi modelu.
 
-Začněte souborem [report.pdf](report.pdf). V [review.md](review.md) jsou podklady k obhajobě. Všechny cesty níže platí od kořene rozbaleného archivu. V běžném checkoutu odpovídá adresář `source/` kořeni repozitáře. Pro novou sadu v repozitáři použijte `./eval verify assignment-35b`, `./eval prepare assignment-35b` a `./eval run assignment-35b trial-01`. Starší sada `assignment` používá jiný model.
+Začněte souborem [report.pdf](report.pdf). V [review.md](review.md) jsou podklady k obhajobě. Všechny cesty níže platí od kořene rozbaleného archivu. V běžném checkoutu odpovídá adresář `source/` kořeni repozitáře. Pro nové měření v repozitáři použijte na GPU serveru po instalaci nástrojů příkazy `mise run prepare assignment-35b` a `mise run benchmark assignment-35b trial-01`. Tabulky z uloženého měření obnovíte příkazem `mise run report assignment-35b trial-01`. Starší sada `assignment` používá jiný model.
 
 ## Ověření z repozitáře
 
-Po naklonování spusťte v kořeni repozitáře `python3 -B scripts/check_submission.py`. Skript zkontroluje archiv `submission/CRA-Qwen35B-L40S.tar.xz` a porovná zabalený hodnotitel s obsahem `test-suites/assignment/bundle/`. Na Linuxu x86-64 lze příkazem `python3.13 -B scripts/check_submission.py --replay` navíc přepočítat všech 58 výsledků. Soubory z původního ZIP jsou již rozbalené. Pro ruční porovnání původního souboru je vyhrazená cesta `private/assignment/balicek-resitel_heslo.zip`.
+Po naklonování zkontrolujte `mise.toml`, spusťte `mise trust` a `mise install`. Výsledek bez GPU ověříte příkazem `mise run verify`. Pokud už máte Python 3.12 nebo novější, můžete i bez mise spustit `python3 -B scripts/check_submission.py`. Skript zkontroluje archiv `submission/CRA-Qwen35B-L40S.tar.xz` a porovná zabalený hodnotitel s obsahem `test-suites/assignment/bundle/`. Na Linuxu x86-64 lze příkazem `mise run replay` (přímo `python3.13 -B scripts/check_submission.py --replay`) navíc přepočítat všech 58 výsledků. Soubory z původního ZIP jsou již rozbalené. Pro ruční porovnání původního souboru je vyhrazená cesta `private/assignment/balicek-resitel_heslo.zip`.
 
 ## Ověření výsledků z rozbaleného archivu bez GPU
 
@@ -99,7 +99,7 @@ U obou modelů obsahuje `full-load/requests.jsonl` jeden záznam za každý pož
 
 ## Nové měření na GPU
 
-Na vyhrazeném stroji s volnou L40S, Ubuntu 24.04, ovladačem 570.211.01 a CUDA v /usr/local/cuda použijte čistý uživatelský účet nebo nový pracovní adresář. Potřebujete Python 3, bash, curl, tar, sha256sum a nvidia-smi. Příprava stáhne uv, Python, uzamčené knihovny a váhy. Vlastní inference a hodnocení používají pouze místní soubory a API. Nepotřebujete Docker ani správce systému. Rezervujte desítky GiB na disku a několik hodin výhradního přístupu ke kartě. Nastavení spouštějte v čistém shellu bez dalších proměnných EVAL_*.
+Na vyhrazeném stroji s volnou L40S, Ubuntu 24.04, ovladačem 570.211.01 a CUDA v /usr/local/cuda použijte čistý uživatelský účet nebo nový pracovní adresář. Potřebujete Python 3.11 nebo novější, bash, curl, tar, sha256sum a nvidia-smi. Příprava stáhne uv, Python, uzamčené knihovny a váhy. Vlastní inference a hodnocení používají pouze místní soubory a API. Nepotřebujete Docker ani správce systému. Rezervujte desítky GiB na disku a několik hodin výhradního přístupu ke kartě. Nastavení spouštějte v čistém shellu bez dalších proměnných EVAL_*.
 
 ```bash
 umask 077
@@ -218,8 +218,8 @@ if [ "$model" = q4 ]; then
     meta="$base/measurements/hybrid"
     uv="$EVAL_ROOT/runtime/uv-x86_64-unknown-linux-gnu/uv"
     test -x "$uv"
-    "$uv" venv --python /usr/bin/python3 q4
-    "$uv" pip install --python q4/bin/python -r "$meta/q4-freeze.txt"
+    "$uv" venv --python "$EVAL_ROOT/runtime/serving/bin/python" q4
+    "$uv" pip sync --python q4/bin/python "$meta/q4-freeze.txt"
     package=$(awk 'NR==1 {print $2}' "$meta/compat-info")
     curl -fsSL "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/$package" -o compat.deb
     echo "$(awk 'NR==2 {print $2}' "$meta/compat-info")  compat.deb" | sha256sum -c -

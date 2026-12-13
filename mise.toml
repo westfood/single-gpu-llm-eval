@@ -1,3 +1,77 @@
 [tools]
+python = "3.13.7"
 uv = "0.8.22"
-"pipx:ansible-core" = { version = "2.19.5", uvx_args = "--python 3.13.12" }
+
+# The GPU host can also read these pins without installing mise.
+[vars]
+serving_python = "3.12.3"
+uv_linux_x86_64_sha256 = "741ff1f5742c5a4a25d2f829e8395355e43f7a5ae2ebc6368e9ae2df0efb69cf"
+
+[env]
+PYTHONNOUSERSITE = "1"
+PYTHONDONTWRITEBYTECODE = "1"
+
+[tasks.runtime]
+description = "Check the actual Python and uv versions against the repository pins"
+run = "python3 scripts/runtime.py check"
+
+[tasks.verify]
+description = "Verify CRA inputs and recompute the submitted result without a GPU"
+depends = ["runtime"]
+run = ["./eval verify assignment-35b", "python3 scripts/check_submission.py"]
+
+[tasks.replay]
+description = "Rescore all 58 saved results offline (Linux x86-64)"
+depends = ["runtime"]
+run = """
+if [ "$(uname -s)-$(uname -m)" != Linux-x86_64 ]; then
+  echo 'The bundled scorer wheels require Linux x86-64. Use mise run verify for the portable check.' >&2
+  exit 1
+fi
+python3 scripts/check_submission.py --replay
+"""
+
+[tasks.test]
+description = "Run the unit tests"
+depends = ["runtime"]
+run = "python3 -m unittest discover -s tests"
+
+[tasks.demo]
+description = "Demonstrate the capacity calculation with synthetic timings"
+depends = ["runtime"]
+run = "python3 scripts/demo.py"
+
+[tasks.suites]
+description = "List the available evaluation suites"
+depends = ["runtime"]
+run = "./eval list"
+
+[tasks.prepare]
+description = "Install a suite on the GPU host (SUITE)"
+depends = ["runtime"]
+run = "./eval prepare"
+
+[tasks.benchmark]
+description = "Measure an idle GPU and generate a report (SUITE RUN_ID [--reference-run ID])"
+depends = ["runtime"]
+run = "./eval run"
+
+[tasks.report]
+description = "Rebuild a report from saved measurements (SUITE RUN_ID)"
+depends = ["runtime"]
+run = "./eval report"
+
+[tasks.provision]
+description = "Run Ansible on the controller (preflight, checkout, prepare or packages)"
+depends = ["runtime"]
+run = "./infra/provision"
+
+[tasks."gateway:prepare"]
+description = "Install the gateway and PostgreSQL on the GPU host"
+depends = ["runtime"]
+run = 'bash infra/gateway/prepare.sh "$(command -v uv)"'
+
+[tasks.gateway]
+description = "Run the prepared gateway pilot on the GPU host"
+depends = ["runtime"]
+run = ['python3 scripts/runtime.py gateway "${EVAL_STATE:-.eval-state}"', "bash infra/gateway/run-pilot.sh"]

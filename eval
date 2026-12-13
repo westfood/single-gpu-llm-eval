@@ -66,7 +66,7 @@ def lock(path):
 
 
 def source_record(suite, bundle, spec):
-    files = [REPO / "eval", REPO / spec["serving_lock"], bundle / "SHA256SUMS",
+    files = [REPO / "eval", REPO / "mise.toml", REPO / spec["serving_lock"], bundle / "SHA256SUMS",
              suite / "suite.json", suite / "suite.sh"]
     files.extend(sorted((REPO / "scripts").glob("*.py")))
     files.extend(REPO / "scripts" / name for name in ("setup.sh", "serve.sh"))
@@ -97,6 +97,9 @@ def dispatch(args, suite):
     def execute(action):
         subprocess.run([*command, action], cwd=REPO, env=env, check=True)
 
+    def check_runtime():
+        subprocess.run([sys.executable, REPO / "scripts/runtime.py", "suite", root], check=True)
+
     record = source_record(suite, bundle, spec)
     ready = root / "prepared.json"
     if args.command == "prepare":
@@ -110,12 +113,14 @@ def dispatch(args, suite):
             except (OSError, ValueError):
                 pass  # Restore missing or changed scorer inputs from the verified source.
             else:
+                check_runtime()
                 print("Already prepared")
                 return
         ready.unlink(missing_ok=True)
         shutil.copytree(bundle, installed, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         verify_bundle(installed)
         execute("prepare")
+        check_runtime()
         write_json(ready, record)
         print(f"Prepared {root}")
         return
@@ -133,6 +138,7 @@ def dispatch(args, suite):
     if not ready.is_file() or json.loads(ready.read_text())["source_sha256"] != record["source_sha256"]:
         raise ValueError(f"Prepare this revision first: ./eval prepare {suite.name}")
     verify_bundle(root / "private/bundle")
+    check_runtime()
     devices = subprocess.check_output(["nvidia-smi", "--query-compute-apps=pid",
                                        "--format=csv,noheader,nounits"], text=True).strip()
     if devices:

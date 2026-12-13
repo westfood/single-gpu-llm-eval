@@ -34,11 +34,8 @@ if [[ $(readlink "$root/postgres" || true) != "$pg" ]]; then
 fi
 
 venv="$root/venv"
-if [[ ! -x $venv/bin/python ]]; then
-  "$uv" venv --python 3.12.3 --managed-python "$venv"
-fi
+python3 "$here/../../scripts/runtime.py" sync "$uv" "$venv" "$here/requirements.lock"
 export PATH="$venv/bin:$PATH" VIRTUAL_ENV="$venv"
-"$uv" pip sync --python "$venv/bin/python" "$here/requirements.lock"
 schema=$(python -c 'from importlib.util import find_spec; from pathlib import Path; print(Path(find_spec("litellm").origin).parent / "proxy/schema.prisma")')
 stamp=$(sha256sum "$schema" "$here/requirements.lock")
 if [[ ! -f $root/prisma.stamp || $(cat "$root/prisma.stamp") != "$stamp" ]] || ! python -c 'from prisma import Prisma' 2>/dev/null; then

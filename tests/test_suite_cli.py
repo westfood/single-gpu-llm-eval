@@ -24,6 +24,13 @@ class SuiteCliTest(unittest.TestCase):
         checksum = hashlib.sha256(self.fixture.read_bytes()).hexdigest()
         (bundle / "SHA256SUMS").write_text(f"{checksum}  case.txt\n")
         shutil.copy2(REPO / "eval", self.root)
+        shutil.copy2(REPO / "mise.toml", self.root)
+        (self.root / "scripts").mkdir()
+        (self.root / "scripts/runtime.py").write_text(
+            "from pathlib import Path\nimport sys\n"
+            "assert sys.argv[1] == 'suite'\n"
+            "if (Path(sys.argv[2]) / 'drift').exists(): sys.exit('runtime drift')\n"
+        )
         (suite / "lock").touch()
         (suite / "suite.json").write_text(json.dumps({
             "title": "Example", "model": "fixture", "revision": "1", "bundle": "example/bundle",
@@ -45,7 +52,7 @@ esac
         self.env = dict(os.environ, HOME=str(self.root), PATH=str(self.root) + ":" + os.environ["PATH"],
                         EVAL_STATE=str(self.root / "state"), EVAL_OUTPUTS=str(self.root / "outputs"))
         self.git("init", "-q")
-        self.git("add", "eval", "test-suites")
+        self.git("add", "eval", "test-suites", "mise.toml", "scripts")
         self.git("-c", "user.name=Test", "-c", "user.email=test@example.org",
                  "commit", "-qm", "example")
 
@@ -102,3 +109,15 @@ fi
         self.assertNotEqual(self.cli("report", "example", "../escape", check=False).returncode, 0)
         self.fixture.write_bytes(b"changed")
         self.assertIn("Checksum mismatch", self.cli("verify", "example", check=False).stderr)
+
+    def test_prepare_and_run_recheck_cached_environments(self):
+        self.cli("prepare", "example")
+        (self.root / "state/example/drift").touch()
+        for args in [("prepare", "example"), ("run", "example", "trial")]:
+            self.assertIn("runtime drift", self.cli(*args, check=False).stderr)
+
+    def test_runtime_config_is_part_of_provenance(self):
+        self.cli("prepare", "example")
+        with (self.root / "mise.toml").open("a") as out:
+            out.write("\n# changed runtime configuration\n")
+        self.assertIn("Prepare this revision", self.cli("run", "example", "trial", check=False).stderr)

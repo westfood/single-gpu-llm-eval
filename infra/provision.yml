@@ -43,6 +43,7 @@
         for tool in python3 bash git curl tar gzip sha256sum cc c++ make flock; do
           command -v "$tool" >/dev/null || { echo "Missing host tool: $tool" >&2; exit 1; }
         done
+        python3 -c 'import tomllib' || { echo "Python 3.11+ is required for runtime pins" >&2; exit 1; }
         nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader
       register: gpu_preflight
       changed_when: false
@@ -60,7 +61,7 @@
         else "${CUDA_HOME:-/usr/local/cuda}/bin/nvcc" --version
         fi
       changed_when: false
-      when: "'czech-agents' in suites"
+      when: "'czech-agents' in suites or 'assignment-35b' in suites"
       tags: [preflight, prepare]
 
     - name: Check out the evaluation revision

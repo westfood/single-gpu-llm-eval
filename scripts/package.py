@@ -19,7 +19,7 @@ def cra_sources(repo, bundle):
         "assignment_35b.py", "qwen_finalist.py", "qwen_reasoning_comparison.py",
         "assignment_backfill.py", "czech_models.py", "comparison_weights.py",
         "hybrid_compare.py", "hybrid_bench.py", "frontier_context.py", "frontier_workload.py",
-        "experiment.py", "load.py", "serve.sh", "setup.sh", "quality.py", "profile_a.py",
+        "experiment.py", "load.py", "serve.sh", "setup.sh", "runtime.py", "quality.py", "profile_a.py",
         "inventory.py", "replay.py", "capacity.py", "results.py", "finalist_delivery.py",
         "cra_report.py", "cra_checks.py", "cra_review.py", "cra_tuning.py",
         "tune_35b.py", "tune_35b_report.py", "print-report.sh", "validate_delivery.py", "package.py",
@@ -28,6 +28,7 @@ def cra_sources(repo, bundle):
     )
     yield from (repo / "scripts" / name for name in scripts)
     yield repo / "eval"
+    yield repo / "mise.toml"
     yield repo / "test-suites/czech-agents/serving.lock"
     for folder in ("test-suites/assignment-35b", "infra/gateway", "infra/gateway/extraction"):
         yield from sorted(path for path in (repo / folder).iterdir()
@@ -246,6 +247,7 @@ def package(repo, run, bundle, report, dest, working_tree=False, supplements=Fal
                 # Include source only. Raw measurements and private inputs have separate allowlists.
                 allowed = [
                     "README.md",
+                    "mise.toml",
                     ".gitignore",
                     "scripts",
                     "tests",
