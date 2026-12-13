@@ -15,7 +15,7 @@ cd single-gpu-llm-eval
 python3 -B scripts/check_submission.py
 ```
 
-Expect 37 verified bundle members, 741 archive checksums, and **M = 5**. The second command extracts the archive into a temporary directory, compares the scorer and report files with this checkout, and recomputes capacity from the recorded requests. It also checks 20 paired cases from a [supplementary gateway test](test-suites/assignment-35b/README.md#vlastní-doplňkový-test-prompt-injection) and regenerates the expected codes for 72 additional agent sessions. These checks do not run inference.
+Expect 37 verified bundle members, 744 archive checksums, and **M = 5**. The second command extracts the archive into a temporary directory, compares the scorer and report files with this checkout, and recomputes capacity from the recorded requests. It also checks 20 paired cases from a [supplementary gateway test](test-suites/assignment-35b/README.md#vlastní-doplňkový-test-prompt-injection), verifies the 60 records in the [shipment extraction comparison](test-suites/assignment-35b/README.md#oddělení-zadání-od-dokumentu) and regenerates the expected codes for 72 additional agent sessions. These checks do not run inference.
 
 To see how the capacity calculation works on invented timings, run `python3 -B scripts/demo.py`. The demo intentionally produces a different result from the measured benchmark.
 
@@ -171,7 +171,7 @@ ssh gpu-eval 'cd ~/single-gpu-llm-eval && bash infra/gateway/run-pilot.sh' > gat
 
 The pilot starts a private database, a loopback proxy and a synthetic backend. It checks API keys, per-user limits and content masking, then shuts down the services. A successful run exits with status zero and reports `"failed_checks": []`.
 
-To measure gateway latency with the real model, use an exclusive L40S slot with the model server and gateway running on loopback. The measurement sends each Czech prompt directly to the model and through LiteLLM, then compares the time to receive each complete reply. [Live measurement instructions](infra/gateway/README.md) · [Security bonus report](reports/security-bonus-research.md)
+To measure gateway latency with the real model, use an exclusive L40S slot with the model server and gateway running on loopback. The measurement sends each Czech prompt directly to the model and through LiteLLM, then compares the time to receive each complete reply. [Live measurement instructions](test-suites/assignment-35b/README.md#litellm-gateway-a-její-omezení) · [Security results and limitations](submission/review.md#co-ověřil-test-litellm-gateway)
 
 ### Open the LiteLLM dashboard
 

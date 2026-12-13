@@ -184,8 +184,9 @@ def quality_page(run, evidence, info, notes):
     <p>{escape(notes['quality'])}</p><aside>{escape(notes['sustained'])}</aside>
     <h2>Návrh pro 20 a 100 souběžných relací</h2><p>{escape(notes['scale'])}</p>
     <h2>Zabezpečení API přes LiteLLM Gateway · bonus</h2>
-    <p>{escape(notes.get('gateway_summary', notes['gateway']))}</p><p>{escape(notes['overhead'])}</p>
+    <p>{escape(notes.get('gateway_summary', notes['gateway']))}</p>
     <p>{escape(notes['protection'])}</p>
+    <p>{escape(notes.get('extraction', notes['overhead']))}</p>
     <small>{escape(notes['limits'])}</small>"""
     return page(3, "Kvalita odpovědí a provozní omezení", body, notes)
 

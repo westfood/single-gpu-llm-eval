@@ -141,6 +141,9 @@ def verify(root, bundle=None):
                     require(all("measurements/" + f in covered for f in cra_evidence.files()),
                             "Missing exploratory or recall evidence")
                     totals = cra_evidence.verify(measurements, bundle, root / "source/scripts")
+                    shipment = cra_evidence.extraction_metrics(measurements)
+                    print(f"Shipment extraction: {shipment['plain']['total']}/24 to {shipment['framed']['total']}/24. "
+                          f"Correct abstentions: {shipment['abstained']}/4.")
                     print("Independent exact recall at 1, 5, 10 and 20 sessions:", totals)
                 if notes.get("include_tuning"):
                     from cra_tuning import files

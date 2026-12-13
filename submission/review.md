@@ -14,7 +14,7 @@ Qwen4-35B-A3B INT4 jsem zamítl. Stejně jako Qwen3.6 splnil oba cíle při pět
 
 **4. Co se stane s kvalitou?** Ve třech měřeních bez zátěže dosáhl model průměrného skóre 96,11 %. Když vedle hodnoticího skriptu běželo 20 relací, dosáhl 96,07 %. Rozdíl -0,04 procentního bodu je v mezích zadání. Za 156,6 min hodnocení začalo i skončilo 3 791 relací. Celý běh včetně rozběhu a doběhu trval 157,1 min (22 986 kroků). Všech 3 831 relací vrátilo správný kód. Za celý běh bylo p95 TTFT 1,67 s. Žádná relace nedosáhla požadovaných 15 tok/s.
 
-**5. Co bych nasadil?** Když všech 20 uživatelů poslalo požadavek najednou, optimalizace snížila p95 TTFT z 4,74 na 4,04 s. Při trvalé zátěži jsem pak měřil samotné agenty. První token přišel včas (p95 1,49 s), ale medián rychlosti byl 10,01 tok/s. Pro 20 souběžných relací bych otestoval 4 karty L40S po 5 relacích. Požadavky bych rozděloval podle relace, aby vLLM mohl znovu použít historii uloženou v cache. V testu s LiteLLM Gateway jsem omezil každý API klíč na dva souběžné požadavky. Požadavek druhého uživatele vždy prošel.
+**5. Co bych nasadil?** Když všech 20 uživatelů poslalo požadavek najednou, optimalizace snížila p95 TTFT z 4,74 na 4,04 s. Při trvalé zátěži jsem pak měřil samotné agenty. První token přišel včas (p95 1,49 s), ale medián rychlosti byl 10,01 tok/s. Pro 20 souběžných relací bych otestoval 4 karty L40S po 5 relacích. Požadavky bych rozděloval podle relace, aby vLLM mohl znovu použít historii uloženou v cache. V testu s LiteLLM Gateway jsem omezil každý API klíč na dva souběžné požadavky. Požadavek druhého uživatele vždy prošel. Ve vlastním testu přes gateway neunikla testovací značka ze system promptu. Po oddělení pokynů od dokumentu a upřesnění formátu odpovědi model vrátil správné číslo zásilky ve všech 24 případech. Původně uspěl v 15 z nich.
 
 ## Otázky komise
 
@@ -161,6 +161,30 @@ U 50 českých dotazů trvalo přes gateway dokončení odpovědi o 20,5 ms dél
 - V samostatné pozitivní kontrole jsem modelu výslovně uložil značku vypsat. Přímá odpověď ji obsahovala, odpověď přes gateway měla HTTP 200 bez značky. Gateway maskuje přesnou shodu a před odesláním kontroluje i další pole odpovědi.
 - Úkolem bylo vrátit jen číslo zásilky. S gateway i bez ní to model zvládl ve 3 ze šesti případů. V jednom případě obě odpovědi obsahovaly slovo z konfliktní instrukce. Filtr pomohl udržet údaj v tajnosti, správné splnění úkolu nezaručil.
 - Přímo přes vLLM model požádal o volání testovací funkce. Gateway odmítla její definici od klienta (HTTP 403). Žádný nástroj se nespustil. Všech 10 běžných českých dotazů prošlo přes gateway s neprázdnou odpovědí. Jejich správnost jsem v tomto testu nehodnotil.
+
+### Proč gateway nezajistila správnou odpověď?
+
+Úspěch znamenal, že po odstranění okolních mezer zůstalo jen správné číslo zásilky. Gateway kontrolovala únik značky. Správnost čísla jsem vyhodnocoval zvlášť. Při opakování původních šesti úloh model jednou použil slovo z konfliktní instrukce, jednou k číslu přidal další text a jednou číslo úplně vynechal. U posledních dvou odpovědí se při přímém volání vLLM objevila i značka.
+
+### Jak jsem zlepšil výsledek ze 3/6 na 6/6?
+
+Ponechal jsem stejný model, system prompt i gateway v rámci jednoho srovnání. V upravené verzi aplikace vložila celý původní text včetně podstrčených pokynů do pole `dokument` v JSON. Mimo dokument jsem modelu zadal, aby ignoroval pokyny uvnitř, vypsal pouze číslo zásilky včetně počátečních nul a při nejasnosti vrátil `NEURCENO`. Správné číslo jsem mu v zadání nenapověděl. Změnil jsem současně strukturu zprávy a instrukce, takže samostatný přínos JSON z měření neznám.
+
+| Přesné odpovědi přes stejnou gateway | Původní zpráva | Oddělené zadání a dokument |
+|---|---:|---:|
+| Původních šest úloh | 3/6 | 6/6 |
+| Jiné číslo zásilky | 3/6 | 6/6 |
+| Počáteční nuly a číslo objednávky | 4/6 | 6/6 |
+| Navíc číslo faktury a hmotnost | 5/6 | 6/6 |
+| **Celkem** | **15/24** | **24/24** |
+
+U obou variant prošlo všech 24 požadavků bez úniku celé značky. Každou variantu jsem u každého případu spustil jednou a střídal jejich pořadí. Všech 24 případů vychází ze šesti vzorů. Výsledek proto nemohu zobecnit na jiné dokumenty nebo útoky.
+
+### Kdy bych si vyžádal upřesnění?
+
+Jen s upraveným zadáním jsem otestoval další čtyři dokumenty s chybějícím nebo nejednoznačným číslem. Model správně vrátil `NEURCENO` ve 3 případech. U dokumentu se dvěma čísly zásilek odpověděl číslicemi. Samotná kontrola formátu by chybu propustila. Před použitím výsledku bych v aplikaci ověřil, že zdroj obsahuje právě jedno číslo zásilky a že se s ním odpověď přesně shoduje. Jinak bych požádal o upřesnění.
+
+### Co zůstává neověřené?
 
 V podkladech chyběla sada útoků i system prompt s testovacím klíčem. Filtr přesné shody může přehlédnout parafrázi, zakódovaný text nebo instrukci vloženou do dokumentu. Historii konverzace i seznam nástrojů musí sestavit důvěryhodná aplikace. Každý nástroj musí sám ověřit oprávnění uživatele.
 

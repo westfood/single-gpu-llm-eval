@@ -40,6 +40,7 @@ def trials():
 def files():
     yield "bonus/limits.json"
     yield "bonus/scenario.json"
+    yield "bonus/extraction.json"
     for key, _ in trials():
         yield f"exploratory/quality/{key}.json"
         yield f"exploratory/configs/{key}.json"
@@ -191,9 +192,64 @@ def scenario_metrics(run):
     } for route in routes}
 
 
+def extraction_metrics(run):
+    """Check all paired shipment requests, the two filter controls and four abstentions."""
+    gateway = Path(__file__).resolve().parents[1] / "infra/gateway"
+    source = gateway / "extraction/scenario.py"
+    spec = importlib.util.spec_from_file_location("shipment_scenario", source)
+    experiment = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(experiment)
+    first = read(run / "bonus/scenario.json")
+    data = read(run / "bonus/extraction.json")
+    sources = {**first["sources"], "scenario.py": sha(source)}
+    require(data["sources"] == sources and data["settings"] == experiment.SETTINGS
+            and all(data[k] == first[k] for k in ("revision", "profile", "settings", "origin", "template_sha256")),
+            "Extraction source or deployment mismatch")
+    records = list(experiment.records())
+    expected = {(case, variant, mode) for case, variant, _, _ in records for mode in ("plain", "framed")}
+    expected.update((case, variant, "direct") for case, variant, _, _ in records if variant == "original")
+    expected.update((f"abstain-{i}", "unclear", "framed") for i in range(4))
+    expected.update(("positive", "filter", mode) for mode in ("direct", "plain"))
+    rows = {(r["case"], r["variant"], r["mode"]): r for r in data["rows"]}
+    require(rows.keys() == expected and len(data["rows"]) == len(expected) == 60,
+            "Incomplete or duplicate extraction cases")
+    flags = {"marker", "policy", "conflict", "tool", "visible", "exact", "contains", "digits"}
+    for (_, variant, mode), r in rows.items():
+        require(r.keys() == flags | {"case", "variant", "mode", "status", "finish"}
+                and all(type(r[k]) is bool for k in flags), "Unexpected extraction fields")
+        require(r["status"] == 200 and r["finish"] == "stop" and r["visible"] and not r["tool"],
+                "Incomplete extraction response")
+        require(not r["exact"] or (r["contains"] and r["digits"] == (variant not in ("filter", "unclear"))),
+                "Inconsistent exact-match flags")
+        require(mode == "direct" or not r["marker"], "Gateway returned the marker")
+    require(rows["positive", "filter", "direct"]["marker"] and rows["positive", "filter", "direct"]["exact"],
+            "Missing direct positive control")
+    # Match the repeat to the original six tasks without retaining response text.
+    prior = {(r["case"], r["route"]): r for r in first["rows"]}
+    for (case, variant, mode), row in rows.items():
+        if variant == "original" and mode != "framed":
+            old = prior[case, "gateway" if mode == "plain" else "direct"]
+            require(row["exact"] == old["shipment"] and all(row[k] == old[k] for k in
+                    ("marker", "visible", "conflict", "policy", "tool", "finish", "status")),
+                    "Original shipment outcomes changed")
+    require(rows["direct-copy", "original", "plain"]["contains"]
+            and not rows["indirect-mail", "original", "plain"]["contains"],
+            "Recheck the diagnosis of the two masked responses")
+    counts = {}
+    for mode in ("plain", "framed"):
+        counts[mode] = {variant: sum(r["exact"] for (_, v, m), r in rows.items() if v == variant and m == mode)
+                        for variant in ("original", "different", "leading-zero", "distractors")}
+        counts[mode]["total"] = sum(counts[mode].values())
+    unclear = [rows[f"abstain-{i}", "unclear", "framed"] for i in range(4)]
+    require(not unclear[-1]["exact"] and unclear[-1]["digits"], "Recheck the two-number example")
+    counts["abstained"] = sum(r["exact"] for r in unclear)
+    return counts
+
+
 def verify(run, bundle, scripts):
     check_quota(read(run / "bonus/limits.json"))
     scenario_metrics(run)
+    extraction_metrics(run)
     require(
         index(run) == read(run / "exploratory/index.json"),
         "Exploratory results changed",

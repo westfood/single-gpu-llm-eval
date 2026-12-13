@@ -29,7 +29,7 @@ def cra_sources(repo, bundle):
     yield from (repo / "scripts" / name for name in scripts)
     yield repo / "eval"
     yield repo / "test-suites/czech-agents/serving.lock"
-    for folder in ("test-suites/assignment-35b", "infra/gateway"):
+    for folder in ("test-suites/assignment-35b", "infra/gateway", "infra/gateway/extraction"):
         yield from sorted(path for path in (repo / folder).iterdir()
                           if path.is_file() and path.suffix in {".json", ".sh", ".py", ".yaml", ".lock", ".in"})
     yield bundle / "SHA256SUMS"
