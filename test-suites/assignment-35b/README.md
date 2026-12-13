@@ -1,10 +1,14 @@
 # Jedna L40S a Qwen3.6-35B-A3B
 
-**TLP CRA: AMBER** · Podklady pro komisi. Archiv obsahuje i původní vstupy CRA a odpovědi modelu. Uchovávejte ho neveřejně.
+**TLP CRA: AMBER** · Podklady pro komisi. Archiv obsahuje původní vstupy CRA i odpovědi modelu.
 
 Začněte souborem [report.pdf](report.pdf). V [review.md](review.md) jsou podklady k obhajobě. Všechny cesty níže platí od kořene rozbaleného archivu. V běžném checkoutu odpovídá adresář `source/` kořeni repozitáře. Pro novou sadu v repozitáři použijte `./eval verify assignment-35b`, `./eval prepare assignment-35b` a `./eval run assignment-35b trial-01`. Starší sada `assignment` používá jiný model.
 
-## Ověření výsledků bez GPU
+## Ověření z repozitáře
+
+Po naklonování spusťte v kořeni repozitáře `python3 -B scripts/check_submission.py`. Skript zkontroluje archiv `submission/CRA-Qwen35B-L40S.tar.xz` a porovná zabalený hodnotitel s obsahem `test-suites/assignment/bundle/`. Na Linuxu x86-64 lze příkazem `python3.13 -B scripts/check_submission.py --replay` navíc přepočítat všech 58 výsledků. Soubory z původního ZIP jsou již rozbalené. Pro ruční porovnání původního souboru je vyhrazená cesta `private/assignment/balicek-resitel_heslo.zip`.
+
+## Ověření výsledků z rozbaleného archivu bez GPU
 
 První kontrola potřebuje jen standardní knihovnu Pythonu (doporučen Python 3.12 nebo novější). Ověří manifest, vstupy, otisky kódu měření a rekonstrukci chatu. Znovu spočítá tabulky z požadavků, vzorků GPU a výsledků hodnotitele. Porovná HTML a data s odevzdanými soubory. PDF má vlastní kontrolní součet. Soubor SHA256SUMS ověřuje integritu, původ archivu musí garantovat předávací kanál.
 
@@ -19,7 +23,8 @@ umask 077
 work=$(mktemp -d)
 cp -R source/test-suites/assignment/bundle "$work/bundle"
 mkdir "$work/bin"
-ln -s "$(command -v python3.13)" "$work/bin/python3"
+printf '%s\n' '#!/bin/sh' 'exec python3.13 "$@"' > "$work/bin/python3"
+chmod 700 "$work/bin/python3"
 export PATH="$work/bin:$PATH"
 bash "$work/bundle/instalace_offline.sh"
 "$work/bundle/.venv/bin/python" -B source/scripts/replay.py --record-ifeval-variation \
