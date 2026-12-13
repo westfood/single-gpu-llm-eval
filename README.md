@@ -4,6 +4,8 @@
 
 [Three-page report in Czech](submission/report.pdf) · [Defense notes](submission/review.md) · [Complete evidence archive](submission/CRA-Qwen35B-L40S.tar.xz) · [Detailed reproduction guide](test-suites/assignment-35b/README.md)
 
+[Czech presentation with speaker notes](presentation/CRA-Obhajoba.pptx) · [Defense preparation guide](presentation/Priprava-na-obhajobu.docx) · [vLLM launch parameters](test-suites/assignment-35b/README.md#parametry-spuštění-vllm)
+
 ## Reproduce the submitted result without a GPU
 
 Use Python 3.12 or newer on Linux or macOS. No model download, API key or third-party Python packages are needed for this check.

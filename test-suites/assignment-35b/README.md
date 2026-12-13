@@ -63,7 +63,7 @@ Když všichni uživatelé odešlou první požadavek najednou, obě kritéria C
 
 **TTFT** (time to first token) zahrnuje frontu a zpracování promptu (prefill). **Decode** měří rychlost generování po prvním tokenu. **Prefix caching** umožňuje vLLM znovu použít výpočty pro shodný začátek promptu. U agentů to často zahrnuje i předchozí kroky téže konverzace.
 
-Soubor `tuning.json` obsahuje výsledky čtyř doplňkových měření z `measurements/tuning/`. Všechna mají zapnutý prefix caching, limit 4 096 tokenů na batch a nejvýše 32 sekvencí. Příkaz pro ověření archivu přepočítá výsledky ze záznamů jednotlivých požadavků.
+Soubor `tuning.json` obsahuje výsledky čtyř doplňkových měření z `measurements/tuning/`. Všechna mají zapnutou funkci prefix caching, limit 4 096 tokenů na batch a nejvýše 32 sekvencí. Příkaz pro ověření archivu přepočítá výsledky ze záznamů jednotlivých požadavků.
 
 - `grid/4096-32` snižuje limit `max_num_batched_tokens` z původních 8 192 na 4 096.
 - `refine/4096-32-pace` spouští relace po 350 ms. Pro odhad čekání při současném příchodu přičítám každému uživateli čas od prvního do jeho vlastního startu. Prodleva se započítá jen v prvním kroku.
@@ -115,6 +115,36 @@ bash test-suites/assignment-35b/suite.sh run
 bash test-suites/assignment-35b/suite.sh report
 ```
 
+### Parametry spuštění vLLM
+
+Pro hlavní měření (`prefix`, horní tabulka na straně 2) spouští sada níže uvedený příkaz. Oba starty měly shodné parametry. Pro čitelnost nahrazuji absolutní cesty k vLLM a modelu proměnnými z `measurements/configuration.json`. Příkaz slouží ke kontrole parametrů. Při reprodukci jej spustí automaticky `suite.sh run` z předchozího postupu.
+
+```bash
+"$EVAL_VLLM" serve "$EVAL_WEIGHTS" \
+  --served-model-name local-model --host 127.0.0.1 --port 8142 \
+  --dtype bfloat16 --max-model-len 32768 --gpu-memory-utilization 0.88 \
+  --max-num-seqs 32 --max-num-batched-tokens 8192 \
+  --enable-chunked-prefill --enable-prefix-caching --attention-backend FLASHINFER \
+  --reasoning-parser qwen3 --language-model-only \
+  --default-chat-template-kwargs '{"enable_thinking":false}' \
+  --enable-auto-tool-choice --tool-call-parser qwen3_coder --generation-config vllm
+```
+
+Při startu vLLM 0.19.1 vypsal tyto řádky (bez časových značek a identifikátorů procesů).
+
+```text
+The model is convertible to awq_marlin during runtime. Using awq_marlin kernel.
+Using AttentionBackendEnum.FLASHINFER backend.
+Available KV cache memory: 15.99 GiB
+GPU KV cache size: 209,088 tokens
+```
+
+- Revizi modelu a prostředí zachycuje `measurements/configuration.json`. Verze knihoven jsou v `measurements/driver-packages.json` a `measurements/scorer-packages.json`. Instalaci řídí mimo jiné `source/test-suites/czech-agents/serving.lock`.
+- `measurements/prefix-launch.json` uvádí volání skriptu. Jeho původní znění je v `measurements/measured-source/serve.sh`. Varianta `baseline` vypíná prefix caching, `slots8` navíc snižuje počet sekvencí na 8 a `prefill2k` místo toho snižuje limit tokenů na batch na 2 048. KV cache zůstává u všech čtyř variant v BF16.
+- `measurements/prefix-cache.json` a `measurements/memory-log.json` zachycují nastavení a kapacitu. 15,99 GiB je společná rezervace pro KV cache a stav vrstev s linear attention. Odhad 209 088 tokenů platí pro celou kartu.
+
+### Doplňková měření
+
 Pro zopakování doplňkových měření pokračujte ve stejném shellu v adresáři `source` po dokončení základní sady. Ponechte GPU vyhrazenou pro měření a volný místní port 8142.
 
 ```bash
@@ -139,7 +169,7 @@ bash source/scripts/print-report.sh "$out"
 ## Co zkontrolovat v datech
 
 - `source-revision.txt` a `SHA256SUMS` identifikují vybrané zdrojové soubory včetně lokálních změn. Archiv neobsahuje historii Git, váhy ani přístupové údaje.
-- `measurements/configuration.json`, `model-config.json`, `*-launch.json`, `*-cache.json`, `memory-log.json` a `hardware.txt` dokládají checkpoint, nastavení, bloky cache a paměť. Absolutní cesty zachycují původní běh. Na novém stroji se odvodí z EVAL_ROOT.
+- `measurements/configuration.json`, `model-config.json`, `*-launch.json`, `*-cache.json`, `memory-log.json` a `hardware.txt` dokládají checkpoint, nastavení, bloky KV cache a paměť. Absolutní cesty zachycují původní běh. Na novém stroji se odvodí z EVAL_ROOT.
 - `measurements/*-smoke.json` odděluje skutečnou volbu nástroje a kontrolu JSON od zátěžového testu. V zátěži se volání nástrojů vkládají řízeně, aby všem relacím rostl kontext i při chybě modelu. Generátor je v `scenarios/agent_scenar.py`, vzor v `scenarios/vzor_request.json`.
 - `measurements/profile-a-inputs/` obsahuje přesné dotazy a původní ID. Ve složkách `profile-a-*`, `*-agent-*` a `full-load` jsou požadavky, relace a vzorky využití GPU a KV cache v JSONL. `recomputed.json` obsahuje i výsledky podle kroku a délky kontextu.
 - `measurements/quality/` obsahuje tři základní běhy, tři samostatné změny a test pod zátěží. `selection.json` zachycuje výběr podle dosažené souběžnosti a nižšího horšího p95 při jedné a pěti relacích. `overlap.json` a události relací dokládají překryv. Hodnotitel je další klient. Kapacita se počítá z oddělených šestikrokových běhů. Rozhodující údaj v `deployment.json` je `capacity.highest_passing`.

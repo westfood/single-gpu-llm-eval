@@ -76,9 +76,9 @@ def int4_comparison(trial, baseline, loaded, tuning, full):
             and timed["users_ge_15"] == 0 and timed["median_tps"] > ref["median_tps"]
             and timed["recall"] < timed["sessions"] and traffic["recall"] < traffic["n"]
             and full["recall_pass"] == full["sessions_attempted"], "Reassess Qwen4 INT4")
-    paragraph = (f"Qwen4-35B-A3B INT4 jsem zamítl. Stejně jako Qwen3.6 splnil oba cíle při pěti relacích. "
-                 f"Při deseti už překročil limit pro první token (p95 {number(bursts[10]['p95'])} s). "
-                 f"Při zátěži 20 relací získal na 320 úlohách CRA {number(gate['mean'])} %, zatímco Qwen3.6 získal "
+    paragraph = (f"Qwen4-35B-A3B INT4 jsem zamítl. Pět relací zvládl, "
+                 f"při deseti překročil limit TTFT (p95 {number(bursts[10]['p95'])} s). "
+                 f"Při 20 relacích získal na 320 úlohách CRA {number(gate['mean'])} %, zatímco Qwen3.6 získal "
                  f"{number(loaded['mean'])} %. Včetně rozběhu a doběhu Qwen4 vrátil chybný kód v {traffic['n'] - traffic['recall']} z "
                  f"{count(traffic['n'])} relací. Qwen3.6 uspěl ve všech {count(full['sessions_attempted'])} relacích.")
     faq = f"""### Proč jsem zamítl Qwen4 INT4, když generoval o něco rychleji?
@@ -143,7 +143,7 @@ def hybrid_comparison(hybrids, baseline, perf, q36_hit, loaded, tuning):
                       "U varianty Avesed používají směrovaní experti 4bitové váhy. Další části modelu si zachovávají vyšší přesnost.")
     faq = f"""{alternative}### Jak dopadly ostatní modely při dvaceti souběžných startech?
 
-Pro každý model uvádím jeden běh se zapnutým prefix caching. U Qwen3.6 jde o původní konfiguraci s limitem 8 192 tokenů na batch. Poslední sloupec uvádí jeden test kvality bez souběžné zátěže s toutéž konfigurací.
+Pro každý model uvádím jeden běh se zapnutou funkcí prefix caching. U Qwen3.6 jde o původní konfiguraci s limitem 8 192 tokenů na batch. Poslední sloupec uvádí jeden test kvality bez souběžné zátěže s toutéž konfigurací.
 
 | Model | TTFT p95 | Min. tok/s | Správný kód | Skóre |
 |---|---:|---:|---:|---:|
@@ -160,7 +160,7 @@ U Granite jsem v posledním kroku zapnul ve vLLM structured outputs. Regulární
 
 V konfiguraci Qwen4 má {q4['layers'].count('linear_attention')} vrstev označení `linear_attention` a dalších {q4['layers'].count('full_attention')} označení `full_attention`. Při pěti relacích splnil Qwen4 FP8 oba cíle CRA s TTFT p95 {number(five['p95'])} s a minimem {number(five['minimum'])} tok/s. Už při deseti relacích stouplo p95 na {number(ten['p95'])} s.
 
-U Qwen4 FP8 klesl podíl tokenů nalezených v prefix cache z {number(ten['prefix_hit_pct'],1)} % při deseti relacích na {number(twenty['prefix_hit_pct'],1)} % při dvaceti. U Qwen3.6 byl při dvaceti relacích {number(q36_hit,1)} %. Qwen4 FP8 proto musel znovu zpracovat mnohem větší část historie. To může vysvětlit část rozdílu v TTFT.
+U Qwen4 FP8 klesl podíl tokenů, pro které vLLM díky funkci prefix caching znovu využil KV cache, z {number(ten['prefix_hit_pct'],1)} % při deseti relacích na {number(twenty['prefix_hit_pct'],1)} % při dvaceti. U Qwen3.6 byl při dvaceti relacích {number(q36_hit,1)} %. Qwen4 FP8 proto musel znovu zpracovat mnohem větší část historie. To může vysvětlit část rozdílu v TTFT.
 
 {cache_note}
 
@@ -277,8 +277,8 @@ def review(run, evidence, info, tuning=None, hybrids=None):
                   f"trvalo příliš dlouho (p95 {number(burst['by_step'][1]['ttft_p95'])} s). Při 20 relacích čekalo ve frontě až "
                   f"{int(many['peak_waiting'])} požadavků, přestože využití KV cache nepřesáhlo {number(100*many['peak_kv'],1)} %. "
                   "Latenci zvyšuje hlavně fronta a zpracování promptu (prefill).")
-    tradeoffs = (f"Při 20 relacích byl podíl tokenů nalezených v cache (prefix cache hit rate) {number(hit,1)} %. "
-                 "Započítává se i historie téže relace. Po zapnutí prefix caching vzrostla propustnost z "
+    tradeoffs = (f"Při 20 relacích vLLM znovu využil KV cache pro {number(hit,1)} % dotazovaných tokenů. "
+                 "Započítává se i historie téže relace. Po zapnutí funkce prefix caching vzrostla propustnost z "
                  f"{number(perf['baseline-agent-20']['aggregate_output_tps'],1)} na "
                  f"{number(many['aggregate_output_tps'],1)} tok/s. Při omezení na osm sekvencí vzrostl p95 TTFT na "
                  f"{number(perf['slots8-agent-20']['ttft_p95'])} s. S limitem 2 048 tokenů na batch činil "
@@ -394,11 +394,12 @@ Jen s upraveným zadáním jsem otestoval další čtyři dokumenty s chybějíc
 ### Co zůstává neověřené?
 
 """
-    model = ("Se 4bitovou AWQ se na L40S vejde celý Qwen3.6-35B-A3B (cyankiwi) i s cache pro dlouhé konverzace. "
-             "Díky architektuře Mixture of Experts (MoE) "
-             "se pro každý token aktivují asi 3 miliardy parametrů. V paměti ale zůstává celý model. "
-             "Vliv 4bitové kvantizace na kvalitu modelu 35B nelze na jedné L40S přímo změřit. "
-             "Pro srovnání by bylo nutné spustit stejný model v BF16, jehož samotné váhy vyžadují "
+    model = ("Díky 4bitové kvantizaci AWQ se na L40S vejdou váhy modelu Qwen3.6-35B-A3B (cyankiwi) "
+             "a zbývá dostatek paměti pro KV cache při dlouhém kontextu a více souběžných relacích. "
+             "Architektura Mixture of Experts (MoE) "
+             "aktivuje asi 3 miliardy parametrů na token. V paměti zůstává celý model. "
+             "Pro ověření vlivu AWQ na kvalitu potřebuji GPU s větší pamětí. "
+             "Samotné váhy téhož modelu v BF16 vyžadují "
              f"přibližně {number(35e9*2/gib,0)} GiB VRAM.")
     comparison = (f"Na L40S jsem otestoval i Qwen2.5-14B-Instruct-AWQ (vLLM {engine}). Jeho váhy se vejdou "
                   f"({number(dense['weight_bytes']/gib)} GiB). Tento dense model ale používá full attention ve všech "
@@ -419,13 +420,13 @@ Jen s upraveným zadáním jsem otestoval další čtyři dokumenty s chybějíc
                 gateway=gateway, overhead=overhead, sustained=sustained,
                 n_full=cfg["layer_types"].count("full_attention"), n_kv=cfg["num_key_value_heads"],
                 head_dim=cfg["head_dim"], recurrent=recurrent, page=count(page), states=number(states),
-                vram=(f"Při 4 bitech na každý parametr by váhy zabraly {number(35e9/2/gib,1)} GiB. "
-                      "Část vrstev si zachovává vyšší přesnost a místo zabírají i parametry kvantizace. "
-                      f"Při stejné rezervě, režii a velikosti cache se do VRAM vejde asi "
+                vram=(f"Při 4 bitech na parametr vychází {number(35e9/2/gib,1)} GiB. "
+                      "Navíc se ukládají parametry kvantizace a část vah ve vyšší přesnosti. "
+                      f"Při stejném rozpočtu na váhy se vejde asi "
                       f"{number((available-m['cache_gib'])*gib/2e9,1)} miliardy parametrů v BF16."),
                 weight_fit=comparison,
                 scale=(f"Pro 20 relací bych vyzkoušel {ceil(20/n)} repliky po {n} relacích, každou na vlastní L40S. "
-                       f"Pro 100 relací vychází {ceil(100/n)} karet plus rezerva pro výpadek. Kvůli cache bych relaci ponechal "
+                       f"Pro 100 relací vychází {ceil(100/n)} karet plus rezerva pro výpadek. Pro opětovné využití KV cache bych relaci ponechal "
                        "na stejné GPU. Chat by měl přednost, agenti vlastní omezenou frontu. Při rozdělení modelu mezi GPU (tensor parallelism) "
                        "bych měřil režii komunikace mezi GPU. Při oddělení fází prefill a decode bych měřil přenos KV cache."),
                 defense=f"""# Qwen3.6-35B-A3B na jedné L40S
@@ -436,15 +437,15 @@ Jen s upraveným zadáním jsem otestoval další čtyři dokumenty s chybějíc
 
 **2. Proč právě tento model?** {model}
 
-U nasazené verze AWQ zabraly váhy {number(m['weights_gib'])} GiB a vLLM vyhradil {number(m['cache_gib'])} GiB pro cache. Při souběžných startech jsem naměřil nejvýše {number(m['sweep_peak_gib'])} GiB. Při trvalé zátěži dosáhlo využití {number(m['peak_gib'])} GiB a zbývalo {number(m['free_at_peak_gib'])} GiB volné VRAM.
+U nasazené verze AWQ zabraly váhy {number(m['weights_gib'])} GiB a vLLM vyhradil {number(m['cache_gib'])} GiB pro KV cache a průběžný stav vrstev s linear attention (SSM state). Při souběžných startech jsem naměřil nejvýše {number(m['sweep_peak_gib'])} GiB. Při trvalé zátěži dosáhlo využití {number(m['peak_gib'])} GiB a zbývalo {number(m['free_at_peak_gib'])} GiB volné VRAM.
 
 {comparison}
 
-**3. Kde se čeká?** Generátor postupně přidává pět odpovědí nástroje s logy. V šestém kroku musí model vrátit přesně ten chybový kód, který dostal ve druhém kroku. Schopnost modelu vybrat a zavolat nástroj ověřuji zvlášť. {bottleneck} Každý běh používá vlastní klíč cache, aby se výsledky předchozího měření nepřenesly do dalšího.
+**3. Kde se čeká?** Generátor postupně přidává pět odpovědí nástroje s logy. V šestém kroku musí model vrátit přesně ten chybový kód, který dostal ve druhém kroku. Generátor vkládá výsledky nástroje sám. Proto jsem zvlášť ověřil, že model ve vzorovém požadavku CRA navrhl volání `get_ticket_status` s argumentem `ticket_id=TEST-101`. Po vložení simulovaného výsledku vrátil JSON se třemi požadovanými poli a stavem „In Review“. Další případy ověřuje sada BFCL. {bottleneck} Každý běh má vlastní hodnotu `cache_salt`, aby prefix caching nemohl využít výpočty z předchozího měření.
 
 **4. Co se stane s kvalitou?** Ve třech měřeních bez zátěže dosáhl model průměrného skóre {number(baseline)} %. Když vedle hodnoticího skriptu běželo 20 relací, dosáhl {number(loaded['mean'])} %. Rozdíl {number(loaded['mean_delta'])} procentního bodu je v mezích zadání. {sustained}
 
-**5. Co bych nasadil?** {path_to_20} Požadavky bych rozděloval podle relace, aby vLLM mohl znovu použít historii uloženou v cache. V testu s LiteLLM Gateway jsem omezil každý API klíč na dva souběžné požadavky. Požadavek druhého uživatele vždy prošel.{opening}
+**5. Co bych nasadil?** {path_to_20} Požadavky bych rozděloval podle relace, aby vLLM mohl znovu využít KV cache pro shodný začátek historie. V testu s LiteLLM Gateway jsem omezil každý API klíč na dva souběžné požadavky. Požadavek druhého uživatele vždy prošel.{opening}
 
 ## Otázky komise
 
@@ -473,9 +474,27 @@ Na tomto modelu se na kartu vešly obě varianty. Po přechodu z BF16 na 4bitovo
 
 Původní generátor uložil výsledek přesné shody, ale nezachoval text poslední odpovědi. Počty v reportu vycházejí z těchto záznamů. V samostatném opakování ukládám i poslední odpověď. Kontrola znovu vytvoří očekávaný kód z původního seedu CRA a porovná jej s odpovědí po odstranění krajních mezer. Tato kontrola nemění původní měření.{proof_note}
 
-### Proč pomáhá prefix caching a kde má limity?
+### Kolik místa má KV cache po načtení modelu?
 
-vLLM může znovu použít výsledek výpočtu pro shodný začátek promptu. Agent proto nemusí v každém kroku znovu zpracovávat celou historii. Při prvním požadavku ale většinu logů ještě v cache nemá. {tradeoffs}
+Při startu konfigurace `prefix` (limit využití VRAM 0,88) vLLM po načtení modelu a profilování ohlásil {number(m['cache_gib'])} GiB pro KV cache a stav SSM. Odhad kapacity {count(int(m['engine_cache_tokens']))} tokenů platí pro celou kartu. Jde o předem vyhrazený prostor. Kolik bloků právě využívají aktivní požadavky, ukazuje metrika využití KV cache. Z kapacity samotné nelze určit, kolik relací splní cíle CRA.
+
+### Odkud se bere {count(m['attention_bytes_per_token'])} B na token?
+
+Každá vrstva s full attention má {cfg['num_key_value_heads']} hlavy pro klíče a hodnoty (KV heads). Každá hlava ukládá pro jeden token dva vektory, klíč (K) a hodnotu (V). Každý vektor má {cfg['head_dim']} čísel v BF16 po dvou bajtech. Na jednu vrstvu tak připadá {cfg['num_key_value_heads']} × 2 × {cfg['head_dim']} × 2 B = {count(m['attention_bytes_per_token']//cfg['layer_types'].count('full_attention'))} B. Po vynásobení počtem vrstev s full attention ({cfg['layer_types'].count('full_attention')}) vychází {count(m['attention_bytes_per_token'])} B na token. Stav vrstev s linear attention počítám zvlášť.
+
+### Proč zůstala KV cache v BF16, když jsou váhy ve 4 bitech?
+
+AWQ se týká vah. KV cache ukládá klíče a hodnoty vypočtené za běhu. BF16 zachovává jejich přesnost bez další kvantizace. Nižší přesnost by ušetřila paměť, ale její dopad na kvalitu a výkon jsem u tohoto modelu samostatně neměřil.
+
+### Co zajišťují FlashInfer a AWQ Marlin?
+
+vLLM plánuje požadavky a spravuje KV cache. Pro výpočet attention při zpracování vstupu (prefill) a generování tokenů (decode) zvolil knihovnu [FlashInfer](https://docs.flashinfer.ai/api/attention.html). Pro násobení matic s vahami kvantizovanými pomocí AWQ vybral [Marlin](https://docs.vllm.ai/en/v0.19.1/api/vllm/model_executor/layers/quantization/awq_marlin/). Volba `awq_marlin` nemění přesnost KV cache. Parametry a výpis ze startu najdete v `README.md` v archivu v části „Parametry spuštění vLLM“. Kapacitu dokládá `measurements/memory-log.json`.
+
+### Jaký je rozdíl mezi KV cache a funkcí prefix caching?
+
+**KV cache** uchovává klíče a hodnoty předchozích tokenů ve vrstvách s full attention. Při generování jedné odpovědi je model používá i ve výchozí konfiguraci `baseline`.
+
+**Prefix caching** umožňuje využít stejné bloky KV cache i v dalším požadavku, pokud se jeho počáteční tokeny přesně shodují a bloky jsou stále k dispozici. Agent tak může přeskočit výpočet pro dosavadní historii. Nové logy musí zpracovat a odpověď vygenerovat. {tradeoffs}
 
 Když 20 agentů začalo najednou, konfigurace `prefix` dosáhla p95 TTFT {p95_20} s a nejpomalejší relace {slow_20} tok/s. Při trvalé zátěži se souběžným testem kvality se rychlosti pohybovaly od {number(min(rates))} do {number(max(rates))} tok/s. Po {session_pct} % času bylo aktivních všech 20 relací, po {request_pct} % času měly všechny současně odeslaný požadavek. Krátké mezery vznikaly mezi kroky a při spouštění dalších relací.
 
@@ -493,11 +512,11 @@ Do limitu 32 768 tokenů se musí vejít i šablona chatu, popisy nástrojů a o
 
 ### Co kdyby karta měla dvojnásobnou VRAM?
 
-S {number(m['total_gib']*2)} GiB bych otestoval stejný 35B model v BF16. Při zachování dnešní velikosti cache a režie by zbývalo odhadem {number(m['total_gib']*2-35e9*2/gib-m['cache_gib']-m['residual_at_peak_gib'])} GiB. Porovnal bych kvalitu s AWQ a latenci se dvěma samostatnými replikami na dvou L40S.
+S {number(m['total_gib']*2)} GiB bych otestoval stejný 35B model v BF16. Při stejné režii a rezervaci pro KV cache a stav SSM by zbývalo odhadem {number(m['total_gib']*2-35e9*2/gib-m['cache_gib']-m['residual_at_peak_gib'])} GiB. Porovnal bych kvalitu s AWQ a latenci se dvěma samostatnými replikami na dvou L40S.
 
 ### Co bych změnil pro nepřetržitý provoz?
 
-Pro každou relaci bych zachoval stejnou repliku. Nastavil bych společné kvóty, maximální délku fronty a nejdelší přípustné čekání. Sledoval bych latenci od přijetí požadavku na gateway, délku fronty, odmítnuté požadavky, chyby a využití cache. Nechal bych rezervu pro výpadek jedné repliky a nové verze nasazoval postupně s možností návratu.
+Pro každou relaci bych zachoval stejnou repliku. Nastavil bych společné kvóty, maximální délku fronty a nejdelší přípustné čekání. Sledoval bych latenci od přijetí požadavku na gateway, délku fronty, odmítnuté požadavky, chyby a využití KV cache. Nechal bych rezervu pro výpadek jedné repliky a nové verze nasazoval postupně s možností návratu.
 
 ### Co ověřil test LiteLLM Gateway?
 

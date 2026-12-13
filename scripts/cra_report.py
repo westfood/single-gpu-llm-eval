@@ -80,24 +80,23 @@ def deployment(run, evidence, info, notes):
     body = f"""<aside>{decision} {selection}</aside>
     <h2>Proč Qwen3.6-35B-A3B se 4bitovou kvantizací AWQ</h2>
     <p>{escape(notes['model_choice'])}</p>
-    <p>Model běží na vLLM {escape(driver['vllm'])} s knihovnou FlashInfer a poskytuje lokální API kompatibilní s OpenAI.
-    Aktivace a KV cache jsou v BF16. Režim <code>thinking</code> je vypnutý. Model správně zavolal
-    <code>get_ticket_status</code> pro TEST-101. Po předání výsledku vrátil v režimu JSON tři požadovaná pole
-    a stav „In Review“.</p>
+    <p>vLLM {escape(driver['vllm'])} používá FlashInfer pro attention a Marlin pro váhy AWQ. Aktivace a KV cache jsou v BF16,
+    <code>thinking</code> je vypnutý. Na API kompatibilním s OpenAI jsem ověřil volání <code>get_ticket_status</code> pro TEST-101.
+    Po simulované odpovědi nástroje model vrátil JSON se třemi požadovanými poli a stavem „In Review“.</p>
     <p>{escape(notes['weight_fit'])}</p>
+    <small>Parametry spuštění a postup reprodukce najdete v README.md v archivu v části „Nové měření na GPU“.</small>
     <h2>Využití VRAM při zapnuté funkci prefix caching</h2>"""
-    body += table(["VRAM", "Váhy", "Cache vLLM", "Režie", "Max. využití", "Volná VRAM"],
+    body += table(["VRAM", "Váhy", "KV cache a stav SSM", "Režie", "Max. využití", "Volná VRAM"],
                   [["GiB", *[number(mem[k]) for k in ("weights_gib", "cache_gib",
                              "residual_at_peak_gib", "peak_gib", "free_at_peak_gib")]]])
-    body += f"""<p>KV cache pro vrstvy s <b>full attention</b> potřebuje {count(mem['attention_bytes_per_token'])} B na token
-    ({notes['n_full']} vrstev × 2 pro K a V × {notes['n_kv']} KV heads × {notes['head_dim']} × 2 B).
-    Při 16 000 tokenech na vstupu a 400 na výstupu je to {number(kv['1'])} GiB na relaci a {number(kv['20'])} GiB pro 20 relací.
-    Dalších {notes['states']} GiB zabere stav vrstev s <b>linear attention</b>
-    ({notes['recurrent']} vrstev × 20 relací × {notes['page']} B). Do rezervované paměti se musí vejít i mezistavy a zarovnání bloků.</p>
+    body += f"""<p>KV cache pro <b>full attention</b> vyžaduje {count(mem['attention_bytes_per_token'])} B na token
+    ({notes['n_full']} vrstev × {notes['n_kv']} KV heads × 2 vektory (K a V) × {notes['head_dim']} čísel × 2 B).
+    Pro 16 000 vstupních a 400 výstupních tokenů je to {number(kv['1'])} GiB na relaci a {number(kv['20'])} GiB pro 20 relací.
+    Stav vrstev s <b>linear attention</b> (SSM) zabere nejméně {notes['states']} GiB
+    ({notes['recurrent']} vrstev × 20 relací × {notes['page']} B) plus mezistavy a zarovnání bloků.</p>
     <p>{escape(notes['vram'])}</p>
-    <small>Celková VRAM je {number(mem['total_gib'])} GiB. Podle nvidia-smi (vzorkování po 1 s) bylo maximum při souběžných startech {number(mem['sweep_peak_gib'])} GiB,
-    při trvalé zátěži {number(mem['full_load_peak_gib'])} GiB. Režii jsem odhadl odečtením vah a cache podle vLLM od vyšší hodnoty.
-    Kratší výkyvy mohly měření uniknout.</small>
+    <small>Z {number(mem['total_gib'])} GiB zabraly současné starty až {number(mem['sweep_peak_gib'])} GiB, trvalá zátěž {number(mem['full_load_peak_gib'])} GiB.
+    Od maxima jsem odečetl váhy a rezervaci pro KV cache a stav SSM. Vzorkování nvidia-smi po 1 s může minout krátké špičky.</small>
     <h2>Profil A · jeden uživatel v chatu (prefix caching)</h2>"""
     body += table(["České dotazy", "Počet", "Vstup", "Výstup", "p50 ms", "p95 ms", "Decode", "Celkem", "Limit"], chat)
     body += f"""<small>Délky jsou v tokenech. TTFT (time to first token) měřím od odeslání požadavku do prvního tokenu. Uvádím medián (p50) a 95. percentil (p95).
@@ -140,17 +139,17 @@ def performance_page(evidence, info, notes):
                          number(row["aggregate_output_tps"], 1), number(row["peak_gpu_pct"], 0),
                          number(row["peak_kv"] * 100, 1), f"{row['recall_pass']}/{n}",
                          f"{status.get('length', 0)}/{errors}"])
-    body = """<p>Agenti začínají současně se stejným system promptem a popisem nástrojů. V pěti krocích dostanou
-    logy CRA jako odpovědi nástroje. V šestém musí uvést kód z druhého kroku. Volbu nástroje testuji
-    zvlášť na ticketu TEST-101 a v sadě BFCL.</p>
-    <p><b>baseline</b> používá 88 % VRAM, kontext 32 768 tokenů, 32 sekvencí a chunked prefill
-    (zpracování vstupu po částech, limit 8 192 tokenů na batch). Varianty mění vždy jeden parametr.
-    <b>prefix</b> znovu využívá shodný začátek promptu (prefix caching), <b>slots8</b> povoluje 8 sekvencí
-    a <b>prefill2k</b> omezuje batch na 2 048 tokenů.</p>
+    body = """<p>Agenti začínají současně se stejným system promptem a popisem nástrojů. Generátor sám vloží pět výstupů
+    nástroje s logy CRA. V šestém kroku agent vrací kód z druhého kroku. Volbu nástroje proto ověřuji zvlášť
+    na ticketu TEST-101 a v sadě BFCL.</p>
+    <p>Všechny varianty používají KV cache. <b>baseline</b> má limit 88 % VRAM, kontext 32 768 tokenů,
+    32 sekvencí a chunked prefill (8 192 tokenů na batch). Měním vždy jednu volbu. Jen <b>prefix</b> zapíná
+    prefix caching pro opětovné využití KV cache při shodném začátku požadavků.
+    <b>slots8</b> povoluje 8 sekvencí a <b>prefill2k</b> omezuje batch na 2 048 tokenů.</p>
     <div class="matrix">"""
-    body += table(["Varianta", "Relací", "p50 s", "p95 s", "Min. tok/s", "Σ tok/s", "GPU %", "KV %", "Kód", "Limit/chyby"], rows)
+    body += table(["Varianta", "Relací", "p50 s", "p95 s", "Min. tok/s", "Σ tok/s", "GPU %", "KV cache %", "Kód", "Limit/chyby"], rows)
     body += f"""</div><small>p50 a p95 udávají TTFT včetně fronty. Min. je rychlost nejpomalejší relace, Σ je celková propustnost.
-    GPU a KV uvádějí maximální využití. Kód udává podíl správných odpovědí v šestém kroku. Limit/chyby uvádí počet zkrácení při 400 tokenech a počet chyb včetně odmítnutí.
+    U GPU a KV cache uvádím maximální využití. Kód udává podíl správných odpovědí v šestém kroku. Limit/chyby uvádí počet zkrácení při 400 tokenech a počet chyb včetně odmítnutí.
     Pro M vyžaduji správné kódy, žádné chyby ani zkrácení.</small>
     <p>{escape(notes['bottleneck'])}</p>"""
     if notes.get("tuning"):

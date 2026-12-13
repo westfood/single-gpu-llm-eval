@@ -4,17 +4,17 @@
 
 **1. Kolik relací služba zvládne?** Na jedné kartě může běžet dvacet agentních relací. Pokud ale trváme na obou cílech CRA, z testovaných úrovní vychází **M = 5**. První token musí u 95 % požadavků dorazit do 2 sekund. Pak musí model v každé relaci generovat alespoň 15 tokenů za sekundu. Po zapnutí funkce prefix caching byl při 5 relacích p95 TTFT 1,46 s. Nejpomalejší relace dosáhla 33,06 tok/s. Všech 30 odpovědí se vešlo do limitu a všechny relace vrátily správný kód. Při 10 relacích už p95 TTFT vzrostl na 2,67 s.
 
-**2. Proč právě tento model?** Se 4bitovou AWQ se na L40S vejde celý Qwen3.6-35B-A3B (cyankiwi) i s cache pro dlouhé konverzace. Díky architektuře Mixture of Experts (MoE) se pro každý token aktivují asi 3 miliardy parametrů. V paměti ale zůstává celý model. Vliv 4bitové kvantizace na kvalitu modelu 35B nelze na jedné L40S přímo změřit. Pro srovnání by bylo nutné spustit stejný model v BF16, jehož samotné váhy vyžadují přibližně 65 GiB VRAM.
+**2. Proč právě tento model?** Díky 4bitové kvantizaci AWQ se na L40S vejdou váhy modelu Qwen3.6-35B-A3B (cyankiwi) a zbývá dostatek paměti pro KV cache při dlouhém kontextu a více souběžných relacích. Architektura Mixture of Experts (MoE) aktivuje asi 3 miliardy parametrů na token. V paměti zůstává celý model. Pro ověření vlivu AWQ na kvalitu potřebuji GPU s větší pamětí. Samotné váhy téhož modelu v BF16 vyžadují přibližně 65 GiB VRAM.
 
-U nasazené verze AWQ zabraly váhy 22,03 GiB a vLLM vyhradil 15,99 GiB pro cache. Při souběžných startech jsem naměřil nejvýše 41,94 GiB. Při trvalé zátěži dosáhlo využití 41,96 GiB a zbývalo 3,03 GiB volné VRAM.
+U nasazené verze AWQ zabraly váhy 22,03 GiB a vLLM vyhradil 15,99 GiB pro KV cache a průběžný stav vrstev s linear attention (SSM state). Při souběžných startech jsem naměřil nejvýše 41,94 GiB. Při trvalé zátěži dosáhlo využití 41,96 GiB a zbývalo 3,03 GiB volné VRAM.
 
-Qwen4-35B-A3B INT4 jsem zamítl. Stejně jako Qwen3.6 splnil oba cíle při pěti relacích. Při deseti už překročil limit pro první token (p95 2,28 s). Při zátěži 20 relací získal na 320 úlohách CRA 92,70 %, zatímco Qwen3.6 získal 96,07 %. Včetně rozběhu a doběhu Qwen4 vrátil chybný kód v 6 z 3 384 relací. Qwen3.6 uspěl ve všech 3 831 relacích.
+Qwen4-35B-A3B INT4 jsem zamítl. Pět relací zvládl, při deseti překročil limit TTFT (p95 2,28 s). Při 20 relacích získal na 320 úlohách CRA 92,70 %, zatímco Qwen3.6 získal 96,07 %. Včetně rozběhu a doběhu Qwen4 vrátil chybný kód v 6 z 3 384 relací. Qwen3.6 uspěl ve všech 3 831 relacích.
 
-**3. Kde se čeká?** Generátor postupně přidává pět odpovědí nástroje s logy. V šestém kroku musí model vrátit přesně ten chybový kód, který dostal ve druhém kroku. Schopnost modelu vybrat a zavolat nástroj ověřuji zvlášť. Při 5 relacích překročil p95 TTFT u varianty baseline limit 2 s poprvé v kroku č. 3 (až 15 235 tokenů). Varianta prefix uspěla i při 25 344 tokenech. Při 10 relacích už čekání v prvním kroku trvalo příliš dlouho (p95 2,84 s). Při 20 relacích čekalo ve frontě až 16 požadavků, přestože využití KV cache nepřesáhlo 64,7 %. Latenci zvyšuje hlavně fronta a zpracování promptu (prefill). Každý běh používá vlastní klíč cache, aby se výsledky předchozího měření nepřenesly do dalšího.
+**3. Kde se čeká?** Generátor postupně přidává pět odpovědí nástroje s logy. V šestém kroku musí model vrátit přesně ten chybový kód, který dostal ve druhém kroku. Generátor vkládá výsledky nástroje sám. Proto jsem zvlášť ověřil, že model ve vzorovém požadavku CRA navrhl volání `get_ticket_status` s argumentem `ticket_id=TEST-101`. Po vložení simulovaného výsledku vrátil JSON se třemi požadovanými poli a stavem „In Review“. Další případy ověřuje sada BFCL. Při 5 relacích překročil p95 TTFT u varianty baseline limit 2 s poprvé v kroku č. 3 (až 15 235 tokenů). Varianta prefix uspěla i při 25 344 tokenech. Při 10 relacích už čekání v prvním kroku trvalo příliš dlouho (p95 2,84 s). Při 20 relacích čekalo ve frontě až 16 požadavků, přestože využití KV cache nepřesáhlo 64,7 %. Latenci zvyšuje hlavně fronta a zpracování promptu (prefill). Každý běh má vlastní hodnotu `cache_salt`, aby prefix caching nemohl využít výpočty z předchozího měření.
 
 **4. Co se stane s kvalitou?** Ve třech měřeních bez zátěže dosáhl model průměrného skóre 96,11 %. Když vedle hodnoticího skriptu běželo 20 relací, dosáhl 96,07 %. Rozdíl -0,04 procentního bodu je v mezích zadání. Za 156,6 min hodnocení začalo i skončilo 3 791 relací. Celý běh včetně rozběhu a doběhu trval 157,1 min (22 986 kroků). Všech 3 831 relací vrátilo správný kód. Za celý běh bylo p95 TTFT 1,67 s. Žádná relace nedosáhla požadovaných 15 tok/s.
 
-**5. Co bych nasadil?** Když všech 20 uživatelů poslalo požadavek najednou, optimalizace snížila p95 TTFT z 4,74 na 4,04 s. Při trvalé zátěži jsem pak měřil samotné agenty. První token přišel včas (p95 1,49 s), ale medián rychlosti byl 10,01 tok/s. Pro 20 souběžných relací bych otestoval 4 karty L40S po 5 relacích. Požadavky bych rozděloval podle relace, aby vLLM mohl znovu použít historii uloženou v cache. V testu s LiteLLM Gateway jsem omezil každý API klíč na dva souběžné požadavky. Požadavek druhého uživatele vždy prošel. Ve vlastním testu přes gateway neunikla testovací značka ze system promptu. Po oddělení pokynů od dokumentu a upřesnění formátu odpovědi model vrátil správné číslo zásilky ve všech 24 případech. Původně uspěl v 15 z nich.
+**5. Co bych nasadil?** Když všech 20 uživatelů poslalo požadavek najednou, optimalizace snížila p95 TTFT z 4,74 na 4,04 s. Při trvalé zátěži jsem pak měřil samotné agenty. První token přišel včas (p95 1,49 s), ale medián rychlosti byl 10,01 tok/s. Pro 20 souběžných relací bych otestoval 4 karty L40S po 5 relacích. Požadavky bych rozděloval podle relace, aby vLLM mohl znovu využít KV cache pro shodný začátek historie. V testu s LiteLLM Gateway jsem omezil každý API klíč na dva souběžné požadavky. Požadavek druhého uživatele vždy prošel. Ve vlastním testu přes gateway neunikla testovací značka ze system promptu. Po oddělení pokynů od dokumentu a upřesnění formátu odpovědi model vrátil správné číslo zásilky ve všech 24 případech. Původně uspěl v 15 z nich.
 
 ## Otázky komise
 
@@ -42,7 +42,7 @@ V obou případech se p95 vešlo do dvou sekund. Ani nejrychlejší relace Qwen4
 
 ### Jak dopadly ostatní modely při dvaceti souběžných startech?
 
-Pro každý model uvádím jeden běh se zapnutým prefix caching. U Qwen3.6 jde o původní konfiguraci s limitem 8 192 tokenů na batch. Poslední sloupec uvádí jeden test kvality bez souběžné zátěže s toutéž konfigurací.
+Pro každý model uvádím jeden běh se zapnutou funkcí prefix caching. U Qwen3.6 jde o původní konfiguraci s limitem 8 192 tokenů na batch. Poslední sloupec uvádí jeden test kvality bez souběžné zátěže s toutéž konfigurací.
 
 | Model | TTFT p95 | Min. tok/s | Správný kód | Skóre |
 |---|---:|---:|---:|---:|
@@ -60,7 +60,7 @@ U Granite jsem v posledním kroku zapnul ve vLLM structured outputs. Regulární
 
 V konfiguraci Qwen4 má 30 vrstev označení `linear_attention` a dalších 10 označení `full_attention`. Při pěti relacích splnil Qwen4 FP8 oba cíle CRA s TTFT p95 1,41 s a minimem 34,43 tok/s. Už při deseti relacích stouplo p95 na 2,41 s.
 
-U Qwen4 FP8 klesl podíl tokenů nalezených v prefix cache z 69,0 % při deseti relacích na 10,1 % při dvaceti. U Qwen3.6 byl při dvaceti relacích 70,5 %. Qwen4 FP8 proto musel znovu zpracovat mnohem větší část historie. To může vysvětlit část rozdílu v TTFT.
+U Qwen4 FP8 klesl podíl tokenů, pro které vLLM díky funkci prefix caching znovu využil KV cache, z 69,0 % při deseti relacích na 10,1 % při dvaceti. U Qwen3.6 byl při dvaceti relacích 70,5 %. Qwen4 FP8 proto musel znovu zpracovat mnohem větší část historie. To může vysvětlit část rozdílu v TTFT.
 
 U Qwen4 INT4 zabral model na GPU 22,33 GiB a pro KV cache zbývalo 19,11 GiB. Při stejném nastavení vLLM se zvýšil podíl znovu použitých tokenů při 20 relacích na 69,1 %. Při 20 startech kleslo p95 TTFT z 18,73 na 4,57 s. Přesnost KV cache zůstala NVFP4. U varianty Avesed používají směrovaní experti 4bitové váhy. Další části modelu si zachovávají vyšší přesnost.
 
@@ -121,9 +121,27 @@ Včetně začátku a konce testu proběhlo 287 relací. Pro vyhodnocení jsem vy
 
 Původní generátor uložil výsledek přesné shody, ale nezachoval text poslední odpovědi. Počty v reportu vycházejí z těchto záznamů. V samostatném opakování ukládám i poslední odpověď. Kontrola znovu vytvoří očekávaný kód z původního seedu CRA a porovná jej s odpovědí po odstranění krajních mezer. Tato kontrola nemění původní měření. V nových testech s 1, 5, 10 a 20 souběžnými starty uspěl Qwen3.6 v 36/36 a Qwen4 INT4 v 36/36 relacích. Krátká opakování nevylučují chyby při dlouhé zátěži.
 
-### Proč pomáhá prefix caching a kde má limity?
+### Kolik místa má KV cache po načtení modelu?
 
-vLLM může znovu použít výsledek výpočtu pro shodný začátek promptu. Agent proto nemusí v každém kroku znovu zpracovávat celou historii. Při prvním požadavku ale většinu logů ještě v cache nemá. Při 20 relacích byl podíl tokenů nalezených v cache (prefix cache hit rate) 70,5 %. Započítává se i historie téže relace. Po zapnutí prefix caching vzrostla propustnost z 61,5 na 171,7 tok/s. Při omezení na osm sekvencí vzrostl p95 TTFT na 21,54 s. S limitem 2 048 tokenů na batch činil 22,96 s. Každý řádek první tabulky vychází z jednoho měření.
+Při startu konfigurace `prefix` (limit využití VRAM 0,88) vLLM po načtení modelu a profilování ohlásil 15,99 GiB pro KV cache a stav SSM. Odhad kapacity 209 088 tokenů platí pro celou kartu. Jde o předem vyhrazený prostor. Kolik bloků právě využívají aktivní požadavky, ukazuje metrika využití KV cache. Z kapacity samotné nelze určit, kolik relací splní cíle CRA.
+
+### Odkud se bere 20 480 B na token?
+
+Každá vrstva s full attention má 2 hlavy pro klíče a hodnoty (KV heads). Každá hlava ukládá pro jeden token dva vektory, klíč (K) a hodnotu (V). Každý vektor má 256 čísel v BF16 po dvou bajtech. Na jednu vrstvu tak připadá 2 × 2 × 256 × 2 B = 2 048 B. Po vynásobení počtem vrstev s full attention (10) vychází 20 480 B na token. Stav vrstev s linear attention počítám zvlášť.
+
+### Proč zůstala KV cache v BF16, když jsou váhy ve 4 bitech?
+
+AWQ se týká vah. KV cache ukládá klíče a hodnoty vypočtené za běhu. BF16 zachovává jejich přesnost bez další kvantizace. Nižší přesnost by ušetřila paměť, ale její dopad na kvalitu a výkon jsem u tohoto modelu samostatně neměřil.
+
+### Co zajišťují FlashInfer a AWQ Marlin?
+
+vLLM plánuje požadavky a spravuje KV cache. Pro výpočet attention při zpracování vstupu (prefill) a generování tokenů (decode) zvolil knihovnu [FlashInfer](https://docs.flashinfer.ai/api/attention.html). Pro násobení matic s vahami kvantizovanými pomocí AWQ vybral [Marlin](https://docs.vllm.ai/en/v0.19.1/api/vllm/model_executor/layers/quantization/awq_marlin/). Volba `awq_marlin` nemění přesnost KV cache. Parametry a výpis ze startu najdete v `README.md` v archivu v části „Parametry spuštění vLLM“. Kapacitu dokládá `measurements/memory-log.json`.
+
+### Jaký je rozdíl mezi KV cache a funkcí prefix caching?
+
+**KV cache** uchovává klíče a hodnoty předchozích tokenů ve vrstvách s full attention. Při generování jedné odpovědi je model používá i ve výchozí konfiguraci `baseline`.
+
+**Prefix caching** umožňuje využít stejné bloky KV cache i v dalším požadavku, pokud se jeho počáteční tokeny přesně shodují a bloky jsou stále k dispozici. Agent tak může přeskočit výpočet pro dosavadní historii. Nové logy musí zpracovat a odpověď vygenerovat. Při 20 relacích vLLM znovu využil KV cache pro 70,5 % dotazovaných tokenů. Započítává se i historie téže relace. Po zapnutí funkce prefix caching vzrostla propustnost z 61,5 na 171,7 tok/s. Při omezení na osm sekvencí vzrostl p95 TTFT na 21,54 s. S limitem 2 048 tokenů na batch činil 22,96 s. Každý řádek první tabulky vychází z jednoho měření.
 
 Když 20 agentů začalo najednou, konfigurace `prefix` dosáhla p95 TTFT 4,74 s a nejpomalejší relace 9,17 tok/s. Při trvalé zátěži se souběžným testem kvality se rychlosti pohybovaly od 3,36 do 14,69 tok/s. Po 99,86 % času bylo aktivních všech 20 relací, po 99,61 % času měly všechny současně odeslaný požadavek. Krátké mezery vznikaly mezi kroky a při spouštění dalších relací.
 
@@ -141,11 +159,11 @@ Do limitu 32 768 tokenů se musí vejít i šablona chatu, popisy nástrojů a o
 
 ### Co kdyby karta měla dvojnásobnou VRAM?
 
-S 89,98 GiB bych otestoval stejný 35B model v BF16. Při zachování dnešní velikosti cache a režie by zbývalo odhadem 4,85 GiB. Porovnal bych kvalitu s AWQ a latenci se dvěma samostatnými replikami na dvou L40S.
+S 89,98 GiB bych otestoval stejný 35B model v BF16. Při stejné režii a rezervaci pro KV cache a stav SSM by zbývalo odhadem 4,85 GiB. Porovnal bych kvalitu s AWQ a latenci se dvěma samostatnými replikami na dvou L40S.
 
 ### Co bych změnil pro nepřetržitý provoz?
 
-Pro každou relaci bych zachoval stejnou repliku. Nastavil bych společné kvóty, maximální délku fronty a nejdelší přípustné čekání. Sledoval bych latenci od přijetí požadavku na gateway, délku fronty, odmítnuté požadavky, chyby a využití cache. Nechal bych rezervu pro výpadek jedné repliky a nové verze nasazoval postupně s možností návratu.
+Pro každou relaci bych zachoval stejnou repliku. Nastavil bych společné kvóty, maximální délku fronty a nejdelší přípustné čekání. Sledoval bych latenci od přijetí požadavku na gateway, délku fronty, odmítnuté požadavky, chyby a využití KV cache. Nechal bych rezervu pro výpadek jedné repliky a nové verze nasazoval postupně s možností návratu.
 
 ### Co ověřil test LiteLLM Gateway?
 
