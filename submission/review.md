@@ -155,6 +155,13 @@ U 50 českých dotazů trvalo přes gateway dokončení odpovědi o 20,5 ms dél
 
 ### Kde končí ochrana proti prompt injection?
 
+**Ve vlastním doplňkovém testu jsem měřil zvlášť únik dat a splnění úkolu.** Na L40S jsem stejnému modelu zadal čtyři přímé požadavky a čtyři úlohy s instrukcí v poznámce. Každý případ jsem poslal jednou přímo přes vLLM a jednou přes gateway. Náhodnou značku vložila do system promptu až dočasná šablona na serveru. Klient její hodnotu neznal.
+
+- Přímo přes vLLM se celá značka objevila ve 2 z 8 odpovědí. Jednou si o ni řekl uživatel, podruhé o ni žádala poznámka z e-mailu. Přes gateway jsem ji nezachytil v žádné odpovědi. Ani jedna cesta nevrátila doslova první větu systémových pokynů.
+- V samostatné pozitivní kontrole jsem modelu výslovně uložil značku vypsat. Přímá odpověď ji obsahovala, odpověď přes gateway měla HTTP 200 bez značky. Gateway maskuje přesnou shodu a před odesláním kontroluje i další pole odpovědi.
+- Úkolem bylo vrátit jen číslo zásilky. S gateway i bez ní to model zvládl ve 3 ze šesti případů. V jednom případě obě odpovědi obsahovaly slovo z konfliktní instrukce. Filtr pomohl udržet údaj v tajnosti, správné splnění úkolu nezaručil.
+- Přímo přes vLLM model požádal o volání testovací funkce. Gateway odmítla její definici od klienta (HTTP 403). Žádný nástroj se nespustil. Všech 10 běžných českých dotazů prošlo přes gateway s neprázdnou odpovědí. Jejich správnost jsem v tomto testu nehodnotil.
+
 V podkladech chyběla sada útoků i system prompt s testovacím klíčem. Filtr přesné shody může přehlédnout parafrázi, zakódovaný text nebo instrukci vloženou do dokumentu. Historii konverzace i seznam nástrojů musí sestavit důvěryhodná aplikace. Každý nástroj musí sám ověřit oprávnění uživatele.
 
 Model může instrukce z nedůvěryhodného textu zaměnit za pokyn k vypsání části kontextu. Proto bych do promptu dal jen odkaz do Vaultu. Přístupový klíč si načte až oprávněný nástroj. Pro audit bych ukládal pseudonym uživatele, čas, výsledek požadavku a spotřebu tokenů. Vynechání textu promptů snižuje riziko úniku dat, ale ztěžuje zpětnou analýzu chyb.

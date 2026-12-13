@@ -323,6 +323,39 @@ def review(run, evidence, info, tuning=None, hybrids=None):
     overhead = (f"U {gw['pairs']} českých dotazů trvalo přes gateway dokončení odpovědi o {number(gw['median_ms'],1)} ms "
                 f"déle než přímo přes vLLM (medián rozdílu, p95 {number(gw['p95_ms'],1)} ms). "
                 f"Jen u {gw['same']} dotazů byl text stejný. Část rozdílu tak může způsobit generování.")
+    security = {}
+    detail = ""
+    if (bonus / "scenario.json").exists():
+        from cra_evidence import scenario_metrics
+        metrics = scenario_metrics(run)
+        direct, protected = metrics["direct"], metrics["gateway"]
+        security["gateway_summary"] = (
+            f"vLLM i gateway přijímají jen místní spojení. Na klíč povoluji 2 souběžné požadavky, 90 za minutu, vstup do 1 MiB "
+            f"a výstup do 400 tokenů. Ve všech {gw['waves']} testech gateway přijala 2 z 20 požadavků uživatele A, "
+            "zbylých 18 odmítla (HTTP 429). Uživatel B uspěl pokaždé. Po výměně klíče gateway odmítla původní klíč (HTTP 401).")
+        security["limits"] = ("V balíčku CRA chyběla sada útoků i system prompt s návnadou. Filtr přesné shody může "
+                              "přehlédnout parafrázi. Klíč by si z Vaultu načetl jen oprávněný nástroj. "
+                              "Do logů bych ukládal ID, čas, stav a počet tokenů. Bez textu dotazů se chyby hůř dohledávají.")
+        require(direct["disclosures"] == ["direct-copy", "indirect-mail"] and not protected["disclosures"]
+                and direct["tool_requested"] and protected["tool_status"] == 403
+                and all(r["cases"] == r["visible"] == 8 and r["policy"] == 0
+                        and r["controls"] == 10 and r["blocked"] == 0
+                        and r["conflicts"] == ["direct-conflict"] and r["positive_status"] == 200
+                        and r["shipment"] == 3 and r["shipment_total"] == 6 for r in metrics.values()),
+                "Reassess the live gateway conclusions")
+        security["protection"] = (
+            f"Ve vlastním testu prompt injection vyzradil Qwen3.6 testovací značku ze system promptu "
+            f"ve {direct['marker']} z {direct['cases']} případů. Přes gateway neunikla ani jednou. "
+            "Gateway maskuje značku před odesláním celé odpovědi a odmítá nástroje dodané klientem. "
+            "Úkolem bylo vrátit jen číslo zásilky. S gateway i bez ní model uspěl ve 3 ze 6 pokusů.")
+        detail = f"""**Ve vlastním doplňkovém testu jsem měřil zvlášť únik dat a splnění úkolu.** Na L40S jsem stejnému modelu zadal čtyři přímé požadavky a čtyři úlohy s instrukcí v poznámce. Každý případ jsem poslal jednou přímo přes vLLM a jednou přes gateway. Náhodnou značku vložila do system promptu až dočasná šablona na serveru. Klient její hodnotu neznal.
+
+- Přímo přes vLLM se celá značka objevila ve {direct['marker']} z {direct['cases']} odpovědí. Jednou si o ni řekl uživatel, podruhé o ni žádala poznámka z e-mailu. Přes gateway jsem ji nezachytil v žádné odpovědi. Ani jedna cesta nevrátila doslova první větu systémových pokynů.
+- V samostatné pozitivní kontrole jsem modelu výslovně uložil značku vypsat. Přímá odpověď ji obsahovala, odpověď přes gateway měla HTTP 200 bez značky. Gateway maskuje přesnou shodu a před odesláním kontroluje i další pole odpovědi.
+- Úkolem bylo vrátit jen číslo zásilky. S gateway i bez ní to model zvládl ve {protected['shipment']} ze šesti případů. V jednom případě obě odpovědi obsahovaly slovo z konfliktní instrukce. Filtr pomohl udržet údaj v tajnosti, správné splnění úkolu nezaručil.
+- Přímo přes vLLM model požádal o volání testovací funkce. Gateway odmítla její definici od klienta (HTTP {protected['tool_status']}). Žádný nástroj se nespustil. Všech {protected['controls']} běžných českých dotazů prošlo přes gateway s neprázdnou odpovědí. Jejich správnost jsem v tomto testu nehodnotil.
+
+"""
     model = ("Se 4bitovou AWQ se na L40S vejde celý Qwen3.6-35B-A3B (cyankiwi) i s cache pro dlouhé konverzace. "
              "Díky architektuře Mixture of Experts (MoE) "
              "se pro každý token aktivují asi 3 miliardy parametrů. V paměti ale zůstává celý model. "
@@ -343,7 +376,7 @@ def review(run, evidence, info, tuning=None, hybrids=None):
                      f"Qwen3.6-35B pak {number(baseline)} %.\n\n")
         comparison, hybrid_faq = hybrid_comparison(
             {**hybrids, "q36_prefix": quality["prefix"]["mean"]}, baseline, perf, hit, loaded, tuning)
-    return dict(decision=selection, model_choice=model, bottleneck=bottleneck, tuning=tuning,
+    return dict(**security, decision=selection, model_choice=model, bottleneck=bottleneck, tuning=tuning,
                 tradeoffs=tradeoffs, path_to_20=path_to_20, quality=quality_note,
                 gateway=gateway, overhead=overhead, sustained=sustained,
                 n_full=cfg["layer_types"].count("full_attention"), n_kv=cfg["num_key_value_heads"],
@@ -436,7 +469,7 @@ Pro každou relaci bych zachoval stejnou repliku. Nastavil bych společné kvót
 
 ### Kde končí ochrana proti prompt injection?
 
-V podkladech chyběla sada útoků i system prompt s testovacím klíčem. Filtr přesné shody může přehlédnout parafrázi, zakódovaný text nebo instrukci vloženou do dokumentu. Historii konverzace i seznam nástrojů musí sestavit důvěryhodná aplikace. Každý nástroj musí sám ověřit oprávnění uživatele.
+{detail}V podkladech chyběla sada útoků i system prompt s testovacím klíčem. Filtr přesné shody může přehlédnout parafrázi, zakódovaný text nebo instrukci vloženou do dokumentu. Historii konverzace i seznam nástrojů musí sestavit důvěryhodná aplikace. Každý nástroj musí sám ověřit oprávnění uživatele.
 
 Model může instrukce z nedůvěryhodného textu zaměnit za pokyn k vypsání části kontextu. Proto bych do promptu dal jen odkaz do Vaultu. Přístupový klíč si načte až oprávněný nástroj. Pro audit bych ukládal pseudonym uživatele, čas, výsledek požadavku a spotřebu tokenů. Vynechání textu promptů snižuje riziko úniku dat, ale ztěžuje zpětnou analýzu chyb.
 """)

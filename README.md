@@ -15,7 +15,7 @@ cd single-gpu-llm-eval
 python3 -B scripts/check_submission.py
 ```
 
-Expect 37 verified bundle members, 739 archive checksums, and **M = 5**. The second command extracts the archive into a temporary directory, compares the scorer and report files with this checkout, and recomputes capacity from the recorded requests. It also checks the gateway tests and regenerates the expected codes for 72 additional agent sessions. These checks do not run inference.
+Expect 37 verified bundle members, 741 archive checksums, and **M = 5**. The second command extracts the archive into a temporary directory, compares the scorer and report files with this checkout, and recomputes capacity from the recorded requests. It also checks 20 paired cases from a [supplementary gateway test](test-suites/assignment-35b/README.md#vlastní-doplňkový-test-prompt-injection) and regenerates the expected codes for 72 additional agent sessions. These checks do not run inference.
 
 To see how the capacity calculation works on invented timings, run `python3 -B scripts/demo.py`. The demo intentionally produces a different result from the measured benchmark.
 
