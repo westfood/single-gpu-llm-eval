@@ -125,6 +125,8 @@ def load_cmd(path, profile, n):
     ]
     if os.environ.get("EVAL_LINKED_TOOL_RESULTS") == "1":
         cmd.append("--tool-results")
+    if os.environ.get("EVAL_FINAL_CODE_SCHEMA") == "1":
+        cmd.append("--final-code-schema")
     return cmd
 
 

@@ -68,14 +68,14 @@ case "${EVAL_FAMILY:-qwen}" in
     ;;
   *) echo "Unknown checkpoint family" >&2; exit 2 ;;
 esac
-logging=(--disable-log-requests)
-if [[ -n ${EVAL_VLLM:-} ]]; then logging=(); fi
 command=("${EVAL_VLLM:-$root/runtime/serving/bin/vllm}" serve "${EVAL_WEIGHTS:-$root/runtime/weights}" \
   --served-model-name local-model --host 127.0.0.1 --port "${EVAL_PORT:-8141}" \
   --dtype bfloat16 --max-model-len 32768 --gpu-memory-utilization 0.88 \
   --max-num-seqs "$sequences" --max-num-batched-tokens "$prefill" \
   --enable-chunked-prefill "${extra[@]}" --enable-auto-tool-choice --tool-call-parser "$parser" \
-  --generation-config vllm "${logging[@]}")
+  --generation-config vllm)
+if [[ -z ${EVAL_VLLM:-} ]]; then command+=(--disable-log-requests); fi
+if (( $# > 1 )); then command+=("${@:2}"); fi
 if [[ ${EVAL_RECORD_LAUNCH:-0} == 1 ]]; then
   printf 'Launch: ' >&2
   printf '%q ' "${command[@]}" >&2

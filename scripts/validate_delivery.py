@@ -114,6 +114,39 @@ def verify(root, bundle=None):
             if cra:
                 require(len(config["source_sha256"]) >= 8, "Missing measurement fingerprints")
                 names.append("report-notes.json")
+                if notes.get("include_hybrids"):
+                    from overnight_checks import submission_files
+                    require(all("measurements/hybrid/" + name in covered for name in submission_files()),
+                            "Missing hybrid comparison evidence")
+                    for model in ("granite-full", "q4-full", "nano-b"):
+                        cfg = json.loads((measurements / "hybrid" / model / "configuration.json").read_text())
+                        require(cfg["bundle_sha256"] == config["bundle_sha256"],
+                                "Different CRA package in model comparison")
+                        for name, digest in cfg["source_sha256"].items():
+                            source = measurements / "hybrid/measured-source" / name
+                            if not source.exists():
+                                source = root / "source/scripts" / name
+                            require(hashlib.sha256(source.read_bytes()).hexdigest() == digest,
+                                    f"Changed comparison script: {name}")
+                if notes.get("include_int4"):
+                    import cra_int4
+                    require(all("measurements/int4/" + f in covered for f in cra_int4.files()),
+                            "Missing Qwen4 INT4 evidence")
+                    for f in inputs.iterdir():
+                        require(f.read_bytes() == (measurements / "int4/q4-full/profile-a-inputs" / f.name).read_bytes(),
+                                "INT4 chat fixtures differ")
+                    names.append("int4.json")
+                if notes.get("include_evidence"):
+                    import cra_evidence
+                    require(all("measurements/" + f in covered for f in cra_evidence.files()),
+                            "Missing exploratory or recall evidence")
+                    totals = cra_evidence.verify(measurements, bundle, root / "source/scripts")
+                    print("Independent exact recall at 1, 5, 10 and 20 sessions:", totals)
+                if notes.get("include_tuning"):
+                    from cra_tuning import files
+                    require(all("measurements/tuning/" + name in covered for name in files()),
+                            "Missing tuning evidence")
+                    names.append("tuning.json")
                 require(bundle and hashlib.sha256((bundle / "SHA256SUMS").read_bytes()).hexdigest()
                         == config["bundle_sha256"], "Unexpected frozen input manifest")
                 check_gateway(measurements, notes["profile"], bundle)

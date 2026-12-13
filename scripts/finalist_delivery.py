@@ -27,6 +27,10 @@ def memory_budget(run, profile, perf):
         return float(values[-1].replace(",", "")) if values else None
 
     samples = [v for k, v in perf.items() if k.startswith(profile + "-agent-")]
+    sweep_peak = max((v["peak_used_mib"] for v in samples if v["peak_used_mib"] is not None), default=None)
+    sustained = perf.get("full-load")
+    if sustained:
+        samples.append(sustained)
     peak = max(
         (v["peak_used_mib"] for v in samples if v["peak_used_mib"] is not None),
         default=None,
@@ -51,6 +55,8 @@ def memory_budget(run, profile, perf):
     budget = dict(
         total_gib=total / 1024 if total is not None else None,
         peak_gib=peak / 1024 if peak is not None else None,
+        sweep_peak_gib=sweep_peak / 1024 if sweep_peak is not None else None,
+        full_load_peak_gib=sustained["peak_used_mib"] / 1024 if sustained and sustained.get("peak_used_mib") is not None else None,
         weights_gib=weights,
         cache_gib=kv,
         engine_cache_tokens=cache_tokens,
@@ -320,7 +326,23 @@ def render(run, dest, reference=False, notes=None):
     if cra:
         from cra_report import report
         from cra_review import review
-        notes = {**notes, **review(run, evidence, info)}
+        tuning = None
+        if notes.get("include_tuning"):
+            from cra_tuning import build as build_tuning, summary
+            data = build_tuning(run)
+            (dest / "tuning.json").write_text(json.dumps(data, indent=2) + "\n")
+            tuning = summary(data)
+        hybrids = None
+        if notes.get("include_hybrids"):
+            from overnight_checks import submission
+            hybrids = submission(run / "hybrid", read(run / "quality/baseline-1.json"))
+        if notes.get("include_int4"):
+            from cra_int4 import build as build_int4
+            if not hybrids or not tuning:
+                raise ValueError("INT4 comparison requires the FP8 and Qwen3.6 tuning evidence")
+            hybrids["int4"] = build_int4(run)
+            (dest / "int4.json").write_text(json.dumps(hybrids["int4"], indent=2, allow_nan=False) + "\n")
+        notes = {**notes, **review(run, evidence, info, tuning, hybrids)}
         pages, css = report(run, evidence, info, notes)
     else:
         pages = report_pages(evidence, info, notes or {})

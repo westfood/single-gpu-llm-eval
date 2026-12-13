@@ -21,7 +21,10 @@ def cra_sources(repo, bundle):
         "hybrid_compare.py", "hybrid_bench.py", "frontier_context.py", "frontier_workload.py",
         "experiment.py", "load.py", "serve.sh", "setup.sh", "quality.py", "profile_a.py",
         "inventory.py", "replay.py", "capacity.py", "results.py", "finalist_delivery.py",
-        "cra_report.py", "cra_checks.py", "cra_review.py", "print-report.sh", "validate_delivery.py", "package.py",
+        "cra_report.py", "cra_checks.py", "cra_review.py", "cra_tuning.py",
+        "tune_35b.py", "tune_35b_report.py", "print-report.sh", "validate_delivery.py", "package.py",
+        "overnight_eval.py", "overnight_checks.py", "overnight_weights.py", "overnight_steady.py",
+        "overnight_q4.sh", "cra_int4.py", "cra_evidence.py", "recall_check.py",
     )
     yield from (repo / "scripts" / name for name in scripts)
     yield repo / "eval"
@@ -36,6 +39,17 @@ def cra_sources(repo, bundle):
         if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError(f"Invalid offline bundle member: {name}")
         yield path
+
+
+def request_records(path):
+    """Keep the per-request observations, omitting only optional inter-event traces."""
+    data = io.BytesIO()
+    with path.open() as stream:
+        for line in stream:
+            row = json.loads(line)
+            row.pop("output_event_gaps_s", None)
+            data.write((json.dumps(row, separators=(",", ":"), allow_nan=False) + "\n").encode())
+    return data.getvalue()
 
 
 def package(repo, run, bundle, report, dest, working_tree=False, supplements=False):
@@ -116,6 +130,29 @@ def package(repo, run, bundle, report, dest, working_tree=False, supplements=Fal
             if not working_tree or supplements:
                 raise ValueError("Use --working-tree alone for the curated CRA snapshot")
             files.append((repo / "test-suites/assignment-35b/README.md", "README.md"))
+            if notes.get("include_hybrids"):
+                from overnight_checks import submission_files
+                for name in submission_files():
+                    files.append((run / "hybrid" / name, "measurements/hybrid/" + name))
+            if notes.get("include_int4"):
+                import cra_int4
+                if json.loads(json.dumps(cra_int4.build(run))) != json.loads((report / "int4.json").read_text()):
+                    raise ValueError("INT4 comparison differs from the measured data")
+                files.append((report / "int4.json", "int4.json"))
+                for name in cra_int4.files():
+                    files.append((run / "int4" / name, "measurements/int4/" + name))
+            if notes.get("include_evidence"):
+                import cra_evidence
+                cra_evidence.verify(run, bundle, repo / "scripts")
+                for name in cra_evidence.files():
+                    files.append((run / name, "measurements/" + name))
+            if notes.get("include_tuning"):
+                import cra_tuning
+                if cra_tuning.build(run) != json.loads((report / "tuning.json").read_text()):
+                    raise ValueError("Tuning results differ from the raw records")
+                files.append((report / "tuning.json", "tuning.json"))
+                for name in cra_tuning.files():
+                    files.append((run / "tuning" / name, "measurements/tuning/" + name))
             config = json.loads((run / "configuration.json").read_text())
             for name, digest in config["source_sha256"].items():
                 original = run / "measured-source" / name
@@ -126,10 +163,11 @@ def package(repo, run, bundle, report, dest, working_tree=False, supplements=Fal
                 files.append((original, "measurements/measured-source/" + name))
             for name in ("cpu.json", "gateway-packages.json", "postgres.txt", "live/overhead.json"):
                 files.append((run / "bonus" / name, "measurements/bonus/" + name))
-            for variant in ("bf16", "awq"):
+            for variant in ("14b-awq", "bf16", "awq"):
                 for name in ("inventory.json", "score-1.json", "score-2.json", "score-3.json"):
                     rel = f"alternative/{variant}/{name}"
                     files.append((run / rel, "measurements/" + rel))
+            files.append((run / "alternative/14b-awq/launch.json", "measurements/alternative/14b-awq/launch.json"))
             files.append((run / "alternative/LICENSE.xformers", "measurements/alternative/LICENSE.xformers"))
         if not all(notes.get(k) for k in ("model_choice", "vram", "bottleneck", "scale")):
             raise ValueError("Complete the finalist review before packaging")
@@ -260,7 +298,8 @@ def package(repo, run, bundle, report, dest, working_tree=False, supplements=Fal
                             )
             add(archive, "source-revision.txt", (revision + "\n").encode())
             for path, name in files:
-                add(archive, name, path.read_bytes())
+                compact = cra and notes.get("include_int4") and name.endswith("/full-load/requests.jsonl")
+                add(archive, name, request_records(path) if compact else path.read_bytes())
             add(archive, "SHA256SUMS", ("\n".join(hashes) + "\n").encode())
         pending.replace(dest)
     except BaseException:

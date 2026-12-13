@@ -23,7 +23,7 @@ def validate_ifeval_summary(saved):
         raise ValueError("Saved IFEval summary differs from case decisions")
 
 
-def diagnostic(evaluator, items, saved):
+def diagnostic(evaluator, items, saved, *, exploratory=False):
     # Only the external language detector is seeded for diagnostic replay.
     # No injection into the original inference/scoring process or dataset.
     from langdetect import DetectorFactory
@@ -39,9 +39,10 @@ def diagnostic(evaluator, items, saved):
             for item, a, b in zip(items, records, checked["records"]):
                 if (a["ok"], a["detail"]) == (b["ok"], b["detail"]):
                     continue
-                if (a["id"] != "ifeval_3608"
-                        or item["instruction_id_list"] != ["keywords:letter_frequency",
-                                                          "change_case:english_lowercase"]
+                possible = {"ifeval_3608": ["keywords:letter_frequency", "change_case:english_lowercase"]}
+                if exploratory:
+                    possible["ifeval_2908"] = ["detectable_content:postscript", "change_case:english_capital"]
+                if (item["instruction_id_list"] != possible.get(a["id"])
                         or a.get("error") or a["detail"]["instr_total"] != 2
                         or abs(a["detail"]["instr_ok"] - b["detail"]["instr_ok"]) != 1):
                     raise ValueError(f"Unexpected IFEval difference: {a['id']}")
@@ -56,7 +57,7 @@ def diagnostic(evaluator, items, saved):
     return runs
 
 
-def replay(bundle, files, *, variation=False):
+def replay(bundle, files, *, variation=False, exploratory=False):
     sys.path.insert(0, str(bundle.resolve()))
     evaluator = importlib.import_module("kvalita")
     tests, hashes = evaluator.load_sets(str(bundle / "data"), evaluator.SETS, 0)
@@ -73,7 +74,7 @@ def replay(bundle, files, *, variation=False):
             if [r["id"] for r in records] != [evaluator.item_id(key, i) for i in items]:
                 raise ValueError(f"{path.name}: case order differs in {key}")
             if key == "ifeval" and variation:
-                panel = diagnostic(evaluator, items, saved)
+                panel = diagnostic(evaluator, items, saved, exploratory=exploratory)
                 changed = sum(bool(r["changed"]) for r in panel)
                 print(f"{path.parent.name}/{path.name} IFEval: {changed}/{PASSES} differing replays, "
                       f"range {min(r['score'] for r in panel)}–{max(r['score'] for r in panel)}")
@@ -102,8 +103,10 @@ if __name__ == "__main__":
     parser.add_argument("bundle", type=Path)
     parser.add_argument("results", type=Path, nargs="+")
     parser.add_argument("--record-ifeval-variation", action="store_true")
+    parser.add_argument("--exploratory", action="store_true", help="Also diagnose language detection on ifeval_2908")
     parser.add_argument("--audit", type=Path, help="Write all diagnostic decisions keyed by result SHA-256")
     args = parser.parse_args()
-    audit = replay(args.bundle, args.results, variation=args.record_ifeval_variation or bool(args.audit))
+    audit = replay(args.bundle, args.results, variation=args.record_ifeval_variation or bool(args.audit),
+                   exploratory=args.exploratory)
     if args.audit:
         args.audit.write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n")

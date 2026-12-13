@@ -1,6 +1,6 @@
 # Jedna L40S a Qwen3.6-35B-A3B
 
-**TLP CRA: AMBER** · Podklady pro komisi. Archiv obsahuje i původní vstupy CRA a odpovědi hodnotitele. Uchovávejte ho neveřejně.
+**TLP CRA: AMBER** · Podklady pro komisi. Archiv obsahuje i původní vstupy CRA a odpovědi modelu. Uchovávejte ho neveřejně.
 
 Začněte souborem [report.pdf](report.pdf). V [review.md](review.md) jsou podklady k obhajobě. Všechny cesty níže platí od kořene rozbaleného archivu. V běžném checkoutu odpovídá adresář `source/` kořeni repozitáře. Pro novou sadu v repozitáři použijte `./eval verify assignment-35b`, `./eval prepare assignment-35b` a `./eval run assignment-35b trial-01`. Starší sada `assignment` používá jiný model.
 
@@ -12,7 +12,7 @@ První kontrola potřebuje jen standardní knihovnu Pythonu (doporučen Python 3
 python3 -B source/scripts/validate_delivery.py .
 ```
 
-Druhá kontrola znovu vyhodnotí uložené odpovědi bez inference. Použijte Linux x86_64 a Python 3.13 s modulem venv. Kvůli integritě archivu instalujte do pracovní kopie. Instalace hodnotitele používá výhradně přiložené balíčky.
+Druhá kontrola znovu vyhodnotí uložené odpovědi bez inference. Použijte Linux x86_64 a Python 3.13 s modulem venv. Kvůli integritě archivu instalujte do pracovní kopie. Instalace hodnoticího skriptu používá výhradně přiložené balíčky.
 
 ```bash
 umask 077
@@ -24,17 +24,73 @@ export PATH="$work/bin:$PATH"
 bash "$work/bundle/instalace_offline.sh"
 "$work/bundle/.venv/bin/python" -B source/scripts/replay.py --record-ifeval-variation \
     "$work/bundle" measurements/quality/*.json measurements/alternative/*/score-*.json
+"$work/bundle/.venv/bin/python" -B source/scripts/replay.py --audit "$work/hybrid.json" \
+    "$work/bundle" measurements/hybrid/*/quality/*.json
+cmp "$work/hybrid.json" measurements/hybrid/audit.json
+"$work/bundle/.venv/bin/python" -B source/scripts/replay.py --audit "$work/int4.json" \
+    "$work/bundle" measurements/int4/q4-full/quality/*.json
+cmp "$work/int4.json" measurements/int4/audit.json
+"$work/bundle/.venv/bin/python" -B source/scripts/replay.py --exploratory --audit "$work/exploratory.json" \
+    "$work/bundle" measurements/exploratory/quality/*.json
+cmp "$work/exploratory.json" measurements/exploratory/audit.json
 ```
 
-Kontrola porovnává i rozhodnutí u jednotlivých případů. Bez volby pro diagnostiku skončí při první odchylce. U IFEval může detektor jazyka vyhodnotit stejný výstup různě. Při diagnostice přehrávám každou sadu IFEval přesně dvacetkrát se seedy knihovny langdetect 0 až 19. Měním jen nastavení detektoru při následné analýze. Všechny původní odpovědi a skóre, skript CRA, pořadí a seed inference 42 zůstávají beze změny. Do kontrolní analýzy zahrnuji výhradně pozorovanou odchylku jedné instrukce u ifeval_3608. Jiné rozdíly nebo trvalý nesoulad kontrolu zastaví. Pro každý výsledek je v `measurements/validation/replay.json` pod otiskem SHA-256 uložen celý průběh včetně odchylek. Protokol je v `measurements/validation/replay.log`. U příkazu výše lze nahradit `--record-ifeval-variation` za `--audit "$work/replay.json"` a ověřit shodu pomocí `cmp "$work/replay.json" measurements/validation/replay.json`.
+Kontrola porovnává i rozhodnutí u jednotlivých případů. Bez volby pro diagnostiku skončí při první odchylce. U IFEval může detektor jazyka vyhodnotit stejný výstup různě. Při diagnostice přehrávám každou sadu IFEval přesně dvacetkrát se seedy knihovny langdetect 0 až 19. Měním jen nastavení detektoru při následné analýze. Všechny původní odpovědi a skóre, skript CRA, pořadí a seed inference 42 zůstávají beze změny. U hlavní série připouštím pouze pozorovanou odchylku jedné instrukce u ifeval_3608. Přepínač `--exploratory` navíc kontroluje odchylku jedné instrukce u ifeval_2908 v doplňkovém testu refine-8192-32-mtp. Jiné rozdíly nebo trvalý nesoulad kontrolu zastaví. Pro hlavní sérii a starší srovnání je v `measurements/validation/replay.json` pod otiskem SHA-256 uložen celý průběh včetně odchylek. Protokol je v `measurements/validation/replay.log`. U příkazu výše lze nahradit `--record-ifeval-variation` za `--audit "$work/replay.json"` a ověřit shodu pomocí `cmp "$work/replay.json" measurements/validation/replay.json`.
+
+## Úplný seznam výsledků hodnotitele
+
+Archiv obsahuje 58 odlišných výstupů skriptu CRA po 320 úlohách včetně všech odpovědí. Pod adresářem `measurements/` jsou tyto skupiny.
+
+| Adresář | Počet | Účel |
+|---|---:|---|
+| `quality/` | 7 | Hlavní rozhodnutí o nasazení |
+| `alternative/*/` | 9 | Dřívější kontrolní měření |
+| `tuning/*/*/quality/` | 4 | Doplňková měření vLLM uvedená v reportu a obhajobě |
+| `hybrid/*/quality/` | 9 | Srovnání dalších modelů MoE |
+| `int4/q4-full/quality/` | 7 | Zamítnutá alternativa Qwen4 INT4 |
+| `exploratory/quality/` | 22 | Ostatní pokusy včetně neúspěšných |
+
+V `exploratory/index.json` je ke každému doplňkovému pokusu model, verze enginu, otisk výsledku, skóre a počet prázdných výstupů. Odpovídající parametry jsou v `exploratory/configs/`. Jde o dalších 12 nastavení Qwen3.6, devět pokusů s dalšími MoE modely a jeden starší test Qwen4 GGUF. První běh Nemotronu (`nano-a-prefix`) nedal viditelný text ani volání nástroje v žádné z 320 odpovědí. Skóre zůstává 0 %. V obhajobě uvádím samostatný běh `nano-b`. Žádný z 22 pokusů nevstupuje do výpočtu M. Původní JSON hodnotitele zůstaly beze změny.
+
+## Jak číst výsledky při 20 relacích
+
+Když všichni uživatelé odešlou první požadavek najednou, obě kritéria CRA splní z testovaných úrovní nejvýše pět relací. Jedna L40S zvládne i dvacet aktivních relací, pokud uživatelům stačí přibližně 10 tok/s. Při postupném příchodu požadavků se zkrátí čekání na první token, rychlost generování ale stále nedosahuje 15 tok/s na uživatele.
+
+**TTFT** (time to first token) zahrnuje frontu a zpracování promptu (prefill). **Decode** měří rychlost generování po prvním tokenu. **Prefix caching** umožňuje vLLM znovu použít výpočty pro shodný začátek promptu. U agentů to často zahrnuje i předchozí kroky téže konverzace.
+
+Soubor `tuning.json` obsahuje výsledky čtyř doplňkových měření z `measurements/tuning/`. Všechna mají zapnutý prefix caching, limit 4 096 tokenů na batch a nejvýše 32 sekvencí. Příkaz pro ověření archivu přepočítá výsledky ze záznamů jednotlivých požadavků.
+
+- `grid/4096-32` snižuje limit `max_num_batched_tokens` z původních 8 192 na 4 096.
+- `refine/4096-32-pace` spouští relace po 350 ms. Pro odhad čekání při současném příchodu přičítám každému uživateli čas od prvního do jeho vlastního startu. Prodleva se započítá jen v prvním kroku.
+- `refine/4096-32-ssm` mění přesnost, se kterou vLLM ukládá stav vrstev s linear attention (SSM state), z FP32 na FP16. Váhy modelu i KV cache zůstávají stejné.
+- `confirm/4096-32-ssm` opakuje každou úroveň zátěže třikrát. Na straně 2 je medián tří hodnot p95 TTFT a medián rychlostí nejpomalejší relace z každého běhu. Následoval samostatný test kvality a poté deset minut trvalé zátěže bez hodnoticího skriptu. Část `steady` zahrnuje jen relace, které v tomto intervalu začaly i skončily. Řádek `traffic` zahrnuje i začátek a konec testu. Při měření kvality za plné zátěže na straně 3 běžela původní konfigurace `prefix` s limitem 8 192 tokenů na batch.
+
+Po instalaci hodnoticího skriptu ověříte všechny čtyři výsledky z kořenového adresáře archivu.
+
+```bash
+for job in grid refine confirm; do
+  dir=measurements/tuning
+  "$work/bundle/.venv/bin/python" -B source/scripts/replay.py --audit "$work/$job.json" \
+      "$work/bundle" "$dir/$job"/*/quality/*.json
+  cmp "$work/$job.json" "$dir/$job-audit.json"
+done
+```
+
+### Doba měření a kontrola odpovědí
+
+Celý běh při měření kvality zahrnuje i rozběh a doběh generátoru. Za 157,1 minuty proběhlo 3 831 relací. Uvnitř intervalu hodnotitele (156,6 minuty, `overlap.json`) začalo i skončilo 3 791 relací. Tabulka VRAM zohledňuje nejvyšší vzorek za oba testy se zapnutou funkcí prefix caching. Při souběžných startech bylo maximum 41,94 GiB a při trvalé zátěži 41,96 GiB.
+
+Původní záznamy obsahují v šestém kroku výsledek přesné shody `recall`. Původní text z nich nelze zpětně získat. V `recall/q36/` a `recall/q4/` jsou nová nezávislá opakování pro 1, 5, 10 a 20 relací se stejnými seedy. V každém posledním kroku je i skutečná odpověď `final_answer`. Validátor vytvoří očekávaný kód pomocí původního generátoru CRA a porovná ho se zaznamenanou odpovědí po odstranění okolních mezer. Tato opakování slouží pouze ke kontrole kódů. Časy ani skóre v hlavních tabulkách nepřepisují.
 
 ## Přepočet po kontrole kódu
 
-V `measurements/measured-source/` je osm původních souborů svázaných otisky s konfigurací GPU. Ve složce `source/` je opravený kód pro vyhodnocení a další běhy. Zůstaly zachovány také původní `summary.json` z doby měření. Směrodatné jsou přepočtené údaje v `recomputed.json` a `deployment.json`. Výběr konfigurace i kapacita při přepočtu zůstaly stejné.
+V `measurements/measured-source/` je osm původních souborů svázaných otisky s konfigurací GPU. Pro historická měření MoE je původní verze generátoru v `measurements/hybrid/measured-source/load.py`. Ve složce `source/` je opravený kód pro vyhodnocení a další běhy. Zůstaly zachovány také původní `summary.json` z doby měření. Směrodatné jsou přepočtené údaje v `recomputed.json` a `deployment.json`. Výběr konfigurace i kapacita při přepočtu zůstaly stejné.
 
-Původní rychlost zahrnovala ukončovací token, ale čas končil posledním viditelným textem. Nyní počítám v každé relaci podíl součtu `output_tokens - first_tokens` a součtu `duration - ttft`. Obě veličiny pokrývají interval po prvním obsahu až po dokončení streamu. Počet částí streamu nemusí odpovídat počtu tokenů. Celková propustnost zůstává podílem všech výstupních tokenů a trvání celého běhu. Při výpočtu M vyžaduji vedle obou cílů také přirozené dokončení všech šesti odpovědí, přesnou shodu kódu a přijatelnou kvalitu.
+Původní výpočet započítal i ukončovací token, přestože měření času končilo u posledního viditelného textu. Nyní počítám v každé relaci podíl součtu `output_tokens - first_tokens` a součtu `duration - ttft`. Obě veličiny pokrývají interval po prvním obsahu až po dokončení streamu. Počet částí streamu nemusí odpovídat počtu tokenů. Celková propustnost zůstává podílem všech výstupních tokenů a trvání celého běhu. Při výpočtu M vyžaduji vedle obou cílů také přirozené dokončení všech šesti odpovědí, přesnou shodu kódu a přijatelnou kvalitu.
 
-Kontrola páruje každou relaci se slotem, všemi šesti tahy i koncem. Zvlášť sleduje dobu, kdy běží 20 relací, a dobu, kdy současně probíhá 20 požadavků zátěže. Pro oba ukazatele používám vlastní kontrolní hranici 99 % doby měření kvality. Krátké mezery vznikají při navázání dalšího kroku a při obnově relací. Hodnotitele do dvacítky nezapočítávám.
+Kontrola páruje každou relaci se slotem, všemi šesti kroky a časem ukončení. Zvlášť sleduje dobu, kdy běží 20 relací, a dobu, kdy současně probíhá 20 požadavků zátěže. Pro oba ukazatele používám vlastní kontrolní hranici 99 % doby měření kvality. Krátké mezery vznikají při navázání dalšího kroku a při obnově relací. Požadavky hodnoticího skriptu do těchto 20 relací nezapočítávám.
+
+U obou modelů obsahuje `full-load/requests.jsonl` jeden záznam za každý požadavek. Aby se archiv vešel do e-mailu, vynechal jsem v těchto dvou souborech pouze pomocné pole `output_event_gaps_s` s rozestupy mezi částmi streamu. Všechny počty tokenů, časy používané pro výpočet metrik, stavy a kontroly kódu zůstaly zachované.
 
 ## Nové měření na GPU
 
@@ -54,6 +110,17 @@ bash test-suites/assignment-35b/suite.sh run
 bash test-suites/assignment-35b/suite.sh report
 ```
 
+Pro zopakování doplňkových měření pokračujte ve stejném shellu v adresáři `source` po dokončení základní sady. Ponechte GPU vyhrazenou pro měření a volný místní port 8142.
+
+```bash
+export CUDA_HOME=/usr/local/cuda EVAL_PORT=8142
+export PATH="$CUDA_HOME/bin:$PATH"
+out=$(mktemp -d "$EVAL_RUN/tuning.XXXXXXXX")
+python3 -Bu scripts/tune_35b.py "$out/grid" 4096-32
+python3 -Bu scripts/tune_35b.py "$out/refine" 4096-32-ssm 4096-32-pace
+python3 -Bu scripts/tune_35b.py "$out/confirm" 4096-32-ssm --repeats 3 --sustain-seconds 600
+```
+
 Spouštěč kontroluje revizi vah a manifest CRA. Používá lokální API na portu 8142 v izolovaném měřicím prostředí. Po měření službu ukončí. Pro opakování od nuly zvolte nový EVAL_RUN. V témže adresáři lze po přerušení se stejnou konfigurací navázat na dokončené části. Přesné příkazy sestavuje `scripts/serve.sh`, scénáře `scripts/load.py` a běhy koordinuje `scripts/qwen_finalist.py`. Přepočet nových dat vytvoří pracovní tabulky. Závěry pro nové výsledky je nutné posoudit znovu.
 
 Pro obnovu odevzdaného HTML a PDF z původních dat spusťte **od kořene archivu** následující příkazy. Tisk vyžaduje Chrome nebo Chromium, případně cestu v CHROME_BIN. Zlom stran závisí na instalovaných písmech.
@@ -69,11 +136,104 @@ bash source/scripts/print-report.sh "$out"
 - `source-revision.txt` a `SHA256SUMS` identifikují vybrané zdrojové soubory včetně lokálních změn. Archiv neobsahuje historii Git, váhy ani přístupové údaje.
 - `measurements/configuration.json`, `model-config.json`, `*-launch.json`, `*-cache.json`, `memory-log.json` a `hardware.txt` dokládají checkpoint, nastavení, bloky cache a paměť. Absolutní cesty zachycují původní běh. Na novém stroji se odvodí z EVAL_ROOT.
 - `measurements/*-smoke.json` odděluje skutečnou volbu nástroje a kontrolu JSON od zátěžového testu. V zátěži se volání nástrojů vkládají řízeně, aby všem relacím rostl kontext i při chybě modelu. Generátor je v `scenarios/agent_scenar.py`, vzor v `scenarios/vzor_request.json`.
-- `measurements/profile-a-inputs/` obsahuje přesné dotazy a původní ID. Ve složkách `profile-a-*`, `*-agent-*` a `full-load` jsou požadavky, relace a vzorky prostředků v JSONL. `recomputed.json` obsahuje i rozpad podle kroku a délky kontextu.
+- `measurements/profile-a-inputs/` obsahuje přesné dotazy a původní ID. Ve složkách `profile-a-*`, `*-agent-*` a `full-load` jsou požadavky, relace a vzorky využití GPU a KV cache v JSONL. `recomputed.json` obsahuje i výsledky podle kroku a délky kontextu.
 - `measurements/quality/` obsahuje tři základní běhy, tři samostatné změny a test pod zátěží. `selection.json` zachycuje výběr podle dosažené souběžnosti a nižšího horšího p95 při jedné a pěti relacích. `overlap.json` a události relací dokládají překryv. Hodnotitel je další klient. Kapacita se počítá z oddělených šestikrokových běhů. Rozhodující údaj v `deployment.json` je `capacity.highest_passing`.
-- `measurements/alternative/` obsahuje dřívější měření Qwen2.5-1.5B v BF16 a AWQ. Rozdíl mezi modely 1,5B a 35B nelze připsat samotné kvantizaci. Vliv kvantizace u 35B by vyžadoval stejný model v BF16 na větším stroji.
+- `measurements/alternative/14b-awq/` obsahuje tři dřívější běhy Qwen2.5-14B-Instruct-AWQ na stejných 320 úlohách CRA, konfiguraci modelu v `inventory.json` a parametry vLLM ze serverového logu v `launch.json`. U 14B běžel vLLM 0.10.2, u 35B verze 0.19.1. Lišil se i způsob předávání historie volání nástrojů v zátěžovém testu. Proto porovnávám skóre kvality a paměťové nároky, rychlost obou modelů přímo nesrovnávám.
+- Odhad velikosti KV cache 14B v BF16 vychází z konfigurace modelu. Na token připadá 48 vrstev × 2 (K a V) × 8 KV heads × 128 hodnot × 2 B = 196 608 B. Pro 20 nezávislých relací po 16 400 tokenech to vychází na 60,06 GiB bez režie.
+- `measurements/alternative/bf16/` a `measurements/alternative/awq/` obsahují doplňkový test Qwen2.5-1.5B pro diskusi u obhajoby. Z těchto dat nelze určit vliv kvantizace na kvalitu 35B.
 
-## Brána a její omezení
+## Srovnání s dalšími MoE modely
+
+### Zamítnutá alternativa Qwen4-35B-A3B INT4
+
+Přepočtené výsledky této varianty jsou v `int4.json`. Adresář `measurements/int4/q4-full/` obsahuje všech sedm běhů kvality, čtyři konfigurace profilu B, chat a souběžnou zátěž. Složky `q4-steady` a `q4-confirm` obsahují každá tři souběžné starty 20 relací a deset minut provozu bez hodnotitele. Do desetiminutového intervalu započítávám jen relace, které v něm začaly i skončily.
+
+V zátěži při měření kvality chyběl první viditelný token v kroku 6 relace 3035. V prvním desetiminutovém testu chyběl v kroku 2 relace 148. Tyto relace se započítávají do správnosti kódu. U neúplných běhů má souhrnná latence a rychlost v `int4.json` hodnotu `null`. Původní skript `overnight_steady.py` první test po doběhnutí odmítl kvůli neúplnému časování. Opakování v `q4-confirm` má časování úplné. Rozhodnutí o kapacitě vychází ze samostatných běhů s 1, 5, 10 a 20 relacemi.
+
+Zdroj `measurements/int4/overnight_weights.py` určuje přesnou revizi Avesed. Oproti skriptu pro Qwen4 FP8 se změnil pouze identifikátor checkpointu a revize. Při novém měření ho příkaz níže kopíruje do pracovní složky. Varianty Qwen4 používají stejné volby serveru, NVFP4 KV cache a samostatné zahřátí s vlastním klíčem cache. Ověření kontroluje shodu seedů, počátečních délek, konfigurace, kódu i otisků sad CRA. Výřez z logu v `measurements/int4/memory.txt` dokládá využití GPU a nasazení INT4 u expertů.
+
+### Ostatní alternativy
+
+V `measurements/hybrid/` jsou podklady pro Qwen4 FP8, Granite a Nemotron. Tabulka souběžných startů v obhajobě uvádí jeden test kvality bez zátěže se zapnutým prefix caching. Kvalitu pod zátěží posuzuji vůči průměru tří běhů baseline daného modelu. Stejné logy mají podle tokenizeru různý počet tokenů. Výsledky platí pro celé konfigurace včetně verze vLLM.
+
+U Granite jsem v šestém kroku použil `structured_outputs` s regulárním výrazem `E-[0-9]{4}`. Určuje formát odpovědi. Správné číslice vybírá model. Čas měřím až do konce streamu. Prvních pět kroků, chat a všechny vstupy oficiálního hodnoticího skriptu zůstaly beze změny. V adresáři `granite-steady` jsou tři opakování souběžného startu a desetiminutový test bez hodnoticího skriptu. Do výsledku tohoto intervalu počítám jen celé relace mezi začátkem a koncem měření. Jednorázový úspěch při 20 relacích se při opakování nepotvrdil.
+
+### Zopakování měření alternativ
+
+Pro nové měření alternativ použijte připravený adresář z části „Nové měření na GPU“ s volnou kartou a portem 8142. Příkazy níže začínají v kořeni rozbaleného archivu. Vyberte model a vyhraďte místo pro jeho váhy. Pro Granite stačí přibližně 13 GiB na disku, pro Nemotron 31 GiB a pro Qwen4 přibližně 44 GiB v INT4 nebo 57 GiB v FP8 plus prostředí a cache. Každý model měřte v samostatném pracovním adresáři.
+
+```bash
+set -eu
+model=q4-int4  # q4-int4, q4 (FP8), granite, nano
+base=$PWD
+work=$(mktemp -d "$EVAL_ROOT/hybrid.XXXXXXXX")
+cp -R source/scripts "$work/scripts"
+cd "$work"
+variant=$model
+if [ "$variant" = q4-int4 ]; then
+    cp "$base/measurements/int4/overnight_weights.py" scripts/
+    model=q4
+fi
+python3 -B scripts/overnight_weights.py "$model"
+export EVAL_PORT=8142 EVAL_VLLM="$EVAL_ROOT/runtime/serving/bin/vllm"
+export OMP_NUM_THREADS=2 TOKENIZERS_PARALLELISM=false HF_HOME="$work/hf"
+export VLLM_NO_USAGE_STATS=1 HF_HUB_DISABLE_TELEMETRY=1 DO_NOT_TRACK=1
+export CUDA_HOME=/usr/local/cuda
+if [ "$model" = q4 ]; then
+    meta="$base/measurements/hybrid"
+    uv="$EVAL_ROOT/runtime/uv-x86_64-unknown-linux-gnu/uv"
+    test -x "$uv"
+    "$uv" venv --python /usr/bin/python3 q4
+    "$uv" pip install --python q4/bin/python -r "$meta/q4-freeze.txt"
+    package=$(awk 'NR==1 {print $2}' "$meta/compat-info")
+    curl -fsSL "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/$package" -o compat.deb
+    echo "$(awk 'NR==2 {print $2}' "$meta/compat-info")  compat.deb" | sha256sum -c -
+    dpkg-deb -x compat.deb compat
+    source scripts/overnight_q4.sh
+    test -e "$CUDA_HOME/lib64" || ln -s lib "$CUDA_HOME/lib64"
+    test -e "$CUDA_HOME/lib/libcudart.so" || ln -s libcudart.so.13 "$CUDA_HOME/lib/libcudart.so"
+fi
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PATH="$CUDA_HOME/bin:$PATH"
+case "$model" in
+    granite)
+        python3 -Bu scripts/overnight_eval.py granite full results/granite-full --warmup --final-code-schema
+        python3 -Bu scripts/overnight_steady.py results/granite-full results/granite-steady ;;
+    nano)
+        python3 -Bu scripts/overnight_eval.py nano screen results/nano-b --warmup --memory 0.94 --batch 4096 ;;
+    q4)
+        args=(results/q4-full --warmup --memory 0.96 --sequences 24 --batch 4096)
+        if [ "$variant" = q4-int4 ]; then
+            python3 -Bu scripts/overnight_eval.py q4 screen "${args[@]}"
+        fi
+        python3 -Bu scripts/overnight_eval.py q4 full "${args[@]}"
+        if [ "$variant" = q4-int4 ]; then
+            python3 -Bu scripts/overnight_steady.py results/q4-full results/q4-steady
+            python3 -Bu scripts/overnight_steady.py results/q4-full results/q4-confirm
+        fi ;;
+esac
+cd "$base"
+```
+
+První příkaz `screen` pro INT4 uloží měření s prefix caching. Následný `full` použije stejné výsledky a doplní zbývající části. Pokud první test trvalé zátěže skončí po dokončení provozu chybou `Incomplete steady-state timing`, ponechte data pro kontrolu a spusťte druhý příkaz s cílem `results/q4-confirm` ze stejného pracovního adresáře.
+
+Granite 4.0 H Tiny, Qwen4-35B-A3B-FP8 a Avesed/Qwen4-35B-A3B-INT4-W4A16 mají licenci Apache-2.0. Pro NVIDIA Nemotron 3 Nano 30B A3B FP8 platí NVIDIA Nemotron Open Model License. Přesné revize a otisky souborů jsou v `configuration.json`. Qwen4 používá samostatné prostředí s Pythonem 3.12 a konkrétním sestavením vLLM z nightly. Příkazy pro tuto variantu vyžadují uv a dpkg-deb. CUDA 13 se načítá v uživatelském prostředí. Ovladač hostitele se nemění.
+
+### Samostatné opakování kontroly kódu
+
+U Qwen3.6 spusťte po přípravě z kořene archivu s volnou GPU následující příkaz. Pro Qwen4 INT4 spusťte druhý blok samostatně v shellu, kde už proběhla příprava varianty `q4-int4` včetně nastavení CUDA, proměnných `base`, `work` a `EVAL_VLLM`. Při změně modelu použijte čistý shell.
+
+```bash
+export EVAL_PORT=8142 CUDA_HOME=/usr/local/cuda
+export PATH="$CUDA_HOME/bin:$PATH"
+python3 -Bu source/scripts/recall_check.py q36 "$EVAL_RUN/recall/q36" "$EVAL_ROOT/runtime/qwen35-moe"
+```
+
+```bash
+python3 -Bu "$base/source/scripts/recall_check.py" q4 "$EVAL_RUN/recall/q4" "$work/models/q4" \
+    --launch "$base/measurements/int4/q4-full/prefix-launch.json"
+```
+
+## LiteLLM Gateway a její omezení
 
 V shellu z měření GPU pokračujte v adresáři `source`. Příprava vyžaduje přístup k repozitářům balíčků, překladač C a make. První test používá simulovaný backend a dočasnou náhodnou značku. Druhý opět vyžaduje volnou GPU. V obou případech se dočasná databáze a brána spustí pouze na loopbacku.
 
@@ -85,11 +245,18 @@ export PATH="$CUDA_HOME/bin:$PATH"
 PYTHONPATH="$PWD/scripts" python3 -B infra/gateway/finalist.py --assignment-dir "$EVAL_RUN/measurements"
 ```
 
-Výsledek nového živého testu je v `$EVAL_RUN/bonus/live/overhead.json`. Odevzdaná měření jsou v `measurements/bonus/`. Brána ověřuje chráněný chat se sestavením celé odpovědi před odesláním. Měření rychlosti streamované služby proběhlo přímo proti vLLM. Do provozu by před tuto vrstvu patřila autentizace klienta přes TLS, oddělení administrace a povolení pouze schválené cesty. Důvěryhodná aplikace by sama doplňovala historii a oprávnění k nástrojům. Přístupová práva musí prověřit vykonavatel každého nástroje. Přesný filtr nezachytí parafráze, kódování ani nepřímou instrukci ve vloženém dokumentu. Dodané soubory neobsahovaly oficiální útoky ani dotčenou systémovou instrukci. Výsledky pilotu proto dokládají konkrétní technické kontroly a izolaci klíčů. Po doplnění vstupů je nutné zopakovat samostatný test úniků.
+Výsledek nového živého testu je v `$EVAL_RUN/bonus/live/overhead.json`. Odevzdaná měření jsou v `measurements/bonus/`. Soubor `cpu.json` obsahuje původní test. Při opakování v `limits.json` prošlo s novým klíčem prvních 90 požadavků a požadavek číslo 91 dostal HTTP 429. Časy a stavové kódy jsou uloženy bez klíčů. Gateway před odesláním zkontroluje celou odpověď. Rychlost při zapnutém streamingu jsem měřil přímo přes API vLLM. V produkci bych přidal ověřování klientů přes TLS, oddělil administraci a povolil jen schválené API endpointy. Historii konverzace a seznam nástrojů by sestavovala důvěryhodná aplikace. Každý nástroj musí ověřit oprávnění uživatele při každém volání.
+
+Filtr přesné shody může přehlédnout parafrázi, zakódovaný text nebo instrukci vloženou do dokumentu. V podkladech chyběla sada útoků i system prompt s testovacím klíčem. Pilotní test proto dokládá konkrétní bezpečnostní kontroly a izolaci klíčů. Po doplnění vstupů je třeba otestovat únik dat při prompt injection.
 
 ## Verze a licence
 
-- cyankiwi/Qwen3.6-35B-A3B-AWQ-4bit, revize `f1e8415c4f29508fe281da4e256df26573213bfd`, Apache-2.0. Licence v `measurements/LICENSE.model`. Obě varianty Qwen2.5-1.5B-Instruct jsou Apache-2.0. Přesné revize a knihovny mají v `measurements/alternative/*/inventory.json`.
+- V historických záznamech jsem u `xformers 0.0.32.post1` doplnil BSD-3-Clause podle přiloženého souboru `measurements/alternative/LICENSE.xformers`. Otisky odpovědí se tím nemění.
+- U Qwen4 je `cuda-toolkit 13.0.3.0` metabalíček bez samostatného licenčního údaje v metadatech. Pro samotný toolkit platí [licenční podmínky NVIDIA CUDA 13.0.3](https://docs.nvidia.com/cuda/archive/13.0.3/eula/index.html). Původní inventáře prostředí jsou kvůli ověření otisků beze změny.
+- Doplňkový běh GGUF používal unsloth/Qwen4-35B-A3B-GGUF UD-Q4_K_XL (Apache-2.0) a llama.cpp b13070 (MIT). Revize a parametry jsou v `measurements/exploratory/configs/gguf-q4.json`.
+
+- cyankiwi/Qwen3.6-35B-A3B-AWQ-4bit, revize `f1e8415c4f29508fe281da4e256df26573213bfd`, Apache-2.0. Licence v `measurements/LICENSE.model`.
+- Qwen/Qwen2.5-14B-Instruct-AWQ, revize `539535859b135b0244c91f3e59816150c8056698`, a obě varianty Qwen2.5-1.5B-Instruct mají licenci Apache-2.0. Revize a verze knihoven jsou v `measurements/alternative/*/inventory.json`.
 - `measurements/driver-packages.json` obsahuje verze a licence prostředí inference včetně vLLM 0.19.1 (Apache-2.0), PyTorch 2.10.0 (BSD-3-Clause), FlashInfer 0.6.6 a Transformers 5.6.2 (obě Apache-2.0). `scorer-packages.json` eviduje prostředí hodnotitele. Použité verze Pythonu pro inferenci a hodnocení jsou 3.12.3 a 3.13.7 (PSF), uv 0.8.22 (MIT nebo Apache-2.0).
 - `measurements/bonus/gateway-packages.json` uvádí knihovny brány včetně LiteLLM 1.113.1 (MIT dle metadat). PostgreSQL 16.16 používá licenci PostgreSQL. Verze je v `measurements/bonus/postgres.txt`.
 - Data a kontroly jsou v `source/test-suites/assignment/bundle/`, licenční podklady v `scenarios/LICENSES/`. Česká sada patří CRA.

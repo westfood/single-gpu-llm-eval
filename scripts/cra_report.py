@@ -26,7 +26,7 @@ td,th {padding:1.16mm 1.65mm; text-align:right; border-bottom:.6pt solid #d5e0e5
 td:first-child,th:first-child {text-align:left}
 th {background:#e5edf1; color:#173850}
 small {display:block; font-size:8.75pt; line-height:1.32; color:#435c6e; margin:1.8mm 0}
-.matrix td,.matrix th {padding:1mm 1.1mm}
+.matrix td,.matrix th {padding:.53mm 1.1mm}
 .matrix tr:nth-child(4n+1) td {border-top:1.3pt solid #7899a4}
 .matrix tr:nth-child(8n+5) td,.matrix tr:nth-child(8n+6) td,
 .matrix tr:nth-child(8n+7) td,.matrix tr:nth-child(8n+8) td {background:#f2f6f7}
@@ -51,9 +51,13 @@ def deployment(run, evidence, info, notes):
     mem = info["memory"]
     kv = mem["attention_gib_at_16400"]
     capacity = info["capacity"]["highest_passing"]
-    decision = (f"Při cílech p95 latence prvního tokenu ≤ 2 s a alespoň 15 tokenů/s "
-                f"na uživatele zvládne služba v profilu B bez újmy M = {capacity} relací."
-                if capacity else "Žádná testovaná souběžnost nesplnila všechna kritéria profilu B.")
+    decision = (f"V profilu B služba zvládne bez újmy M = {capacity} souběžných relací. "
+                "U nejméně 95 % požadavků přišel první token do 2 s. Každá relace dosáhla alespoň 15 tok/s."
+                if capacity else "Žádná z testovaných úrovní zátěže nesplnila oba cíle profilu B.")
+    if notes.get("tuning"):
+        steady = notes["tuning"]["steady"]
+        decision += (f" Po optimalizaci se při trvalé zátěži 20 relací podařilo splnit cíl pro latenci "
+                     f"(p95 {number(steady['p95_s'])} s), ale medián rychlosti byl jen {number(steady['median_tps'])} tok/s.")
     chat = []
     summaries = [evidence["performance"][f"profile-a-{k}"] for k in ("single", "paired", "prose", "200")]
     capped = sum(row["statuses"].get("length", 0) for row in summaries[:-1])
@@ -61,9 +65,8 @@ def deployment(run, evidence, info, notes):
     gpu = max(row["peak_gpu_pct"] for row in summaries)
     peak_kv = max(row["peak_kv"] for row in summaries)
     driver = {p["name"]: p["version"] for p in read(run / "driver-packages.json")}
-    url = read(run / "quality/baseline-1.json")["url_host"]
-    for key, name in (("prose", "Souvislý text"), ("single", "Výpočty"), ("paired", "Dvojice"),
-                      ("200", "Dvojice, pevná délka")):
+    for key, name in (("prose", "Volný text"), ("single", "Výpočty"), ("paired", "Dvojice"),
+                      ("200", "Dvojice, fixně 200")):
         task = f"profile-a-{key}"
         row = evidence["performance"][task]
         rows = lines(run / task / "requests.jsonl")
@@ -73,33 +76,55 @@ def deployment(run, evidence, info, notes):
                      number(1000 * row["ttft_median"], 1), number(1000 * row["ttft_p95"], 1),
                      number(slowest(row, 1), 1), number(row["aggregate_output_tps"], 1),
                      row["statuses"].get("length", 0)])
-    body = f"""<aside>{decision} {escape(notes['decision'])}</aside>
-    <h2>Volba modelu a provoz</h2>
+    selection = "" if notes.get("tuning") else escape(notes["decision"])
+    body = f"""<aside>{decision} {selection}</aside>
+    <h2>Proč Qwen3.6-35B-A3B se 4bitovou kvantizací AWQ</h2>
     <p>{escape(notes['model_choice'])}</p>
-    <p>Server používá vLLM {escape(driver['vllm'])} a FlashInfer. Uvažování je vypnuté, aktivace a KV cache jsou v BF16.
-    API kompatibilní s OpenAI běží na {escape(url)}/v1. Ověřil jsem volání
-    <code>get_ticket_status</code> pro TEST-101 i výsledný JSON se třemi klíči a stavem
-    „In Review“ po vložení odpovědi nástroje. Pro druhý tah jsem zapnul režim JSON.</p>
-    <h2>Rozpočet paměti vybrané konfigurace</h2>"""
-    body += table(["Paměť GPU", "Váhy", "Fond cache", "Režie", "Špička", "Rezerva"],
+    <p>Model běží na vLLM {escape(driver['vllm'])} s knihovnou FlashInfer a poskytuje lokální API kompatibilní s OpenAI.
+    Aktivace a KV cache jsou v BF16. Režim <code>thinking</code> je vypnutý. Model správně zavolal
+    <code>get_ticket_status</code> pro TEST-101. Po předání výsledku vrátil v režimu JSON tři požadovaná pole
+    a stav „In Review“.</p>
+    <p>{escape(notes['weight_fit'])}</p>
+    <h2>Využití VRAM při zapnuté funkci prefix caching</h2>"""
+    body += table(["VRAM", "Váhy", "Cache vLLM", "Režie", "Max. využití", "Volná VRAM"],
                   [["GiB", *[number(mem[k]) for k in ("weights_gib", "cache_gib",
                              "residual_at_peak_gib", "peak_gib", "free_at_peak_gib")]]])
-    body += f"""<p>Plná pozornost potřebuje {notes['n_full']} vrstev × 2 (K, V) × {notes['n_kv']} hlavy × {notes['head_dim']} × 2 B
-    = {count(mem['attention_bytes_per_token'])} B/token. Pro 16 000 vstupních a 400 výstupních tokenů vychází {number(kv['1'])} GiB
-    na relaci a {number(kv['20'])} GiB na dvacet. Rekurentní vrstvy přidají přibližně
-    {notes['states']} GiB pro jeden stav každé z 20 relací ({notes['recurrent']} × 20 × {notes['page']} B). Obě složky čerpají
-    z fondu, který zahrnuje i zarovnání bloků a další uložené stavy.</p>
-    <p>{escape(notes['vram'])}</p><p>{escape(notes['weight_fit'])}</p>
-    <small>Celkem {number(mem['total_gib'])} GiB. Váhy a fond uvádí vLLM. Špička je maximum z měření
-    nvidia-smi po sekundě v samostatných bězích B. Režie je zbytek po odečtení vah a fondu.
-    Krátké špičky mohou vzorkování uniknout.</small>
-    <h2>Profil A · jeden uživatel se zapnutou cache prefixů</h2>"""
-    body += table(["České dotazy", "Počet", "Vstup", "Výstup", "p50 ms", "p95 ms", "tok/s", "Celkem", "Limit"], chat)
-    body += f"""<small>Rozsahy jsou v tokenech. Časy měří první výstup, rychlosti generování a celý běh jsou v tok/s.
-    Samostatné chatové vstupy chyběly, proto jsem použil dotazy z české sady v nových konverzacích.
-    Na limitu 400 tokenů skončilo {capped} odpovědí. Poslední řádek vynucuje 200 tokenů.
-    Odmítnutí {rejected}, špička GPU {gpu:g} %, špička KV {number(peak_kv*100,3)} %.</small>"""
+    body += f"""<p>KV cache pro vrstvy s <b>full attention</b> potřebuje {count(mem['attention_bytes_per_token'])} B na token
+    ({notes['n_full']} vrstev × 2 pro K a V × {notes['n_kv']} KV heads × {notes['head_dim']} × 2 B).
+    Při 16 000 tokenech na vstupu a 400 na výstupu je to {number(kv['1'])} GiB na relaci a {number(kv['20'])} GiB pro 20 relací.
+    Dalších {notes['states']} GiB zabere stav vrstev s <b>linear attention</b>
+    ({notes['recurrent']} vrstev × 20 relací × {notes['page']} B). Do rezervované paměti se musí vejít i mezistavy a zarovnání bloků.</p>
+    <p>{escape(notes['vram'])}</p>
+    <small>Celková VRAM je {number(mem['total_gib'])} GiB. Podle nvidia-smi (vzorkování po 1 s) bylo maximum při souběžných startech {number(mem['sweep_peak_gib'])} GiB,
+    při trvalé zátěži {number(mem['full_load_peak_gib'])} GiB. Režii jsem odhadl odečtením vah a cache podle vLLM od vyšší hodnoty.
+    Kratší výkyvy mohly měření uniknout.</small>
+    <h2>Profil A · jeden uživatel v chatu (prefix caching)</h2>"""
+    body += table(["České dotazy", "Počet", "Vstup", "Výstup", "p50 ms", "p95 ms", "Decode", "Celkem", "Limit"], chat)
+    body += f"""<small>Délky jsou v tokenech. TTFT (time to first token) měřím od odeslání požadavku do prvního tokenu. Uvádím medián (p50) a 95. percentil (p95).
+    Decode je rychlost generování, Celkem je propustnost včetně čekání na první token. Obojí v tok/s.
+    Samostatná sada pro chat chyběla, proto jsem použil dotazy z české sady. Každý požadavek začínal s prázdnou historií.
+    Na limit 400 tokenů narazilo {capped} odpovědí. Poslední test měl pevnou délku 200 tokenů.
+    Počet odmítnutí byl {rejected}. Využití GPU dosáhlo {gpu:g} %, využití KV cache {number(peak_kv*100,3)} %.</small>"""
     return page(1, "Kolik relací zvládne jedna L40S?", body, notes)
+
+
+def tuning_table(t):
+    steady = t["steady"]
+    rows = []
+    for label, state, r in (
+        ("Všech 20 najednou", "FP32", t["batch"]),
+        ("Najednou, 3 měření", "FP16", t["medians"]),
+        ("Odstup 350 ms", "FP32", t["paced"]),
+        ("Trvalá zátěž", "FP16", steady),
+    ):
+        rows.append([label, state, number(r["p95_s"]), number(r["min_tps"]),
+                     number(r.get("quality_pct"))])
+    return ("<div class=matrix><h2>20 relací · prefix caching a 4 096 tokenů na batch</h2>"
+            + table(["Příchod požadavků", "SSM state", "TTFT p95 (s)", "Min. tok/s", "Skóre %"], rows)
+            + f"""<small>SSM state je stav vrstev s linear attention. U tří měření uvádím mediány. Kvalitu jsem měřil zvlášť.
+            Kdyby odstup 350 ms vynutila gateway, p95 včetně fronty by byl {number(t['paced']['queued_p95_s'])} s.
+            Při trvalé zátěži každou relaci hned nahradila další. Za 10 minut začalo i skončilo {steady['sessions']} relací.
+            Všechny vrátily správný kód. Nejrychlejší dosáhla {number(steady['max_tps'])} tok/s.</small></div>""")
 
 
 def performance_page(evidence, info, notes):
@@ -111,26 +136,27 @@ def performance_page(evidence, info, notes):
             status = row["statuses"]
             errors = row["n"] - status.get("stop", 0) - status.get("length", 0)
             rows.append([profile if n == 1 else "", n, number(row["ttft_median"]),
-                         number(row["ttft_p95"]), number(slowest(row, n), 1),
+                         number(row["ttft_p95"]), number(slowest(row, n)),
                          number(row["aggregate_output_tps"], 1), number(row["peak_gpu_pct"], 0),
                          number(row["peak_kv"] * 100, 1), f"{row['recall_pass']}/{n}",
                          f"{status.get('length', 0)}/{errors}"])
-    body = """<p>Všechny relace začínají společně se stejnou systémovou instrukcí a popisem nástroje.
-    V pěti krocích vkládám logy generátoru CRA jako výsledky řízených volání nástroje.
-    Šestá odpověď musí přesně zopakovat kód z druhého kroku. Samostatnou volbu nástroje ověřují test ticketu a BFCL.</p>
-    <p>Výchozí <b>baseline</b> má limit 32 768 tokenů, 32 sekvencí, dávku 8 192 tokenů, dělené
-    zpracování vstupu a 88 % paměti pro vLLM. Každá změna je samostatná.
-    <b>prefix</b> zapíná sdílení prefixu, <b>slots8</b> omezuje počet sekvencí na osm
-    a <b>prefill2k</b> zmenšuje dávku na 2 048 tokenů. Každý běh má vlastní klíč cache.</p>
+    body = """<p>Agenti začínají současně se stejným system promptem a popisem nástrojů. V pěti krocích dostanou
+    logy CRA jako odpovědi nástroje. V šestém musí uvést kód z druhého kroku. Volbu nástroje testuji
+    zvlášť na ticketu TEST-101 a v sadě BFCL.</p>
+    <p><b>baseline</b> používá 88 % VRAM, kontext 32 768 tokenů, 32 sekvencí a chunked prefill
+    (zpracování vstupu po částech, limit 8 192 tokenů na batch). Varianty mění vždy jeden parametr.
+    <b>prefix</b> znovu využívá shodný začátek promptu (prefix caching), <b>slots8</b> povoluje 8 sekvencí
+    a <b>prefill2k</b> omezuje batch na 2 048 tokenů.</p>
     <div class="matrix">"""
-    body += table(["Nastavení", "Rel.", "p50 s", "p95 s", "Min.", "Celkem", "GPU %", "KV %", "Kód", "Limit/ch."], rows)
-    body += f"""</div><small>p50 a p95 měří čas do prvního obsahu včetně fronty ze všech tahů daného běhu
-    (p95 podle nejbližšího vyššího pořadí). Min. je rychlost nejpomalejší relace (tokeny API po prvním obsahu dělené součtem časů od něj do konce streamu),
-    celkem je propustnost za celý běh, obojí v tok/s. GPU a KV uvádějí maxima. Poslední sloupec
-    udává počet odpovědí na limitu 400 tokenů a počet chyb včetně odmítnutí. Pro M musí každý tah skončit přirozeně a všechny kódy souhlasit.</small>
-    <h2>Kdy uživatel čeká déle než dvě sekundy</h2><p>{escape(notes['bottleneck'])}</p>
-    <p>{escape(notes['tradeoffs'])}</p>
-    <aside>{escape(notes['path_to_20'])}</aside>"""
+    body += table(["Varianta", "Relací", "p50 s", "p95 s", "Min. tok/s", "Σ tok/s", "GPU %", "KV %", "Kód", "Limit/chyby"], rows)
+    body += f"""</div><small>p50 a p95 udávají TTFT včetně fronty. Min. je rychlost nejpomalejší relace, Σ je celková propustnost.
+    GPU a KV uvádějí maximální využití. Kód udává podíl správných odpovědí v šestém kroku. Limit/chyby uvádí počet zkrácení při 400 tokenech a počet chyb včetně odmítnutí.
+    Pro M vyžaduji správné kódy, žádné chyby ani zkrácení.</small>
+    <p>{escape(notes['bottleneck'])}</p>"""
+    if notes.get("tuning"):
+        body += tuning_table(notes["tuning"])
+    else:
+        body += f"<p>{escape(notes['tradeoffs'])}</p><aside>{escape(notes['path_to_20'])}</aside>"
     return page(2, "Profil B · šest kroků s rostoucím kontextem", body, notes)
 
 
@@ -139,25 +165,25 @@ def quality_page(run, evidence, info, notes):
     baseline = mean(mean(r.values()) for r in refs)
     rows = []
     for i, ref in enumerate(refs, 1):
-        rows.append([f"Základ {i}", *[number(ref[k]) for k in SIZES], number(mean(ref.values())), "—"])
+        rows.append([f"baseline {i}", *[number(ref[k]) for k in SIZES], number(mean(ref.values())), "—"])
     for key in (*PROFILES[1:], "loaded20"):
         q = evidence["quality"][key]
-        rows.append([key if key != "loaded20" else "Zátěž 20", *[number(q["scores"][k]) for k in SIZES],
+        rows.append([key if key != "loaded20" else "prefix + 20", *[number(q["scores"][k]) for k in SIZES],
                      number(q["mean"]), number(q["mean_delta"])])
     overlap = evidence["overlap"]["seconds_by_active_sessions"]
     coverage = 100 * overlap.get(20, 0) / sum(overlap.values())
     errors = sum(s["errors"] for f in (run / "quality").glob("*.json") for s in read(f)["sets"].values())
-    body = f"""<p>V každém běhu vyhodnotil původní offline skript 320 případů ve stejném pořadí.
-    Teplota 0, seed 42, jeden požadavek hodnotitele současně. Referencí je průměr tří běhů
-    stejného 35B modelu bez zátěže ({number(baseline)} %). Přípustný pokles je nejvýše
-    4 procentní body v průměru a 10 bodů v každé sadě.</p>"""
-    body += table(["Běh", "GSM8K", "IFEval", "BFCL", "Kontext", "Čeština", "Průměr", "Δ p. b."], rows)
-    body += f"""<small>Úspěšnost v %. IFEval počítá splněné instrukce. Každá sada má v průměru stejnou váhu.
-    Počet chyb API v sedmi bězích činil {errors}. Během posledního měření bylo všech 20 relací
-    aktivních po {number(coverage)} % času hodnotitele.</small>
+    body = f"""<p>Skript CRA vyhodnotil vždy stejných 320 úloh ve stejném pořadí, po jedné
+    (temperature 0, seed 42). Průměr tří měření baseline byl {number(baseline)} %.
+    Oproti baseline smí celkové skóre klesnout nejvýše o 4 procentní body a skóre každé sady nejvýše o 10 bodů.</p>"""
+    body += "<h2>Jak se mění kvalita odpovědí při zátěži</h2>"
+    body += table(["Varianta", "GSM8K", "IFEval", "BFCL", "Kontext", "Čeština", "Průměr", "Δ p. b."], rows)
+    body += f"""<small>Skóre v %. Sady mají stejnou váhu. IFEval měří podíl splněných instrukcí. Δ je rozdíl proti průměru baseline.
+    Počet chyb API v sedmi testech byl {errors}. V řádku „prefix + 20“ běželo souběžně s testem kvality
+    všech 20 agentních relací po {number(coverage)} % času.</small>
     <p>{escape(notes['quality'])}</p><aside>{escape(notes['sustained'])}</aside>
-    <h2>Provoz pro 100 uživatelů</h2><p>{escape(notes['scale'])}</p>
-    <h2>Bezpečnost brány · bonus</h2>
+    <h2>Návrh pro 20 a 100 souběžných relací</h2><p>{escape(notes['scale'])}</p>
+    <h2>Zabezpečení API přes LiteLLM Gateway · bonus</h2>
     <p>{escape(notes['gateway'])}</p><p>{escape(notes['overhead'])}</p>
     <p>{escape(notes['protection'])}</p>
     <small>{escape(notes['limits'])}</small>"""

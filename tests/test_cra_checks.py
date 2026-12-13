@@ -6,9 +6,25 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from cra_checks import check_contention, verify_load, verify_window
+from cra_checks import check_contention, full_attention_kv_bytes, verify_load, verify_window
 from load import summarize
 from replay import diagnostic, PASSES
+
+
+class CacheTests(unittest.TestCase):
+    config = dict(model_type="qwen2", hidden_size=5120, num_attention_heads=40,
+                  num_hidden_layers=48, num_key_value_heads=8, use_sliding_window=False)
+
+    def test_dense_kv_bf16(self):
+        size = full_attention_kv_bytes(self.config)
+        self.assertEqual(size, 196608)
+        self.assertAlmostEqual(size * 16400 * 20 / 2**30, 60.06, places=2)
+
+    def test_dense_estimate_requires_full_attention_and_integral_head_size(self):
+        for change in (dict(model_type="qwen3_5_moe"), dict(use_sliding_window=True),
+                       dict(hidden_size=5121)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                full_attention_kv_bytes({**self.config, **change})
 
 
 class GatewayTests(unittest.TestCase):

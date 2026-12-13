@@ -195,6 +195,12 @@ def run():
             public["same_key_pair_after_disconnect"] = cancel_after_admission(issue())
             limited = issue(rpm=1)
             public["rpm_boundary"] = [chat(limited, probe)[0] for _ in range(2)]
+            # Use a fresh key to measure the actual configured quota, independently of burst tests.
+            regular = issue()
+            started = time.monotonic()
+            public["rpm_90_statuses"] = [chat(regular, probe)[0] for _ in range(91)]
+            public["rpm_90_seconds"] = time.monotonic() - started
+            public["rpm_90_within_minute"] = public["rpm_90_seconds"] < 60
             replacement = issue()
             public["replacement_key"] = chat(replacement, probe)[0]
             revoke(a)
@@ -210,6 +216,7 @@ def run():
                         "output_fixture_returned_marker": False, "fairness_all_repeats": True,
                         "same_key_pair_after_disconnect": [200, 200],
                         "a_after_burst": 200, "rpm_boundary": [200, 429],
+                        "rpm_90_statuses": [200] * 90 + [429], "rpm_90_within_minute": True,
                         "replacement_key": 200, "revoked_key": 401}
             if os.environ.get("EVAL_PILOT_LOGS"):
                 from pathlib import Path

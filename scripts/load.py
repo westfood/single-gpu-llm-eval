@@ -407,7 +407,13 @@ def run(args):
                     payload.update(min_tokens=chat_tokens, max_tokens=chat_tokens)
                 if not chats:
                     payload.update(tools=case["tools"], tool_choice="none")
+                    if step == len(prompts) and getattr(args, "final_code_schema", False):
+                        # Only enforce the syntax requested in the last question.
+                        # The model still has to retrieve all four digits from the log.
+                        payload["structured_outputs"] = {"regex": "E-[0-9]{4}"}
                 rec, answer = complete(payload, session, step)
+                if "structured_outputs" in payload:
+                    rec["output_regex"] = payload["structured_outputs"]["regex"]
                 rec.update(
                     slot=slot,
                     seed=session + 1,
@@ -419,7 +425,9 @@ def run(args):
                         m["role"] == "tool" for m in messages
                     )
                 if not chats and step == len(prompts):
-                    rec["recall"] = answer["content"].strip() == case["expected"]
+                    # Save the synthetic final answer only. Regenerate the target from the seed.
+                    rec["final_answer"] = answer["content"]
+                    rec["recall"] = rec["final_answer"].strip() == case["expected"]
                 append(out / "requests.jsonl", rec)
                 if rec["status"] not in ("stop", "length"):
                     if chats:
@@ -482,6 +490,8 @@ if __name__ == "__main__":
         help="Replay the supplied logs as linked tool-role messages",
     )
     parser.add_argument("--until", type=Path)
+    parser.add_argument("--final-code-schema", action="store_true",
+                        help="Constrain only the last agent reply to the requested E-xxxx syntax")
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
     if args.smoke:

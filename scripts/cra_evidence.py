@@ -1,0 +1,193 @@
+"""Preserve exploratory scores and independently check fresh synthetic recall trials."""
+
+import hashlib
+import importlib.util
+import json
+
+from cra_checks import require
+from overnight_checks import check_panel
+from quality import scores
+
+TUNING = {
+    "grid": ("16384-20", "2048-20", "4096-20", "8192-20", "8192-32-fa"),
+    "kernel": ("4096-32-fp8", "4096-32-mtp", "4096-32-sync", "5504-32", "5504-32-sync"),
+    "refine": ("4480-32", "8192-32-mtp"),
+}
+OTHER = {
+    "granite-a": ("prefix",),
+    "nano-a": ("prefix",),
+    "q4-a": ("prefix",),
+    "granite-full": ("loaded20", "prefill2k", "slots8"),
+    "q4-full": ("loaded20", "prefill2k", "slots8"),
+}
+LEVELS = (1, 5, 10, 20)
+
+
+def trials():
+    for job, variants in TUNING.items():
+        for variant in variants:
+            yield (
+                f"{job}-{variant}",
+                f"cra-vllm-study/{job}/{variant}/quality/{variant}.json",
+            )
+    for job, labels in OTHER.items():
+        for label in labels:
+            yield f"{job}-{label}", f"cra-dec13/results/{job}/quality/{label}.json"
+    yield "gguf-q4", "cra-dec13/llama/score.json"
+
+
+def files():
+    yield "bonus/limits.json"
+    for key, _ in trials():
+        yield f"exploratory/quality/{key}.json"
+        yield f"exploratory/configs/{key}.json"
+    for name in ("audit.json", "replay.log", "index.json"):
+        yield f"exploratory/{name}"
+    for key in ("q36", "q4"):
+        yield f"recall/{key}/proof.json"
+        for level in LEVELS:
+            for name in (
+                "requests.jsonl",
+                "resources.jsonl",
+                "sessions.jsonl",
+                "summary.json",
+            ):
+                yield f"recall/{key}/prefix-agent-{level}/{name}"
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def index(run):
+    folder = run / "exploratory"
+    reference = read(run / "quality/baseline-1.json")
+    audit = read(folder / "audit.json")
+    records = {}
+    seen = set()
+    for key, _ in trials():
+        path = folder / "quality" / (key + ".json")
+        cfg = read(folder / "configs" / (key + ".json"))
+        data = read(path)
+        digest = sha(path)
+        require(
+            digest in audit and digest not in seen,
+            "Missing or duplicate exploratory replay",
+        )
+        seen.add(digest)
+        require(
+            all(data[n] == reference[n] for n in ("parametry", "integrita")),
+            "Unexpected scoring protocol",
+        )
+        check_panel(
+            audit[digest],
+            data["sets"]["ifeval"],
+            item_id="ifeval_2908" if key == "refine-8192-32-mtp" else "ifeval_3608",
+        )
+        answers = [r for s in data["sets"].values() for r in s["records"]]
+        records[key] = {
+            "model": cfg["model"],
+            "revision": cfg["revision"],
+            "engine": cfg["engine"],
+            "sha256": digest,
+            "scores": scores(path),
+            "empty": sum(
+                not (r.get("content") or r.get("tool_calls")) for r in answers
+            ),
+            "errors": sum(bool(r.get("error")) for r in answers),
+        }
+    require(seen == set(audit), "Unexpected exploratory replay")
+    return records
+
+
+def verify_burst(rows, level, scenario):
+    pairs = {(s, k) for s in range(level) for k in range(1, 7)}
+    require(
+        len(rows) == len(pairs) and {(r["session"], r["step"]) for r in rows} == pairs,
+        "Missing or repeated agent turn",
+    )
+    correct = 0
+    for row in rows:
+        require(
+            row["seed"] == row["session"] + 1
+            and row["tool_result_count"] == min(row["step"], 5)
+            and row["status"] in ("stop", "length"),
+            "Unexpected synthetic agent record",
+        )
+        if row["step"] == 6:
+            require(
+                row["prompt_tokens"] >= 16000
+                and isinstance(row.get("final_answer"), str),
+                "Missing final answer or short history",
+            )
+            ok = (
+                row["final_answer"].strip()
+                == scenario.build_session(seed=row["seed"])["expected"]
+            )
+            require(row["recall"] is ok, "Incorrect recall verdict")
+            correct += ok
+    return correct
+
+
+def check_quota(data):
+    require(
+        data["rpm_90_statuses"] == [200] * 90 + [429]
+        and 0 < data["rpm_90_seconds"] < 60
+        and data["rpm_90_within_minute"]
+        and data["failed_checks"] == [],
+        "Unverified per-minute quota",
+    )
+
+
+def verify(run, bundle, scripts):
+    check_quota(read(run / "bonus/limits.json"))
+    require(
+        index(run) == read(run / "exploratory/index.json"),
+        "Exploratory results changed",
+    )
+    scenario_file = bundle / "agent_scenar.py"
+    spec = importlib.util.spec_from_file_location("cra_scenario", scenario_file)
+    scenario = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(scenario)
+    totals = {}
+    for key, original in (("q36", run), ("q4", run / "int4/q4-full")):
+        folder = run / "recall" / key
+        proof = read(folder / "proof.json")
+        cfg = read(original / "configuration.json")
+        require(
+            all(proof[n] == cfg["weights"][n] for n in ("model", "revision"))
+            and proof["bundle_sha256"]
+            == cfg["bundle_sha256"]
+            == sha(bundle / "SHA256SUMS"),
+            "Recall checkpoint or input mismatch",
+        )
+        if key == "q4":
+            require(
+                proof["command"] == cfg["launches"]["prefix"][3:],
+                "Recall launch mismatch",
+            )
+        else:
+            require(
+                proof["command"] == ["serve.sh", "prefix"], "Recall launch mismatch"
+            )
+        for name in (
+            "experiment.py",
+            "load.py",
+            "recall_check.py",
+            "serve.sh",
+            "comparison_weights.py",
+        ):
+            require(
+                proof["source_sha256"][name] == sha(scripts / name),
+                "Recall driver changed",
+            )
+        totals[key] = {}
+        for level in LEVELS:
+            path = folder / f"prefix-agent-{level}/requests.jsonl"
+            rows = [json.loads(line) for line in path.read_text().splitlines()]
+            totals[key][level] = verify_burst(rows, level, scenario)
+    return totals

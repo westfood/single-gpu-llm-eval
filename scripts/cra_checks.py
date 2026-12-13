@@ -133,8 +133,17 @@ def verify_load(window, events, rows):
                 seconds_by_active_requests=coverage(((r["start"], r["end"]) for r in rows), begin, end))
 
 
+def full_attention_kv_bytes(config):
+    """BF16 key and value storage per token, with full attention in every layer."""
+    require(not config.get("use_sliding_window") and config["model_type"] == "qwen2",
+            "Recheck the attention architecture before estimating cache size")
+    head_dim, remainder = divmod(config["hidden_size"], config["num_attention_heads"])
+    require(not remainder, "Non-integral attention head dimension")
+    return config["num_hidden_layers"] * 2 * config["num_key_value_heads"] * head_dim * 2
+
+
 def replay_ranges(run, evidence):
-    """Check all diagnostic panels against their source, including the 1.5B comparison."""
+    """Check the seven formal runs and the three repeated model comparisons."""
     import hashlib
     import json
     from statistics import mean
@@ -143,7 +152,10 @@ def replay_ranges(run, evidence):
     panels = json.loads((run / "validation/replay.json").read_text())
     ranges, changes = {}, {}
     paths = sorted((run / "quality").glob("*.json")) + sorted((run / "alternative").glob("*/score-*.json"))
-    require(len(paths) == 13, "Expected seven formal runs and six alternatives")
+    expected = {run / "alternative" / variant / f"score-{i}.json"
+                for variant in ("14b-awq", "bf16", "awq") for i in range(1, 4)}
+    require(len(paths) == 7 + len(expected) and expected.issubset(paths),
+            "Expected seven formal runs and three scores per alternative")
     seen = set()
     for path in paths:
         raw = path.read_bytes()
