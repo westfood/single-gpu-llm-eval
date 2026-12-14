@@ -49,7 +49,6 @@ def main():
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("check")
     commands.add_parser("pins")
-    commands.add_parser("suite").add_argument("root", type=Path)
     commands.add_parser("gateway").add_argument("root", type=Path)
     install = commands.add_parser("sync")
     install.add_argument("uv")
@@ -60,8 +59,6 @@ def main():
         print(TOOLS["uv"], CONFIG["vars"]["uv_linux_x86_64_sha256"], TOOLS["python"])
     elif args.action == "sync":
         sync(args.uv, args.directory, args.lock)
-    elif args.action == "suite":
-        check_suite(args.root)
     elif args.action == "gateway":
         check_python(args.root / "gateway/venv/bin/python", SERVING)
     else:

@@ -10,6 +10,7 @@ import tarfile
 import time
 from pathlib import Path
 
+from cra_protocol import RUN_FILES
 from results import prepare
 
 
@@ -21,7 +22,7 @@ def cra_sources(repo, bundle):
         "hybrid_compare.py", "hybrid_bench.py", "frontier_context.py", "frontier_workload.py",
         "experiment.py", "load.py", "serve.sh", "setup.sh", "runtime.py", "quality.py", "profile_a.py",
         "inventory.py", "replay.py", "capacity.py", "results.py", "finalist_delivery.py",
-        "cra_report.py", "cra_checks.py", "cra_review.py", "cra_tuning.py",
+        "cra_report.py", "cra_checks.py", "cra_protocol.py", "cra_review.py", "cra_tuning.py",
         "tune_35b.py", "tune_35b_report.py", "print-report.sh", "validate_delivery.py", "package.py",
         "overnight_eval.py", "overnight_checks.py", "overnight_weights.py", "overnight_steady.py",
         "overnight_q4.sh", "cra_int4.py", "cra_evidence.py", "recall_check.py",
@@ -90,12 +91,7 @@ def package(repo, run, bundle, report, dest, working_tree=False, supplements=Fal
             and "partial" not in path.name
             and (path / "summary.json").exists()
         ):
-            for name in (
-                "summary.json",
-                "requests.jsonl",
-                "sessions.jsonl",
-                "resources.jsonl",
-            ):
+            for name in RUN_FILES:
                 files.append((path / name, f"measurements/{path.name}/{name}"))
     for name in (
         "baseline-1",
@@ -174,8 +170,12 @@ def package(repo, run, bundle, report, dest, working_tree=False, supplements=Fal
             raise ValueError("Complete the finalist review before packaging")
         files.append((report / "report-notes.json", "report-notes.json"))
         files.append((report / "deployment.json", "deployment.json"))
-        if (report / "memory-log.json").is_file():
-            files.append((report / "memory-log.json", "measurements/memory-log.json"))
+        # Fresh reports extract this log. An unpacked submission already stores it with the run.
+        for directory in (report, run):
+            log = directory / "memory-log.json"
+            if log.is_file():
+                files.append((log, "measurements/memory-log.json"))
+                break
     # Completion marker is required by the same recomputation code inside the archive.
     files.append((run / "full-load.done", "measurements/full-load.done"))
     validation = run / "validation"

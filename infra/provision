@@ -15,5 +15,4 @@ export ANSIBLE_INVENTORY="${ANSIBLE_INVENTORY:-$infra/host.ini}"
 export ANSIBLE_INVENTORY_UNPARSED_FAILED=True
 exec mise -C "$infra/.." exec -- uv run --no-project --isolated \
   --python "$(mise -C "$infra/.." which python)" --with-requirements "$infra/requirements.lock" \
-  ansible-playbook "$infra/provision.yml" --tags "$stage" \
-  -e '{"suites":["assignment","czech-agents"]}' "$@"
+  ansible-playbook "$infra/provision.yml" --tags "$stage" "$@"

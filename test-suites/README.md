@@ -8,24 +8,9 @@
 
 The [assignment bundle](assignment/bundle/) contains the 38 original files from the ZIP, including five scoring datasets, the scorer, scenario generator, offline wheels, checksum manifest and source notices. All three suites use the same scorer. Only `czech-agents` needs three baseline score files from an assignment run. It copies them into its own output so its report can be regenerated independently.
 
-## Prepare a fresh host
-
-Use Linux x86-64 with one L40S, a compatible NVIDIA driver, system Python 3.11+ for the Ansible bootstrap, Git, Bash, curl, tar and sha256sum. Preparation downloads pinned weights, serving dependencies, Python 3.12.3 for a fresh serving environment and Python 3.13.7 for the offline scorer into user-owned storage. Provide disk space for the environment and checkpoint on the target volume. The 35B path stores the 23.3 GiB checkpoint on disk, including temporary space during download. The original host used temporary RAM storage.
-
-Follow the [Ansible setup guide](../README.md#first-run-on-a-gpu-server) for controller installation, SSH inventory, host checks, suite selection and storage paths. On a GPU host with mise, review [the runtime pins](../mise.toml), run `mise trust` and `mise install`, then use `mise run prepare SUITE` for each suite you plan to measure.
-
 ## Execute and review
 
-On the target, run the following from the checkout. Choose your own run IDs. Run each GPU benchmark on an idle device. Setup and offline report generation do not start a GPU benchmark.
-
-```bash
-cd ~/single-gpu-llm-eval
-mise run suites
-mise run verify
-mise run prepare assignment-35b
-mise run benchmark assignment-35b trial-01
-mise run report assignment-35b trial-01
-```
+Use the [local setup and 35B commands](../README.md#run-a-new-gpu-evaluation) or [provision a remote host](../infra/README.md). Each suite reads its own serving lock. The 1.5B model uses [scripts/serving.lock](../scripts/serving.lock), and both 35B suites use [czech-agents/serving.lock](czech-agents/serving.lock). If a runtime changes, repeat `mise install` and `mise run prepare SUITE`. For an incompatible Python environment, set `EVAL_STATE` to a new directory before preparation and keep it set for the benchmark.
 
 For the two historical suites, run the reference first.
 
@@ -41,6 +26,20 @@ mise run report czech-agents bf16-fp8-01
 A successful run automatically generates its report. Use the same ID to resume an interrupted measurement with matching source and references. Use a new ID for an independent repetition. All three suites take the same user-level GPU lock and check for existing GPU compute processes. Run records include the Git revision, source and manifest hashes, model revision and any reference hashes. Wall-clock timings can vary between runs.
 
 The [original hand-in runbook](assignment/original-hand-in.md) preserves the manual reproduction and packaging commands for the submitted 1.5B experiment.
+
+### Where the supplied inputs belong
+
+The frozen scorer, datasets, scenarios and wheels are already checked in at [test-suites/assignment/bundle/](assignment/bundle/). The required manifest is `test-suites/assignment/bundle/SHA256SUMS`. You do not need a separate ZIP for a normal clone.
+
+If comparing against the original attachment, place it at `private/assignment/balicek-resitel_heslo.zip` in the repository. This path is ignored by Git. Run these commands from the repository root. Enter the password interactively when prompted.
+
+```bash
+check=$(mktemp -d)
+unzip -q private/assignment/balicek-resitel_heslo.zip -d "$check"
+diff -qr "$check/balicek-resitel" test-suites/assignment/bundle
+```
+
+No differences are expected in a clean clone. The ZIP itself has SHA-256 `eaa1767775173b13572d5d7bef23c3550710231640661c29282e8156e3675d2f`.
 
 ## Add a suite
 

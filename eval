@@ -12,6 +12,9 @@ import shutil
 import subprocess
 import sys
 
+sys.dont_write_bytecode = True
+from scripts.runtime import check_suite
+
 REPO = Path(__file__).resolve().parent
 SUITES = REPO / "test-suites"
 OUTPUTS = Path(os.environ.get("EVAL_OUTPUTS", REPO / "eval-outputs")).resolve()
@@ -68,105 +71,104 @@ def lock(path):
 def source_record(suite, bundle, spec):
     files = [REPO / "eval", REPO / "mise.toml", REPO / spec["serving_lock"], bundle / "SHA256SUMS",
              suite / "suite.json", suite / "suite.sh"]
-    files.extend(sorted((REPO / "scripts").glob("*.py")))
     files.extend(REPO / "scripts" / name for name in ("setup.sh", "serve.sh"))
-    # A hand-in can be unpacked without Git. Always bind the selected suite's own inputs.
+    # Unpacked submissions have no Git metadata. In a checkout, ignore local scratch scripts.
     rev = None
     if (REPO / ".git").exists():
-        tracked = set(subprocess.check_output(["git", "ls-files"], cwd=REPO, text=True).splitlines())
-        files = [f for f in files if f.parent != REPO / "scripts" or
-                 str(f.relative_to(REPO)) in tracked or f.name in spec.get("scripts", [])]
+        tracked = subprocess.check_output(["git", "ls-files", "--", "scripts/*.py"], cwd=REPO, text=True)
+        files.extend(REPO / name for name in tracked.splitlines())
         rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
+    else:
+        files.extend((REPO / "scripts").glob("*.py"))
     hashes = {str(f.relative_to(REPO)): digest(f) for f in files if f.is_file()}
     return {"git_commit": rev, "source_sha256": hashes, "suite": suite.name,
             "model": spec["model"], "model_revision": spec["revision"]}
 
 
-def dispatch(args, suite):
-    spec = json.loads((suite / "suite.json").read_text())
-    bundle = SUITES / spec["bundle"]
-    count = verify_bundle(bundle)
-    if args.command == "verify":
-        print(f"{suite.name}: {count} files match the supplied SHA256SUMS")
-        return
-    root = STATE / suite.name
+def execute(suite, spec, action, run=None):
     env = {k: v for k, v in os.environ.items() if not k.startswith("EVAL_")}
-    env.update(EVAL_ROOT=str(root), EVAL_SERVING_LOCK=str(REPO / spec["serving_lock"]),
+    env.update(EVAL_ROOT=str(STATE / suite.name), EVAL_SERVING_LOCK=str(REPO / spec["serving_lock"]),
                PYTHONDONTWRITEBYTECODE="1")
-    command = ["bash", str(suite / "suite.sh")]
-    def execute(action):
-        subprocess.run([*command, action], cwd=REPO, env=env, check=True)
+    if run is not None:
+        env["EVAL_RUN"] = str(run)
+    subprocess.run(["bash", suite / "suite.sh", action], cwd=REPO, env=env, check=True)
 
-    def check_runtime():
-        subprocess.run([sys.executable, REPO / "scripts/runtime.py", "suite", root], check=True)
 
-    record = source_record(suite, bundle, spec)
-    ready = root / "prepared.json"
-    if args.command == "prepare":
-        installed = root / "private/bundle"
-        model_directory = root / "runtime" / spec["weight_directory"]
-        expected = [root / "runtime/serving/bin/vllm", installed / ".venv/bin/python"]
-        if (ready.is_file() and json.loads(ready.read_text()) == record
-                and all(p.is_file() for p in expected) and weights_present(model_directory, spec)):
-            try:
-                verify_bundle(installed)
-            except (OSError, ValueError):
-                pass  # Restore missing or changed scorer inputs from the verified source.
-            else:
-                check_runtime()
-                print("Already prepared")
-                return
-        ready.unlink(missing_ok=True)
-        shutil.copytree(bundle, installed, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+def prepared(root, record, spec):
+    marker = root / "prepared.json"
+    installed = root / "private/bundle"
+    if not marker.is_file() or json.loads(marker.read_text()) != record:
+        return False
+    if not (root / "runtime/serving/bin/vllm").is_file() or not (installed / ".venv/bin/python").is_file():
+        return False
+    if not weights_present(root / "runtime" / spec["weight_directory"], spec):
+        return False
+    try:
         verify_bundle(installed)
-        execute("prepare")
-        check_runtime()
-        write_json(ready, record)
-        print(f"Prepared {root}")
-        return
+    except (OSError, ValueError):
+        return False
+    return True
 
-    run = OUTPUTS / suite.name / args.run_id
-    env["EVAL_RUN"] = str(run)
-    if args.command == "report":
-        if not (run / "measurements").is_dir():
-            raise ValueError(f"Missing measurements in {run}")
-        with lock(run / ".lock"):
-            execute("report")
-        print(run / "report")
-        return
 
+def prepare(suite, spec, record):
+    root = STATE / suite.name
+    if prepared(root, record, spec):
+        check_suite(root)
+        print("Already prepared")
+        return
+    marker = root / "prepared.json"
+    marker.unlink(missing_ok=True)
+    installed = root / "private/bundle"
+    shutil.copytree(SUITES / spec["bundle"], installed, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    verify_bundle(installed)
+    execute(suite, spec, "prepare")
+    check_suite(root)
+    write_json(marker, record)
+    print(f"Prepared {root}")
+
+
+def start_run(run, record, reference, reference_run):
+    sources = []
+    if reference:
+        directory = OUTPUTS / reference / reference_run / "measurements/quality"
+        sources = [directory / f"baseline-{i}.json" for i in (1, 2, 3)]
+        record["reference"] = {"suite": reference, "run": reference_run,
+                               "sha256": {p.name: digest(p) for p in sources}}
+    meta = run / "run.json"
+    if meta.exists():
+        if json.loads(meta.read_text()) != record:
+            raise ValueError("This run ID has different source or reference data. Choose a new ID.")
+    elif (run / "measurements").exists():
+        raise ValueError("This directory already contains imported evidence. Choose a new ID.")
+    write_json(meta, record)
+    if sources:
+        (run / "references").mkdir(exist_ok=True)
+        for path in sources:
+            shutil.copyfile(path, run / "references" / path.name)
+
+
+def benchmark(suite, spec, args, record):
+    root = STATE / suite.name
+    ready = root / "prepared.json"
     if not ready.is_file() or json.loads(ready.read_text())["source_sha256"] != record["source_sha256"]:
         raise ValueError(f"Prepare this revision first: ./eval prepare {suite.name}")
-    verify_bundle(root / "private/bundle")
-    check_runtime()
-    devices = subprocess.check_output(["nvidia-smi", "--query-compute-apps=pid",
-                                       "--format=csv,noheader,nounits"], text=True).strip()
-    if devices:
-        raise ValueError(f"GPU already has active compute processes: {devices}")
     reference = spec.get("reference_suite")
     if bool(args.reference_run) != bool(reference):
         raise ValueError(f"{suite.name} requires --reference-run" if reference else
                          f"{suite.name} does not use a reference run")
+    verify_bundle(root / "private/bundle")
+    check_suite(root)
+    devices = subprocess.check_output(["nvidia-smi", "--query-compute-apps=pid",
+                                       "--format=csv,noheader,nounits"], text=True).strip()
+    if devices:
+        raise ValueError(f"GPU already has active compute processes: {devices}")
+    run = OUTPUTS / suite.name / args.run_id
     with lock(run / ".lock"):
-        sources = []
-        if reference:
-            directory = OUTPUTS / reference / args.reference_run / "measurements/quality"
-            sources = [directory / f"baseline-{i}.json" for i in (1, 2, 3)]
-            record["reference"] = {"suite": reference, "run": args.reference_run,
-                                   "sha256": {p.name: digest(p) for p in sources}}
-        meta = run / "run.json"
-        if meta.exists() and json.loads(meta.read_text()) != record:
-            raise ValueError("This run ID has different source or reference data. Choose a new ID.")
-        if not meta.exists() and (run / "measurements").exists():
-            raise ValueError("This directory already contains imported evidence. Choose a new ID.")
-        write_json(meta, record)
-        if sources:
-            (run / "references").mkdir(exist_ok=True)
-            for path in sources:
-                shutil.copyfile(path, run / "references" / path.name)
-        execute("run")
-        execute("report")
-        print(run / "report")
+        start_run(run, record, reference, args.reference_run)
+        execute(suite, spec, "run", run)
+        execute(suite, spec, "report", run)
+    print(run / "report")
 
 
 def run_id(text):
@@ -192,11 +194,26 @@ def main():
         for name, folder in suites.items():
             print(f"{name:16} {json.loads((folder / 'suite.json').read_text())['title']}")
         return
-    if args.command in ("prepare", "run"):
-        with lock(Path.home() / ".cache/single-gpu-llm-eval/device.lock"):
-            dispatch(args, suites[args.suite])
+    suite = suites[args.suite]
+    spec = json.loads((suite / "suite.json").read_text())
+    bundle = SUITES / spec["bundle"]
+    count = verify_bundle(bundle)
+    if args.command == "verify":
+        print(f"{suite.name}: {count} files match the supplied SHA256SUMS")
+    elif args.command == "report":
+        run = OUTPUTS / suite.name / args.run_id
+        if not (run / "measurements").is_dir():
+            raise ValueError(f"Missing measurements in {run}")
+        with lock(run / ".lock"):
+            execute(suite, spec, "report", run)
+        print(run / "report")
     else:
-        dispatch(args, suites[args.suite])
+        with lock(Path.home() / ".cache/single-gpu-llm-eval/device.lock"):
+            record = source_record(suite, bundle, spec)
+            if args.command == "prepare":
+                prepare(suite, spec, record)
+            else:
+                benchmark(suite, spec, args, record)
 
 
 if __name__ == "__main__":

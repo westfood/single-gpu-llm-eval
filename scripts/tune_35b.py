@@ -10,6 +10,7 @@ import traceback
 from pathlib import Path
 from shlex import join
 
+from cra_protocol import LEVELS, passes_burst, slowest
 from comparison_weights import CHECKPOINTS
 from experiment import fresh_dir, load_cmd, loaded_quality, measure, quality, save, serving
 from hybrid_compare import ticket_smoke
@@ -25,22 +26,10 @@ def digest(path):
 
 
 def describe(stats, n):
-    rates = list(stats["session_decode_tps"].values())
-    slow = min(rates) if len(rates) == n else None
-    p95 = stats["ttft_p95"]
-    good = (
-        stats["n"] == stats["timed_turns"] == n * 6
-        and stats["statuses"] == {"stop": 6 * n}
-        and stats["recall_pass"] == n
-        and slow is not None
-        and slow >= 15
-        and p95 is not None
-        and p95 <= 2
-    )
     return {
-        "p95": p95,
-        "slowest": slow,
-        "speed_and_recall": good,
+        "p95": stats["ttft_p95"],
+        "slowest": slowest(stats, n),
+        "speed_and_recall": passes_burst(stats, n),
         "recall": stats["recall_pass"],
         "statuses": stats["statuses"],
         "aggregate": stats["aggregate_output_tps"],
@@ -172,7 +161,7 @@ def test(root, config, refs, repeats, loaded, seconds):
         for rep in range(1, repeats + 1):
             d = out / f"r{rep}"
             d.mkdir(exist_ok=True)
-            for n in (1, 5, 10, 20):
+            for n in LEVELS:
                 measure(d, config, n)
                 stats = read(d / f"{config}-agent-{n}/summary.json")
                 print(config, rep, n, json.dumps(describe(stats, n)), flush=True)

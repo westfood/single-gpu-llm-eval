@@ -12,7 +12,7 @@ PYTHONNOUSERSITE = "1"
 PYTHONDONTWRITEBYTECODE = "1"
 
 [tasks.runtime]
-description = "Check the actual Python and uv versions against the repository pins"
+description = "Check Python and uv versions"
 run = "python3 scripts/runtime.py check"
 
 [tasks.verify]
@@ -23,13 +23,7 @@ run = ["./eval verify assignment-35b", "python3 scripts/check_submission.py"]
 [tasks.replay]
 description = "Rescore all 58 saved results offline (Linux x86-64)"
 depends = ["runtime"]
-run = """
-if [ "$(uname -s)-$(uname -m)" != Linux-x86_64 ]; then
-  echo 'The bundled scorer wheels require Linux x86-64. Use mise run verify for the portable check.' >&2
-  exit 1
-fi
-python3 scripts/check_submission.py --replay
-"""
+run = "python3 scripts/check_submission.py --replay"
 
 [tasks.test]
 description = "Run the unit tests"
@@ -37,7 +31,7 @@ depends = ["runtime"]
 run = "python3 -m unittest discover -s tests"
 
 [tasks.demo]
-description = "Demonstrate the capacity calculation with synthetic timings"
+description = "Calculate capacity from synthetic timings"
 depends = ["runtime"]
 run = "python3 scripts/demo.py"
 

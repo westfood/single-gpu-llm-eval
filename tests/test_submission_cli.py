@@ -10,7 +10,9 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import check_submission
+from cra_protocol import check_turns
 from demo import demo
+from validate_delivery import check_manifest
 
 
 class SubmissionTests(unittest.TestCase):
@@ -18,6 +20,29 @@ class SubmissionTests(unittest.TestCase):
         result = demo()
         self.assertEqual(result["highest_passing"], 10)
         self.assertFalse(result["levels"][20]["accepted"])
+
+    def test_duplicate_turn_and_missing_tool_history_are_rejected(self):
+        rows = [{"session": 0, "step": step, "tool_result_count": min(step, 5)}
+                for step in range(1, 7)]
+        check_turns(rows, 1)
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            check_turns(rows[:-1] + [rows[0]], 1)
+        rows[-1]["tool_result_count"] = 4
+        with self.assertRaisesRegex(ValueError, "tool history"):
+            check_turns(rows, 1)
+
+    def test_extracted_manifest_covers_each_file_once(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            (root / "log").touch()
+            entry = hashlib.sha256(b"").hexdigest() + "  log\n"
+            manifest = root / "SHA256SUMS"
+            manifest.write_text(entry)
+            self.assertEqual(check_manifest(root), {"log"})
+            for invalid in ("", entry * 2):
+                manifest.write_text(invalid)
+                with self.assertRaises(ValueError):
+                    check_manifest(root)
 
     def test_missing_or_changed_file_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:

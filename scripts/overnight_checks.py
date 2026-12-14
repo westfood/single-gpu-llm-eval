@@ -4,9 +4,10 @@ import json
 from hashlib import sha256
 from statistics import mean
 
-from capacity import decide
+from capacity import MIN_USER_TPS, decide
 from comparison_weights import matches
 from cra_checks import require, verify_load
+from cra_protocol import LEVELS, RUN_FILES
 from load import summarize
 from overnight_weights import MODELS
 from quality import scores
@@ -69,7 +70,7 @@ def describe_load(rows, constrained, *, record_missing=False):
         "caps": s["statuses"].get("length", 0),
         "p95": s["ttft_p95"],
         "minimum": min(rates),
-        "slow": sum(rate < 15 for rate in rates),
+        "slow": sum(rate < MIN_USER_TPS for rate in rates),
     }
 
 
@@ -195,7 +196,7 @@ def full_comparison(root, reference, model, *, checkpoint=None, record_missing=F
         if p == profile:
             require(smoke["tool_ok"] and smoke["final_ok"], "Tool validation failed")
         bursts[p] = {}
-        for n in (1, 5, 10, 20):
+        for n in LEVELS:
             rows = lines(path / f"{p}-agent-{n}/requests.jsonl")
             check_burst(rows, p, n)
             bursts[p][n] = describe_load(rows, constrained)
@@ -256,22 +257,12 @@ def submission_files():
             yield f"{name}/baseline-launch.json"
             for i in (1, 2, 3):
                 yield f"{name}/quality/baseline-{i}.json"
-        for n in (1, 5, 10, 20):
-            for f in (
-                "requests.jsonl",
-                "sessions.jsonl",
-                "resources.jsonl",
-                "summary.json",
-            ):
+        for n in LEVELS:
+            for f in RUN_FILES:
                 yield f"{name}/prefix-agent-{n}/{f}"
     yield "granite-steady/prefix-launch.json"
     for folder in ("traffic20", *(f"repeat-{i}/prefix-agent-20" for i in (1, 2, 3))):
-        for f in (
-            "requests.jsonl",
-            "sessions.jsonl",
-            "resources.jsonl",
-            "summary.json",
-        ):
+        for f in RUN_FILES:
             yield f"granite-steady/{folder}/{f}"
     yield "granite-steady/traffic20/window.json"
     yield "audit.json"
@@ -340,7 +331,7 @@ def submission(root, reference):
             check_panel(audit[digest], test["sets"]["ifeval"])
             runs[label] = scores(f)
         summary = {}
-        for n in (1, 5, 10, 20):
+        for n in LEVELS:
             directory = path / f"prefix-agent-{n}"
             rows = lines(directory / "requests.jsonl")
             check_burst(rows, "prefix", n)

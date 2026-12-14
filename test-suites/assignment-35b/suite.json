@@ -3,7 +3,6 @@
   "model": "cyankiwi/Qwen3.6-35B-A3B-AWQ-4bit",
   "revision": "f1e8415c4f29508fe281da4e256df26573213bfd",
   "bundle": "assignment/bundle",
-  "scripts": ["assignment_35b.py", "cra_report.py", "cra_checks.py", "cra_review.py"],
   "serving_lock": "test-suites/czech-agents/serving.lock",
   "weight_directory": "qwen35-moe",
   "weight_check": "provenance.json"

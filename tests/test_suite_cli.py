@@ -27,9 +27,8 @@ class SuiteCliTest(unittest.TestCase):
         shutil.copy2(REPO / "mise.toml", self.root)
         (self.root / "scripts").mkdir()
         (self.root / "scripts/runtime.py").write_text(
-            "from pathlib import Path\nimport sys\n"
-            "assert sys.argv[1] == 'suite'\n"
-            "if (Path(sys.argv[2]) / 'drift').exists(): sys.exit('runtime drift')\n"
+            "def check_suite(root):\n"
+            "    if (root / 'drift').exists(): raise SystemExit('runtime drift')\n"
         )
         (suite / "lock").touch()
         (suite / "suite.json").write_text(json.dumps({
@@ -115,6 +114,14 @@ fi
         (self.root / "state/example/drift").touch()
         for args in [("prepare", "example"), ("run", "example", "trial")]:
             self.assertIn("runtime drift", self.cli(*args, check=False).stderr)
+
+    def test_only_tracked_scripts_invalidate_preparation(self):
+        self.cli("prepare", "example")
+        helper = self.root / "scripts/helper.py"
+        helper.touch()
+        self.assertIn("Already prepared", self.cli("prepare", "example").stdout)
+        self.git("add", "scripts/helper.py")
+        self.assertIn("Prepare this revision", self.cli("run", "example", "trial", check=False).stderr)
 
     def test_runtime_config_is_part_of_provenance(self):
         self.cli("prepare", "example")

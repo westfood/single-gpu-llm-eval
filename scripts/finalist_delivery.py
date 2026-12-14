@@ -7,6 +7,7 @@ import statistics
 from html import escape
 from pathlib import Path
 
+from cra_protocol import LEVELS
 from capacity import MAX_TTFT_SECONDS, MIN_USER_TPS, decide
 from quality import SIZES, scores
 from results import PROFILES, fmt, performance, prepare, read, scoring_overlap, table
@@ -90,7 +91,7 @@ def memory_budget(run, profile, perf):
             per_token = 2 * full_layers * cfg["num_key_value_heads"] * dim * byte_count
             budget["attention_bytes_per_token"] = per_token
             budget["attention_gib_at_16400"] = {
-                str(n): per_token * 16400 * n / 1024**3 for n in (1, 5, 10, 20)
+                str(n): per_token * 16400 * n / 1024**3 for n in LEVELS
             }
     return budget
 
@@ -230,7 +231,7 @@ def report_pages(evidence, info, notes):
     )
     page2 += "<h2>Profile B · Six-step agent sessions</h2>"
     rows = []
-    for n in (1, 5, 10, 20):
+    for n in LEVELS:
         row = perf.get(f"{profile}-agent-{n}")
         if row:
             rows.append(

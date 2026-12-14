@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from statistics import median
 
+from cra_protocol import LEVELS, check_turns
+from capacity import MAX_TTFT_SECONDS, MIN_USER_TPS
 from cra_checks import require, verify_load
 from load import percentile, summarize
 from quality import compare
@@ -14,18 +16,13 @@ from tune_35b import describe, digest
 
 
 def check_burst(rows, profile, n):
-    pairs = {(s, step) for s in range(n) for step in range(1, 7)}
-    require(
-        len(rows) == len(pairs) and {(r["session"], r["step"]) for r in rows} == pairs,
-        f"{profile}: incomplete or duplicate turns",
-    )
+    check_turns(rows, n)
     for r in rows:
         require(
             r["profile"] == profile
             and r["concurrency"] == n
             and r["session"] == r["slot"] == r["seed"] - 1
             and r["requested_max_tokens"] == 400
-            and r["tool_result_count"] == min(r["step"], 5)
             and (r["step"] == 6) == ("recall" in r),
             f"{profile}: unexpected agent workload",
         )
@@ -64,13 +61,13 @@ def timing(path, profile, n, mode):
         "p95_s": result["p95"],
         "min_tps": result["slowest"],
         "max_tps": max(rates, default=None),
-        "users_ge_15": sum(v >= 15 for v in rates),
+        "users_ge_15": sum(v >= MIN_USER_TPS for v in rates),
         "recall": result["recall"],
         "stops": stats["statuses"].get("stop", 0),
         "capped": stats["statuses"].get("length", 0),
         "burst_pass": result["speed_and_recall"] if mode == "burst" else None,
-        "first_turn_within_2s": sum(r["ttft"] is not None and r["ttft"] <= 2 for r in starts),
-        "later_over_2s": sum(r["step"] > 1 and (r["ttft"] or 0) > 2 for r in rows),
+        "first_turn_within_2s": sum(r["ttft"] is not None and r["ttft"] <= MAX_TTFT_SECONDS for r in starts),
+        "later_over_2s": sum(r["step"] > 1 and (r["ttft"] or 0) > MAX_TTFT_SECONDS for r in rows),
         "start_spread_s": max(r["start"] for r in starts) - zero if mode != "sustained" else None,
         "queued_p95_s": percentile(adjusted, 0.95) if mode == "paced" else None,
         "aggregate_tps": result["aggregate"],
@@ -120,7 +117,7 @@ def steady_state(events, rows, window):
         "min_tps": min(rates),
         "median_tps": median(rates),
         "max_tps": max(rates),
-        "users_ge_15": sum(rate >= 15 for rate in rates),
+        "users_ge_15": sum(rate >= MIN_USER_TPS for rate in rates),
     }
 
 
@@ -172,7 +169,7 @@ def trial(root, job, d, refs, *, verify_steady=False):
         inflight_pct=None,
     )
     for rep in repeats:
-        for n in (1, 5, 10, 20):
+        for n in LEVELS:
             yield dict(
                 base, repeat=rep.name, **timing(rep / f"{profile}-agent-{n}", profile, n, mode)
             )

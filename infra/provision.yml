@@ -5,7 +5,7 @@
   vars:
     checkout: "{{ ansible_facts.user_dir }}/single-gpu-llm-eval"
     revision: "{{ lookup('pipe', 'git -C ' ~ (playbook_dir | dirname | quote) ~ ' rev-parse HEAD') }}"
-    suites: [assignment]
+    suites: [assignment-35b]
   tasks:
     - name: Validate the platform and requested checkout
       ansible.builtin.assert:

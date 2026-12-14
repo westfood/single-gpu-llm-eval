@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import platform
 import shlex
 import shutil
 import subprocess
@@ -126,6 +127,8 @@ def main():
         help="Reuse an existing offline scorer environment",
     )
     args = parser.parse_args()
+    if args.replay and (sys.platform, platform.machine()) != ("linux", "x86_64"):
+        parser.error("The bundled wheels require Linux x86-64. Use mise run verify for the portable check.")
     with tempfile.TemporaryDirectory(prefix="llm-eval-") as temp:
         work = Path(temp)
         root = work / "unpacked"

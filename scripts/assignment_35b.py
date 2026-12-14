@@ -34,6 +34,7 @@ def run(out):
     os.environ.update(settings)
     scripts = Path(__file__).resolve().parent
     sources = ["assignment_35b.py", "qwen_finalist.py", "experiment.py", "load.py",
+               "cra_protocol.py", "capacity.py", "cra_checks.py",
                "profile_a.py", "quality.py", "hybrid_compare.py", "serve.sh"]
     config = {
         "weights": provenance,

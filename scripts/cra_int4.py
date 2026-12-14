@@ -4,6 +4,7 @@ import re
 from hashlib import sha256
 from pathlib import Path
 
+from cra_protocol import LEVELS, RUN_FILES
 from comparison_weights import matches
 from cra_checks import require
 from overnight_checks import check_panel, full_comparison, prefix_hit_pct, steady
@@ -13,7 +14,6 @@ CHECKPOINT = (
     "Avesed/Qwen4-35B-A3B-INT4-W4A16",
     "884221765326a0002c6137dab4b945c0fe9fc539",
 )
-LEVELS = (1, 5, 10, 20)
 LABELS = ("baseline-1", "baseline-2", "baseline-3", *PROFILES[1:], "loaded20")
 
 
@@ -52,12 +52,7 @@ def files():
         groups.extend(f"{job}/repeat-{i}/prefix-agent-20" for i in range(1, 4))
     yield "q4-confirm/steady.json"
     for group in groups:
-        for name in (
-            "requests.jsonl",
-            "resources.jsonl",
-            "sessions.jsonl",
-            "summary.json",
-        ):
+        for name in RUN_FILES:
             yield f"{group}/{name}"
 
 

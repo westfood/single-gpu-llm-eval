@@ -2,7 +2,9 @@
 
 from statistics import median
 
+from capacity import MAX_TTFT_SECONDS, MIN_USER_TPS
 from cra_checks import require
+from cra_protocol import LEVELS, RUN_FILES
 from results import read
 from tune_35b_report import trial
 
@@ -22,7 +24,6 @@ def files():
         yield f"{job}-replay.log"
         for name in ("serve.sh", "experiment.py", "load.py", "hybrid_compare.py", "tune_35b.py"):
             yield f"{job}-source/{name}"
-    records = ("summary.json", "sessions.jsonl", "requests.jsonl", "resources.jsonl")
     for job, profile in TRIALS:
         path = f"{job}/{profile}"
         for name in (
@@ -36,12 +37,12 @@ def files():
             yield f"{path}/{name}"
         repeats = 3 if job == "confirm" else 1
         for rep in range(1, repeats + 1):
-            for n in (1, 5, 10, 20):
-                for name in records:
+            for n in LEVELS:
+                for name in RUN_FILES:
                     yield f"{path}/r{rep}/{profile}-agent-{n}/{name}"
         if job == "confirm":
             yield f"{path}/steady.json"
-            for name in (*records, "window.json"):
+            for name in (*RUN_FILES, "window.json"):
                 yield f"{path}/traffic20/{name}"
 
 
@@ -101,7 +102,7 @@ def build(run):
         steady
         and steady["recall"] == steady["sessions"]
         and not steady["users_ge_15"]
-        and steady["p95_s"] <= 2,
+        and steady["p95_s"] <= MAX_TTFT_SECONDS,
         "Reassess sustained traffic",
     )
     return {"runs": rows, "steady": steady}
@@ -120,7 +121,7 @@ def summary(data):
 
     pace = select("refine", "paced")
     require(
-        pace["p95_s"] <= 2 < pace["queued_p95_s"] and pace["max_tps"] < 15,
+        pace["p95_s"] <= MAX_TTFT_SECONDS < pace["queued_p95_s"] and pace["max_tps"] < MIN_USER_TPS,
         "Reassess the effect of pacing",
     )
     return {

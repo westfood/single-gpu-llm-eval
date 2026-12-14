@@ -6,8 +6,10 @@ import json
 from pathlib import Path
 
 from cra_checks import require
+from cra_protocol import LEVELS, RUN_FILES, check_turns
 from overnight_checks import check_panel
 from quality import scores
+from results import lines, read
 
 TUNING = {
     "grid": ("16384-20", "2048-20", "4096-20", "8192-20", "8192-32-fa"),
@@ -21,7 +23,6 @@ OTHER = {
     "granite-full": ("loaded20", "prefill2k", "slots8"),
     "q4-full": ("loaded20", "prefill2k", "slots8"),
 }
-LEVELS = (1, 5, 10, 20)
 
 
 def trials():
@@ -49,17 +50,8 @@ def files():
     for key in ("q36", "q4"):
         yield f"recall/{key}/proof.json"
         for level in LEVELS:
-            for name in (
-                "requests.jsonl",
-                "resources.jsonl",
-                "sessions.jsonl",
-                "summary.json",
-            ):
+            for name in RUN_FILES:
                 yield f"recall/{key}/prefix-agent-{level}/{name}"
-
-
-def read(path):
-    return json.loads(path.read_text())
 
 
 def sha(path):
@@ -108,16 +100,11 @@ def index(run):
 
 
 def verify_burst(rows, level, scenario):
-    pairs = {(s, k) for s in range(level) for k in range(1, 7)}
-    require(
-        len(rows) == len(pairs) and {(r["session"], r["step"]) for r in rows} == pairs,
-        "Missing or repeated agent turn",
-    )
+    check_turns(rows, level)
     correct = 0
     for row in rows:
         require(
             row["seed"] == row["session"] + 1
-            and row["tool_result_count"] == min(row["step"], 5)
             and row["status"] in ("stop", "length"),
             "Unexpected synthetic agent record",
         )
@@ -293,6 +280,6 @@ def verify(run, bundle, scripts):
         totals[key] = {}
         for level in LEVELS:
             path = folder / f"prefix-agent-{level}/requests.jsonl"
-            rows = [json.loads(line) for line in path.read_text().splitlines()]
+            rows = lines(path)
             totals[key][level] = verify_burst(rows, level, scenario)
     return totals

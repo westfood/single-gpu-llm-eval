@@ -8,6 +8,7 @@ import sys
 from contextlib import contextmanager
 from pathlib import Path
 
+from cra_protocol import LEVELS, passes_burst
 from experiment import PROFILES, loaded_quality, measure, measure_profile_a, quality, save, serving
 from hybrid_bench import histories
 from hybrid_compare import loaded_score, ticket_smoke
@@ -71,14 +72,14 @@ def assignment(out, launch):
     for name, python in [("scorer-packages.json", scorer), ("driver-packages.json", runtime)]:
         save(out / name, json.loads(subprocess.check_output([str(python), script, "--packages"], text=True)))
     save(out / "method.json", {"deployment": out.name, "profiles": list(PROFILES),
-                               "linked_tool_results": True, "offered_sessions": [1, 5, 10, 20]})
+                               "linked_tool_results": True, "offered_sessions": list(LEVELS)})
     refs = [qdir / f"baseline-{i}.json" for i in (1, 2, 3)]
     for profile in PROFILES:
         if (out / f"{profile}.done").exists():
             continue
         with open_service(out, profile, launch):
             save(out / f"{profile}-smoke.json", ticket_smoke())
-            for n in (1, 5, 10, 20):
+            for n in LEVELS:
                 measure(out, profile, n)
             for label in ([p.stem for p in refs] if profile == "baseline" else [profile]):
                 replay_score(quality(qdir, label))
@@ -88,16 +89,12 @@ def assignment(out, launch):
     def rank(profile):
         checks_at_load = []
         last_good = 0
-        for n in (1, 5, 10, 20):
+        for n in LEVELS:
             stats = json.loads((out / f"{profile}-agent-{n}/summary.json").read_text())
-            rates = stats["session_decode_tps"]
-            latency = stats["ttft_p95"]
-            passed = (len(rates) == n and min(rates.values()) >= 15 and latency is not None
-                      and latency <= 2 and stats["recall_pass"] == n and stats["n"] == 6*n
-                      and stats.get("timed_turns") == 6*n and stats["statuses"] == {"stop": 6*n})
-            if passed:
+            if passes_burst(stats, n):
                 last_good = n
             if n in (1, 5):
+                latency = stats["ttft_p95"]
                 checks_at_load.append(latency if latency is not None else float("inf"))
         return last_good, -max(checks_at_load)
 
